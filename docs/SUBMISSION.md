@@ -45,7 +45,8 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Deterministic offline engine | Live, 21 tests |
 | Converse validation/scrubbing | Live, 10 tests |
 | Worksheet, family review, deck, demo script | Built |
-| Dograh phone line | **Workflow prepared** (`dograh/` pack: workflow.json, connect.py webhook receiver, setup README); cloud test pending vikram signup/credits. Browser voice + live Gemini is the verified demo path. No live Dograh call claimed. |
+| Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free 500 credits (0 used, no payment), Hindi voice “Arushi - Hinglish Speaker”, Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
+| Dograh Test Audio / phone line | **Pending / not attached**: Test Audio opened free but stuck “Establishing Connection”, mic muted — live voice conversation not yet verified (Vikram retries with mic permission in his Chrome). No phone number or telephony; not a real inbound line. |
 | 5-person comprehension test | Not done yet — biggest remaining evidence gap |
 
 ## Demo video script (60–90 seconds, exact clicks/lines)
@@ -72,6 +73,12 @@ Never dial 1930, never submit anything.
    cybercrime.gov.in handoff. Say: “Kavach prepares; the citizen files.
    Gemini understands, code decides.”
 
+Optional Dograh beat (only if time): open the Kavach agent in Dograh Cloud
+and run Test Chat with the wedding-card story, then the “bank mein 500
+kate” correction — show the first-sentence 1930 escalation. Label it
+exactly: “Dograh Test Chat, verified 13 Dec; Test Audio pending; no phone
+number attached.” Do not present it as a live call.
+
 Voice variant (if mic cooperates): on the story screen tap **बात करके बताएँ**,
 let the greeting play, speak the example, and let the recap read aloud.
 **रोकें** stops voice instantly. If recognition fails twice, Kavach itself
@@ -85,13 +92,15 @@ changes its advice when you correct a fact. Demo step 4, live, judge picks
 the fact.
 
 **“Is this a real calling agent / phone call?”**
-No, and we label it so: it is a browser voice conversation (recognition +
-speech synthesis) with a Gemini brain and deterministic guardrails. A real
-phone line needs telephony credentials, consent and retention controls; we
-did not simulate one. The Dograh workflow is prepared in `dograh/`
-(node flow, tool schemas, rehearsal webhook) and awaits a cloud
-Test Chat/Test Audio run after signup/credits — until that is heard
-and logged, it is prepared, not live.
+Not a phone call, and we label it so. Two verified pieces: (1) a browser
+voice conversation (recognition + speech synthesis) with a Gemini brain and
+deterministic guardrails; (2) a Dograh Cloud agent “Kavach” whose Test Chat
+was verified on 13 Dec 2026 — correct recap, correction question, and a
+first-sentence 1930 + bank escalation when a debit was added. Test Audio
+(live voice in Dograh) is still pending a mic test, the agent is an
+unpublished draft on Dograh's default LLM stack, and no phone number is
+attached. A real phone line needs telephony credentials, India carrier KYC,
+consent and retention controls; we did not simulate one.
 
 **“What if Gemini hallucinates dangerous advice?”**
 The model only proposes enum fields and a recap. Server allowlist validation
@@ -125,7 +134,7 @@ That is not a detection-accuracy claim. The honest next evidence is the
 action within 30 seconds?
 
 **“What happens after the hackathon?”**
-Comprehension test and Dograh Test Chat/Test Audio first, then a
+Comprehension test and Dograh Test Audio (mic test) first, then a
 consented phone line with a dedicated test number (India number needs
 carrier KYC), retention review, and guidance re-verified against current
 RBI/PIB/NCRP pages before any public launch.

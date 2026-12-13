@@ -64,6 +64,24 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   `POST /api/converse` → `mode:gemini_live` with validated result;
   `/` 200; `/server.py` 404 (static allowlist); propose_case extra field
   rejected. Render deploy itself is **not** done — Vikram pastes the key.
+- **Dograh Cloud Test Chat PASS (13 Dec 2026 evening, browser-verified,
+  fictional data):** account created for Vikram (email/password, verified),
+  free Credit Balance 500 (1 credit = 1 cent), 0 used, no payment/card/
+  number/telephony. Agent **Kavach** created
+  (https://app.dograh.com/workflow/16115?view=canvas), v2 **Draft, not
+  published**. Greeting: “Namaste, main Kavach ka AI sahayak hoon. OTP, PIN
+  ya password mat bataiye. Aaram se bataiye, kya hua?” Full runtime prompt
+  set as the Start Node prompt. Dograh default LLM stack (no Gemini option
+  without a BYOK key; none entered), STT default, Multilingual auto-detect
+  with Hindi+English hints, Hindi voice **“Arushi - Hinglish Speaker”**
+  selected (34 Hindi female Indian voices seen). Wedding-card story →
+  correct recap + “Kya maine sahi samjha? Kuch badalna hai?” Correction
+  “bank mein 500 kate” → immediate first-sentence escalation to 1930 + bank
+  from a trusted phone, with why + how to check.
+- **Dograh Test Audio NOT verified:** opened free, stuck on “Establishing
+  Connection” >30s, mic muted — no live voice conversation was heard.
+  Vikram to retry with mic permission in his own Chrome. No phone number
+  attached; this is not a real inbound line.
 - `node --check app.js core.js`: syntax OK.
 - XSS: no `innerHTML`/`eval`/`document.write` anywhere; user and model text
   rendered with `textContent` only.
@@ -76,9 +94,11 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
 - Browser speech recognition/TTS loop built but not exercised with a real
   mic in this session (needs Chrome + mic + network); labelled may-be-cloud,
   not a phone call; text path is the guaranteed route.
-- Dograh phone line: workflow prepared (`dograh/` pack), cloud test
-  pending vikram signup/credits; browser voice + live Gemini is the
-  verified demo path. No Dograh signup, spend, number or live call yet.
+- Dograh Test Audio / live voice conversation: not verified yet (connection
+  stuck, mic muted in the automated session). Agent is a v2 Draft, not
+  published, on Dograh's default LLM stack — Gemini BYOK key not entered
+  (Vikram pastes it himself in Dograh if he chooses). No phone number,
+  telephony or payment; not a real inbound line.
 - Render deployment not done yet (Vikram's key-paste step); cold start and
   deployed Gemini therefore unverified.
 - No participant comprehension test (PRD target: 5 people, 4/5 correct
@@ -95,6 +115,6 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
 | Simplicity of UX | 93 | −7 worksheet still long (optional, last); visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 94 | −6 Dograh workflow prepared but Test Audio not run, no real phone line; Render deploy + deployed-key check pending |
+| Technical completeness (tests, allowlist, offline) | 96 | −4 Dograh Test Chat verified but Test Audio/live voice unverified, agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
 | Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
-| **Overall self-score** | **≈94** | Live Gemini brain + voice loop + deck moved it up from ≈93. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| **Overall self-score** | **≈95** | Dograh Test Chat verified (agent live in Dograh Cloud, correction → 1930 escalation proven in text) moved it up from ≈94. Remaining deduction that matters most: Test Audio / real voice conversation still unverified. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

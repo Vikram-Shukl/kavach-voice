@@ -1,9 +1,22 @@
 # Kavach on Dograh — phone-line practice pack
 
-**Honest status today:** Dograh phone line: workflow prepared, cloud test
-pending vikram signup/credits; browser voice + live Gemini is the verified
-demo path. Nothing in this folder is a live call, and nobody should claim
-one until Test Audio has actually run and been heard.
+**Honest status (13 Dec 2026 evening, browser-verified):** Dograh Cloud
+account created for Vikram (email/password, verified), free Credit Balance
+500 (1 credit = 1 cent), 0 used — no payment, card, number or telephony.
+Agent **Kavach** created: https://app.dograh.com/workflow/16115?view=canvas
+— v2 **Draft, not published**. Greeting: “Namaste, main Kavach ka AI
+sahayak hoon. OTP, PIN ya password mat bataiye. Aaram se bataiye, kya
+hua?” Full runtime prompt is the Start Node prompt. Dograh default LLM
+stack (no Gemini option without a BYOK key; none entered), STT default,
+Multilingual auto-detect with Hindi+English hints, Hindi voice **“Arushi -
+Hinglish Speaker”** selected (34 Hindi female Indian voices seen).
+**Test Chat PASS:** wedding-card story → correct recap + “Kya maine sahi
+samjha? Kuch badalna hai?”; correction “bank mein 500 kate” → immediate
+first-sentence escalation to 1930 + bank from a trusted phone, with why +
+how to check. **Test Audio NOT verified:** opened free, stuck
+“Establishing Connection” >30s, mic muted — no live voice conversation
+heard yet. No phone number attached; not a real inbound line. Nobody
+should claim a live call until Test Audio has actually run and been heard.
 
 Dograh (<https://github.com/dograh-hq/dograh>, BSD-2 open source) is the
 route from Kavach's browser voice conversation to a real inbound phone
@@ -25,24 +38,42 @@ Cloud (<https://app.dograh.com>) runs the same workflow with browser
 **Test Chat** and **Test Audio** — no phone number needed to prove the
 conversation. Self-host stays a post-hackathon option on a proper VPS.
 
-## Cost table (decision needed before signup)
+## Cost table (signup done free; spend decision only if credits run out)
 
 | Item | Cost | Notes |
 |---|---|---|
-| Dograh Cloud credits | from **$5** | Starting pack; this is the spend decision |
+| Dograh Cloud credits | **500 free credits received, 0 used** (13 Dec 2026) | Further packs from $5 only if the free balance runs out — that is the spend decision |
 | Dograh platform fee | **1¢/min** | Platform only — LLM/STT/TTS usage also draws credits |
 | Gemini (BYOK) | your Google key | Same key family as the web app; billed by Google, usually tiny for rehearsals |
 | Test Chat / Test Audio | credits only | No carrier, no number needed |
 | Real phone number (later) | carrier rental + per-minute | Twilio/Plivo/Vobiz/Exotel BYOK; **extra** on top of the above |
 | India number | carrier KYC | Business documents/address proof via the carrier; not instant |
 
-A $5 credit pack is enough for many short rehearsals (platform fee alone
-is 1¢/min), but exact minutes depend on voice/LLM usage draw — check the
-balance after the first Test Audio run and record it in `QA.md`. **Do not
+The free 500 credits should cover many short rehearsals (platform fee
+alone is 1¢/min), but exact minutes depend on voice/LLM usage draw — check
+the balance after the first Test Audio run and record it in `../QA.md`.
+**Do not
 buy a number for the hackathon demo** unless the KYC and cost are
 explicitly approved; Test Audio proves the calling-agent conversation.
 
-## Step-by-step setup (vikram, ~15 minutes)
+## Setup status + remaining steps
+
+Done 13 Dec 2026: signup (free, verified), agent `Kavach` created as a v2
+Draft, greeting + full runtime prompt in the Start Node, Hindi voice
+“Arushi - Hinglish Speaker”, Multilingual Hindi+English, Test Chat PASS
+(recap + correction → 1930 escalation). Still remaining, Vikram's calls:
+
+1. **Test Audio mic test** in his own Chrome: allow microphone, speak the
+   wedding-card story and the ₹500 correction in Hindi/Hinglish, note
+   greeting, recap accuracy, 1930 clarity, barge-in and silence handling;
+   log pass/fail + credit balance in `../QA.md`.
+2. **Optional Gemini BYOK:** paste his own Gemini API key into Dograh's key
+   field himself (never repo/chat) if he wants the Dograh agent on Gemini
+   instead of Dograh's default LLM stack; record the exact model id.
+3. **Publish decision:** agent stays Draft until he decides to publish;
+   publishing still does not attach a phone number.
+
+Original setup reference (for rebuilding or auditing):
 
 Menu names in Dograh may shift between versions; the order matters more
 than the exact label. Docs: <https://docs.dograh.com>.
@@ -135,10 +166,10 @@ and do not expose the receiver without the token set.
 
 ## How to talk about this to judges (honest labelling)
 
-- Today: "Dograh phone line: workflow prepared, cloud test pending
-  signup/credits. The verified demo path is browser voice + live Gemini."
-- After Test Chat: "Dograh Test Chat verified on fictional cases" (date,
-  cases, results in QA.md). Still not a phone call.
+- Today: "Dograh agent created; Test Chat verified 13 Dec 2026 on fictional
+  cases (recap, correction, 1930 escalation). Test Audio pending, agent is
+  an unpublished draft, no phone number attached. The other verified demo
+  path is browser voice + live Gemini." Still not a phone call.
 - After Test Audio: "Dograh Test Audio verified in browser" (date/cases).
   Still not a phone number.
 - Only after a carrier number actually rings and is answered by Kavach:
