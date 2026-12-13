@@ -26,7 +26,7 @@ website-learned design, never AI-generic, never claim a score not earned.
 
 | # | Con in PRD / risk | Fix in build |
 |---|---|---|
-| 1 | Scope sprawl: Gemini Live + Dograh + Vosk + ClamAV + Firestore + FCM + QR pairing in one hackathon → half-working everything, simulation temptation | Shipped one complete no-key journey end-to-end. Live voice/Dograh explicitly **not wired**, prompt ready, labelled as needing credentials. Nothing simulated. |
+| 1 | Scope sprawl: Gemini Live + Dograh + Vosk + ClamAV + Firestore + FCM + QR pairing in one hackathon → half-working everything, simulation temptation | Shipped one complete no-key journey end-to-end first, then wired the two verifiable voice routes: browser voice + live Gemini, and a Dograh Cloud agent (**Test Chat verified 13 Dec 2026**; Test Audio pending, no phone number). Vosk/ClamAV/Firestore stayed out. Nothing simulated. |
 | 2 | Voice-first can exclude: noisy room, mic denied, cloud privacy unclear, elderly user | Text path is first-class and always works no-key. Browser speech button appears only if supported and is visibly labelled “may go to cloud”. Read-aloud (device TTS) for recap + action. |
 | 3 | Complexity creep: 7-stage conversation + worksheet with 15+ fields can overwhelm a simple person | Home = 1 question + 3 huge choices. One step per screen, ≥56px targets, big Devanagari, max 2 questions one at a time, one action at a time. Worksheet is optional and last. |
 | 4 | Keyword triage will miss paraphrases; PRD phrase set is curated (13 phrases) | Engine covers Hindi/Hinglish/English paraphrases: coercion without “digital arrest”, negations (“ऐप नहीं डाला, सिर्फ़ खोला”), Hindi number words, locked-out vs linked-device. 21 tests. Still honestly labelled deterministic, not “AI detection accuracy”. |
@@ -41,7 +41,10 @@ website-learned design, never AI-generic, never claim a score not earned.
 
 ## Cons that remain (not fixable in this build — stated, not hidden)
 
-- No live voice call tested (needs Gemini/Dograh credentials + billing approval).
+- No live voice conversation verified yet: Dograh Test Chat passed
+  13 Dec 2026, but Test Audio is pending a mic test, the agent is an
+  unpublished draft on Dograh's default LLM (Gemini BYOK not entered),
+  and no real phone number is attached.
 - No real-user comprehension test yet (PRD target: 5 participants, 4/5 pick
   correct first action in 30s). Curated phrases ≠ fraud-detection accuracy.
 - Keyword engine will miss novel paraphrases a model might catch; the

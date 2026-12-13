@@ -65,8 +65,9 @@ the demo and check the badge reads **Gemini live**.
 ```bat
 node --test "tests/*.test.js"
 ```
-31 tests: 21 Node triage/correction tests + 10 Python converse-validation
-tests (`python3 -m unittest discover -s tests`). See `QA.md`.
+41 tests: 21 Node triage/correction tests + 20 Python tests
+(10 converse-validation + 10 Dograh webhook;
+`python3 -m unittest discover -s tests`). See `QA.md`.
 
 ## How it works
 
@@ -108,7 +109,13 @@ malicious instruction inside a story is inert.
   connector with fictional stories (correct recap + enums, ~3s). On Render it
   activates when Vikram pastes `GEMINI_API_KEY`; until then the badge reads
   **Offline मदद** and nothing pretends otherwise.
-- **Not wired:** real phone line (Dograh / Gemini Live audio), local Vosk,
+- **Dograh Cloud agent:** created 13 Dec 2026, Hindi voice “Arushi”,
+  **Test Chat verified** (wedding-card recap + correction question;
+  “bank mein 500 kate” → first-sentence 1930 + bank escalation).
+  **Test Audio not yet verified** (mic test pending), agent is an
+  unpublished draft on Dograh's default LLM stack (Gemini BYOK key not
+  entered), and no phone number is attached. See `dograh/README.md`.
+- **Not wired:** real phone line / Gemini Live audio, local Vosk,
   ClamAV, Firestore/FCM pairing. No number bought, no call simulated.
 - Local Vosk speech, ClamAV file scan, Firestore/FCM family pairing — the
   family flow here is review + user-initiated share/copy only.

@@ -38,9 +38,11 @@ Open worksheet: add two transactions, show reconciliation mismatch warning,
 edit a field and watch review invalidate, export TXT stamped
 **NOT SUBMITTED**. Point at cybercrime.gov.in handoff.
 Close honestly: “Gemini understands, deterministic code decides, and the
-badge never lies about which mode you are in. 31/31 tests. This is a browser
-voice conversation, not a phone call — a real line needs credentials and
-consent, and we did not simulate it.”
+badge never lies about which mode you are in. 41/41 tests. This is a browser
+voice conversation, not a phone call. The same Kavach agent on Dograh Cloud
+passed Test Chat on 13 Dec — recap, correction, first-sentence 1930
+escalation. Test Audio is still pending a mic test, no phone number is
+attached, and we did not simulate a call.”
 
 If asked “what does this do that a warning message cannot?” — repeat the
 0:40 correction live and let the judge pick the fact to change.
