@@ -33,7 +33,7 @@ offline. Afterwards, an optional private worksheet prepares the complaint
 NOT SUBMITTED) and hands off to cybercrime.gov.in, where the user files it
 themselves. If Gemini or the network is unavailable, a deterministic
 Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 31 automated tests pass; all demo data
+“Offline मदद” instead of “Gemini live”. 41 automated tests pass; all demo data
 is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## What is live vs prepared (honest labels)
@@ -45,7 +45,7 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Deterministic offline engine | Live, 21 tests |
 | Converse validation/scrubbing | Live, 10 tests |
 | Worksheet, family review, deck, demo script | Built |
-| Real phone line (Dograh/Gemini Live audio) | **Not wired** — needs credentials, billing approval, retention checks. Not simulated. |
+| Dograh phone line | **Workflow prepared** (`dograh/` pack: workflow.json, connect.py webhook receiver, setup README); cloud test pending vikram signup/credits. Browser voice + live Gemini is the verified demo path. No live Dograh call claimed. |
 | 5-person comprehension test | Not done yet — biggest remaining evidence gap |
 
 ## Demo video script (60–90 seconds, exact clicks/lines)
@@ -88,7 +88,10 @@ the fact.
 No, and we label it so: it is a browser voice conversation (recognition +
 speech synthesis) with a Gemini brain and deterministic guardrails. A real
 phone line needs telephony credentials, consent and retention controls; we
-did not simulate one.
+did not simulate one. The Dograh workflow is prepared in `dograh/`
+(node flow, tool schemas, rehearsal webhook) and awaits a cloud
+Test Chat/Test Audio run after signup/credits — until that is heard
+and logged, it is prepared, not live.
 
 **“What if Gemini hallucinates dangerous advice?”**
 The model only proposes enum fields and a recap. Server allowlist validation
@@ -114,13 +117,15 @@ create false confidence and legal risk. Kavach prepares a checked worksheet
 and hands off; exports are stamped NOT SUBMITTED.
 
 **“How accurate is the detection?”**
-31 automated tests cover the PRD cases, negations, paraphrases, corrections
-and validation attacks, and live Gemini was verified on fictional stories.
+41 automated tests cover the PRD cases, negations, paraphrases, corrections
+validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
+allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the
 5-person comprehension test: can a simple person pick the correct first
 action within 30 seconds?
 
 **“What happens after the hackathon?”**
-Comprehension test first, then a consented phone line with a dedicated test
-number, retention review, and guidance re-verified against current RBI/PIB/
-NCRP pages before any public launch.
+Comprehension test and Dograh Test Chat/Test Audio first, then a
+consented phone line with a dedicated test number (India number needs
+carrier KYC), retention review, and guidance re-verified against current
+RBI/PIB/NCRP pages before any public launch.

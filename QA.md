@@ -4,7 +4,7 @@ Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
-## Automated tests — 31/31 pass (21 Node + 10 Python)
+## Automated tests — 41/41 pass (21 Node + 20 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 
@@ -41,6 +41,18 @@ scrubbed; no-key and transport-failure both labelled
 at 2 sentences; story size + rate limits; payload carries runtime prompt +
 schema + untrusted-evidence rule.
 
+## Dograh rehearsal webhook tests — 10/10 pass
+
+`python3 -m unittest tests.test_dograh_connect` (stdlib only, no network):
+valid summary returns ordered guidance with `review_required=true,
+applied=false` and disarms the one-shot listener; money-lost puts
+`call_1930_bank` first; wrong/missing bearer token rejected; no token
+configured fails closed (503); armed window and stale summary both expire
+at 180s; replayed `workflow_run_id` rejected even after re-arming;
+extra private fields (transcript/audio/amount/number/name) rejected
+unread; bad enum/stage rejected; unarmed listener and unexpected run id
+rejected. This proves the receiver contract only — **not** a Dograh call.
+
 ## Live verification (13 Dec 2026, build VM, fictional data only)
 
 - **Gemini brain live** via Secure Vault connector (`GEMINI_CONNECTOR=1`,
@@ -64,7 +76,9 @@ schema + untrusted-evidence rule.
 - Browser speech recognition/TTS loop built but not exercised with a real
   mic in this session (needs Chrome + mic + network); labelled may-be-cloud,
   not a phone call; text path is the guaranteed route.
-- No real phone line (Dograh/Gemini Live audio) — not wired, not simulated.
+- Dograh phone line: workflow prepared (`dograh/` pack), cloud test
+  pending vikram signup/credits; browser voice + live Gemini is the
+  verified demo path. No Dograh signup, spend, number or live call yet.
 - Render deployment not done yet (Vikram's key-paste step); cold start and
   deployed Gemini therefore unverified.
 - No participant comprehension test (PRD target: 5 people, 4/5 correct
@@ -81,6 +95,6 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
 | Simplicity of UX | 93 | −7 worksheet still long (optional, last); visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 94 | −6 no real phone line; Render deploy + deployed-key check pending |
+| Technical completeness (tests, allowlist, offline) | 94 | −6 Dograh workflow prepared but Test Audio not run, no real phone line; Render deploy + deployed-key check pending |
 | Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
 | **Overall self-score** | **≈94** | Live Gemini brain + voice loop + deck moved it up from ≈93. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
