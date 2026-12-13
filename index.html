@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कवच Kavach — आराम से बताइए, क्या हुआ?</title>
+<meta name="description" content="Hindi-first cyber first aid. Tell what happened, get one safe step, prepare a private complaint worksheet. Not a government service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">मुख्य भाग पर जाएँ / Skip to main</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="shield" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2 44 9v18c0 13-8.5 22.5-20 27C12.5 49.5 4 40 4 27V9Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27.5 21.5 34 34 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <p class="brand-name">कवच <span class="brand-en">KAVACH</span></p>
+      <p class="brand-sub" id="brandSub">साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है</p>
+    </div>
+  </div>
+  <div class="lang-switch" role="group" aria-label="Language / भाषा">
+    <button type="button" id="langHi" class="lang-btn is-on" aria-pressed="true">हिंदी</button>
+    <button type="button" id="langEn" class="lang-btn" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Progress">
+  <ol id="stepList">
+    <li data-step="1" class="is-on"><span class="step-no">01</span><span class="step-label" data-i18n="step1">बताएँ</span></li>
+    <li data-step="2"><span class="step-no">02</span><span class="step-label" data-i18n="step2">जाँचें</span></li>
+    <li data-step="3"><span class="step-no">03</span><span class="step-label" data-i18n="step3">एक कदम</span></li>
+    <li data-step="4"><span class="step-no">04</span><span class="step-label" data-i18n="step4">शिकायत</span></li>
+  </ol>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen is-on" aria-labelledby="homeTitle">
+    <p class="kicker" data-i18n="kicker">घबराइए मत · एक-एक कदम</p>
+    <h1 id="homeTitle" class="hero" data-i18n="hero">आराम से बताइए,<br><em>क्या हुआ?</em></h1>
+    <p class="lede" data-i18n="lede">मैं कवच का AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।</p>
+
+    <div class="choices">
+      <button type="button" class="choice choice-main" id="goStory">
+        <span class="choice-no">01</span>
+        <span class="choice-text"><strong data-i18n="c1t">अपनी बात बताएँ</strong><small data-i18n="c1s">लिखकर या बोलकर, अपने शब्दों में</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="choice choice-urgent" id="goEmergency">
+        <span class="choice-no">02</span>
+        <span class="choice-text"><strong data-i18n="c2t">अभी मदद चाहिए</strong><small data-i18n="c2s">धमकी मिल रही है या पैसे कटे हैं — पहले यह</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="choice" id="goWorksheet">
+        <span class="choice-no">03</span>
+        <span class="choice-text"><strong data-i18n="c3t">शिकायत तैयार करें</strong><small data-i18n="c3s">निजी वर्कशीट भरें, जमा आप खुद करेंगे</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <p class="privacy-note" data-i18n="privacyNote">आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।</p>
+  </section>
+
+  <!-- STORY -->
+  <section id="screen-story" class="screen" aria-labelledby="storyTitle">
+    <p class="kicker"><span class="mono">01</span> · <span data-i18n="step1">बताएँ</span></p>
+    <h2 id="storyTitle" class="h2" data-i18n="storyTitle">क्या हुआ, अपने शब्दों में लिखिए</h2>
+    <p class="lede" data-i18n="storyHint">जैसे किसी अपने को बताते हैं। नाम, नंबर, OTP या पासवर्ड मत लिखिए। रुककर सोच सकते हैं — कोई जल्दी नहीं।</p>
+
+    <label class="field-label" for="storyText" data-i18n="storyLabel">आपकी बात</label>
+    <textarea id="storyText" rows="6" autocomplete="off" placeholder="जैसे: मामा के नंबर से शादी का कार्ड आया…"></textarea>
+
+    <div class="row-gap">
+      <button type="button" class="btn btn-ghost" id="micBtn" hidden>
+        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span data-i18n="micBtn">बोलकर लिखें</span>
+      </button>
+      <p class="mic-warn" id="micWarn" hidden data-i18n="micWarn">ध्यान दें: बोलकर लिखना आपके ब्राउज़र की सेवा है और आवाज़ क्लाउड पर जा सकती है। लिखना हमेशा इसी डिवाइस पर रहता है।</p>
+    </div>
+    <p class="mic-status" id="micStatus" role="status"></p>
+
+    <div class="examples">
+      <p class="examples-title" data-i18n="examplesTitle">उदाहरण देखकर शुरू करें (काल्पनिक):</p>
+      <div id="exampleBtns" class="example-btns"></div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-big" id="storySubmit" data-i18n="storySubmit">आगे बढ़ें →</button>
+    <button type="button" class="btn btn-link" data-back="home" data-i18n="back">← वापस</button>
+  </section>
+
+  <!-- EMERGENCY INTERRUPT -->
+  <section id="screen-emergency" class="screen" aria-labelledby="emTitle">
+    <p class="kicker kicker-red" data-i18n="emKicker">पहले यह · बाकी बात बाद में</p>
+    <h2 id="emTitle" class="h2" data-i18n="emTitle">अभी यह कीजिए</h2>
+    <div id="emBody" class="em-body"></div>
+    <a class="btn btn-emergency btn-big" href="tel:1930">
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span data-i18n="call1930">1930 पर कॉल करें</span>
+    </a>
+    <p class="small-note" data-i18n="emNote">1930 भारत की राष्ट्रीय साइबर हेल्पलाइन है। बैंक का नंबर अपने कार्ड के पीछे से या बैंक की आधिकारिक वेबसाइट से लें — आए हुए मैसेज का नंबर नहीं। पैसे वापस मिलने की गारंटी कोई नहीं दे सकता, पर जल्दी बताने से मदद मिलती है।</p>
+    <button type="button" class="btn btn-primary btn-big" id="emResume" data-i18n="emResume">हो गया, आगे बताइए →</button>
+    <button type="button" class="btn btn-link" data-back="home" data-i18n="backHome">← शुरुआत पर जाएँ</button>
+  </section>
+
+  <!-- RECAP + CORRECTION -->
+  <section id="screen-recap" class="screen" aria-labelledby="recapTitle">
+    <p class="kicker"><span class="mono">02</span> · <span data-i18n="step2">जाँचें</span></p>
+    <h2 id="recapTitle" class="h2" data-i18n="recapTitle">क्या मैंने सही समझा?</h2>
+    <blockquote class="recap-box"><p id="recapText"></p></blockquote>
+    <button type="button" class="btn btn-ghost btn-small" id="readRecap" data-i18n="readAloud">सुनें</button>
+
+    <div id="questionBox" class="question-box" hidden>
+      <p class="question-kicker" data-i18n="oneQuestion">एक छोटा सवाल</p>
+      <p class="question-text" id="questionText"></p>
+      <div id="questionBtns" class="segmented" role="group"></div>
+    </div>
+
+    <h3 class="h3" data-i18n="fixTitle">कुछ गलत है? यहाँ सुधारें</h3>
+    <p class="small-note" data-i18n="fixNote">सुधार करते ही आगे के कदम बदल जाएँगे। आपकी पुरानी मंज़ूरी हट जाएगी।</p>
+    <div id="chipGroups"></div>
+
+    <p class="checksum" id="checksumLine"></p>
+
+    <button type="button" class="btn btn-primary btn-big" id="recapConfirm" data-i18n="recapConfirm">हाँ, सही है — पहला कदम बताइए →</button>
+    <button type="button" class="btn btn-link" data-back="story" data-i18n="backStory">← अपनी बात फिर लिखें</button>
+  </section>
+
+  <!-- ONE ACTION AT A TIME -->
+  <section id="screen-action" class="screen" aria-labelledby="actionTitle">
+    <p class="kicker"><span class="mono">03</span> · <span data-i18n="step3">एक कदम</span> · <span id="actionProgress"></span></p>
+    <div class="action-card">
+      <h2 id="actionTitle" class="h2"></h2>
+      <p class="action-why"><strong data-i18n="why">क्यों:</strong> <span id="actionWhy"></span></p>
+      <p class="action-check"><strong data-i18n="howCheck">कैसे जाँचें:</strong> <span id="actionCheck"></span></p>
+      <button type="button" class="btn btn-ghost btn-small" id="readAction" data-i18n="readAloud">सुनें</button>
+      <div id="blockedBox" class="blocked-box" hidden>
+        <p class="blocked-kicker" data-i18n="blockedKicker">कोई बात नहीं — दूसरा सुरक्षित रास्ता</p>
+        <p id="blockedText"></p>
+        <button type="button" class="btn btn-secondary" id="blockedDone" data-i18n="blockedDone">यह दूसरा रास्ता कर लिया</button>
+        <button type="button" class="btn btn-link" id="blockedSkip" data-i18n="blockedSkip">यह कदम छोड़कर आगे बढ़ें</button>
+      </div>
+    </div>
+    <div class="action-btns">
+      <button type="button" class="btn btn-primary btn-big" id="actionDone" data-i18n="done">कर लिया</button>
+      <button type="button" class="btn btn-secondary btn-big" id="actionBlocked" data-i18n="cantDo">यह नहीं हो पा रहा</button>
+      <button type="button" class="btn btn-ghost btn-big" id="actionFix" data-i18n="fixFact">बात सुधारें</button>
+    </div>
+    <details class="plan-details">
+      <summary data-i18n="seePlan">पूरी योजना देखें</summary>
+      <ol id="planList" class="plan-list"></ol>
+      <p class="small-note" data-i18n="notResolved">सभी कदम हो जाने का मतलब यह नहीं कि मामला सुलझ गया। बैंक या पोर्टल की पुष्टि ही असली पुष्टि है।</p>
+    </details>
+  </section>
+
+  <!-- AFTER ACTIONS -->
+  <section id="screen-after" class="screen" aria-labelledby="afterTitle">
+    <p class="kicker"><span class="mono">04</span> · <span data-i18n="step4">शिकायत</span></p>
+    <h2 id="afterTitle" class="h2" data-i18n="afterTitle">अब आप क्या करना चाहेंगे?</h2>
+    <p class="lede" data-i18n="afterLede">शिकायत करना ज़रूरी नहीं है मदद पाने के लिए। जब मन तैयार हो, तब करें।</p>
+    <div class="choices">
+      <button type="button" class="choice" id="afterWorksheet">
+        <span class="choice-no">01</span>
+        <span class="choice-text"><strong data-i18n="c3t">शिकायत तैयार करें</strong><small data-i18n="afterWsSub">निजी वर्कशीट — कुछ भी अपने आप जमा नहीं होगा</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="choice" id="afterFamily">
+        <span class="choice-no">02</span>
+        <span class="choice-text"><strong data-i18n="familyT">परिवार से मदद माँगें</strong><small data-i18n="familyS">सिर्फ़ “मुझे कॉल करो” वाला संदेश — कोई निजी जानकारी नहीं</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="choice" id="afterAgain">
+        <span class="choice-no">03</span>
+        <span class="choice-text"><strong data-i18n="againT">फिर से शुरू करें</strong><small data-i18n="againS">सब मिटाकर नई बात</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- FAMILY CALLBACK REVIEW -->
+  <section id="screen-family" class="screen" aria-labelledby="familyTitle">
+    <p class="kicker" data-i18n="familyKicker">परिवार की मदद</p>
+    <h2 id="familyTitle" class="h2" data-i18n="familyTitle">पहले संदेश देख लें</h2>
+    <p class="lede" data-i18n="familyLede">यह संदेश अपने आप नहीं जाएगा। आप खुद चुनेंगे किसे भेजना है। इसमें आपकी घटना, रकम या कोई निजी जानकारी नहीं है।</p>
+    <blockquote class="recap-box"><p id="familyMsg"></p></blockquote>
+    <div class="row-gap">
+      <button type="button" class="btn btn-primary btn-big" id="familyShare" data-i18n="familyShare">भेजने के लिए चुनें</button>
+      <button type="button" class="btn btn-secondary btn-big" id="familyCopy" data-i18n="familyCopy">संदेश कॉपी करें</button>
+    </div>
+    <p class="mic-status" id="familyStatus" role="status"></p>
+    <button type="button" class="btn btn-link" data-back="after" data-i18n="back">← वापस</button>
+  </section>
+
+  <!-- WORKSHEET -->
+  <section id="screen-worksheet" class="screen" aria-labelledby="wsTitle">
+    <p class="kicker"><span class="mono">04</span> · <span data-i18n="step4">शिकायत</span></p>
+    <h2 id="wsTitle" class="h2" data-i18n="wsTitle">शिकायत की तैयारी वाली शीट</h2>
+    <p class="lede" data-i18n="wsLede">यह आपकी निजी तैयारी है — शिकायत नहीं। कुछ भी अपने आप जमा नहीं होगा। जो पक्का नहीं, वह खाली छोड़ दें।</p>
+    <p class="warn-box" data-i18n="wsWarn">इसमें OTP, PIN, पासवर्ड या पूरा खाता नंबर कभी न लिखें।</p>
+
+    <form id="wsForm" novalidate>
+      <fieldset>
+        <legend data-i18n="wsSecPerson">आप और घटना</legend>
+        <div class="grid2">
+          <label><span data-i18n="fReporter">शिकायत करने वाले का नाम</span><input name="reporter" autocomplete="off"></label>
+          <label><span data-i18n="fRelation">पीड़ित से रिश्ता</span><input name="relation" autocomplete="off" placeholder="स्वयं / पिता / माता…"></label>
+          <label><span data-i18n="fVictim">पीड़ित का नाम (अगर अलग है)</span><input name="victim" autocomplete="off"></label>
+          <label><span data-i18n="fContact">संपर्क नंबर (अपना)</span><input name="contact" inputmode="tel" autocomplete="off"></label>
+          <label><span data-i18n="fDate">घटना की तारीख़</span><input name="date" type="date"></label>
+          <label><span data-i18n="fTime">समय (IST)</span><input name="time" type="time"></label>
+          <label><span data-i18n="fPlace">जगह / शहर</span><input name="place" autocomplete="off"></label>
+          <label><span data-i18n="fChannel">कैसे हुआ</span>
+            <select name="channel">
+              <option value=""></option>
+              <option>WhatsApp</option><option>Call / कॉल</option><option>SMS</option>
+              <option>Email</option><option>Social media</option><option>Other / अन्य</option>
+            </select></label>
+          <label><span data-i18n="fCategory">घटना का प्रकार</span>
+            <select name="category">
+              <option value=""></option>
+              <option value="financial">Financial fraud / वित्तीय धोखाधड़ी</option>
+              <option value="account">Account misuse / अकाउंट का दुरुपयोग</option>
+              <option value="attempt">Attempt only / सिर्फ़ कोशिश हुई</option>
+              <option value="other">Other / अन्य</option>
+            </select></label>
+          <label><span data-i18n="fBank">बैंक / वॉलेट का नाम</span><input name="bank" autocomplete="off"></label>
+        </div>
+        <label class="full"><span data-i18n="fTimeline">क्या-क्या हुआ, क्रम से</span><textarea name="timeline" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="wsSecMoney">पैसे का हिसाब</legend>
+        <p class="small-note" data-i18n="wsMoneyNote">माँगी गई रकम और कटी हुई रकम अलग-अलग हैं। हर लेन-देन बैंक रिकॉर्ड देखकर लिखें।</p>
+        <div id="txRows"></div>
+        <button type="button" class="btn btn-secondary" id="txAdd" data-i18n="txAdd">+ एक लेन-देन जोड़ें</button>
+        <div class="grid2">
+          <label><span data-i18n="fVerified">जाँची हुई कुल रकम (₹)</span><input name="verified" inputmode="decimal" autocomplete="off"></label>
+          <label><span data-i18n="fPayCtx">पैसे कैसे गए</span>
+            <select name="payctx">
+              <option value=""></option>
+              <option value="unauthorized">मेरी जानकारी बिना कटे / Unauthorized debit</option>
+              <option value="deceived">धोखे से मैंने भेजे / Sent under deception</option>
+              <option value="unclear">पता नहीं / Not sure</option>
+            </select></label>
+        </div>
+        <p class="reconcile" id="reconcileLine" role="status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="wsSecSuspect">संदिग्ध जानकारी और सबूत</legend>
+        <div class="grid2">
+          <label><span data-i18n="fSuspect">दिखा हुआ नंबर / नाम (जैसा दिखा)</span><input name="suspect" autocomplete="off"></label>
+          <label><span data-i18n="fEvidence">सबूत क्या-क्या संभालकर रखा है</span><input name="evidence" autocomplete="off" placeholder="स्क्रीनशॉट, बैंक SMS…"></label>
+        </div>
+        <label class="full"><span data-i18n="fNarrative">शिकायत का विवरण (अपने शब्दों में)</span>
+          <textarea name="narrative" id="narrative" rows="6"></textarea></label>
+        <p class="small-note" id="narrativeHint"></p>
+      </fieldset>
+
+      <label class="review-check">
+        <input type="checkbox" id="wsReview">
+        <span data-i18n="wsReview">मैंने सब जाँच लिया है। यह सिर्फ़ तैयारी है, शिकायत जमा नहीं हुई है।</span>
+      </label>
+      <p class="small-note" id="reviewHint" data-i18n="reviewHint">डाउनलोड से पहले ऊपर वाला बॉक्स टिक करें। कुछ बदलते ही जाँच फिर से करनी होगी।</p>
+
+      <div class="row-gap">
+        <button type="button" class="btn btn-primary btn-big" id="wsExport" data-i18n="wsExport">फ़ाइल डाउनलोड करें (TXT)</button>
+        <button type="button" class="btn btn-secondary btn-big" id="wsPrint" data-i18n="wsPrint">प्रिंट / PDF बनाएँ</button>
+      </div>
+      <p class="small-note" data-i18n="wsExportNote">डाउनलोड की हुई फ़ाइल पर “जमा नहीं हुई” लिखा रहेगा। फ़ाइल आपके डिवाइस पर रहेगी — उसे संभालकर रखें।</p>
+
+      <div class="handoff">
+        <h3 class="h3" data-i18n="handoffT">असली शिकायत यहाँ जमा होती है</h3>
+        <p data-i18n="handoffS">आधिकारिक पोर्टल पर लॉगिन, पहचान और सबूत अपलोड आप खुद करेंगे। कवच आपकी ओर से कुछ जमा नहीं करता।</p>
+        <a class="btn btn-secondary btn-big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-i18n="handoffBtn">cybercrime.gov.in खोलें ↗</a>
+        <p class="small-note" data-i18n="suspectNote">अगर सिर्फ़ कोशिश हुई और पैसे नहीं गए, तो पोर्टल पर “Report Suspect” वाला रास्ता भी देखें।</p>
+      </div>
+    </form>
+    <button type="button" class="btn btn-link" data-back="after" data-i18n="back">← वापस</button>
+  </section>
+
+  <div class="reset-row">
+    <button type="button" class="btn btn-link danger-link" id="resetAll" data-i18n="resetAll">सब मिटाकर फिर शुरू करें</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <p data-i18n="footer">कवच एक स्वतंत्र AI सहायक है — बैंक, पुलिस या सरकार नहीं। मार्गदर्शन सामान्य जानकारी है, कानूनी सलाह नहीं।</p>
+</footer>
+
+<!-- Emergency ticket: always visible, works offline, no model needed -->
+<div class="emergency-bar" role="region" aria-label="Emergency help">
+  <a class="ticket" href="tel:1930">
+    <span class="ticket-label" data-i18n="ticketLabel">पैसे कटे या धमकी?</span>
+    <span class="ticket-number">1930</span>
+    <span class="ticket-sub" data-i18n="ticketSub">राष्ट्रीय साइबर हेल्पलाइन · बैंक को भी बताएँ</span>
+  </a>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

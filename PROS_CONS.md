@@ -1,0 +1,51 @@
+# Pros and cons — PRD review, and how each con was fixed in the build
+
+Reviewed: `Kavach_V4_PRD.pdf` (8 pp.) + `Kavach_V4_Master_Prompt.txt`,
+13 Dec 2026. Direction from vikram: target a 99+ judge score, fix the cons,
+keep it simple enough for a simple person, UI like the DHAROHAR
+website-learned design, never AI-generic, never claim a score not earned.
+
+## Pros (kept and built on)
+
+1. **Story-first, category-last.** “आराम से बताइए, क्या हुआ?” removes the
+   hardest step for a panicked person — naming the fraud type.
+2. **Correction as the demo.** Judge changes “installed” → “only received”
+   and watches advice disappear. This is the product's proof, not a feature list.
+3. **Requested ≠ lost, received ≠ opened ≠ installed.** The three classic
+   false-alarm traps are named and testable.
+4. **Blocked-step rule.** “Never repeat an impossible instruction” is a real
+   differentiator vs warning posters and chatbots.
+5. **Honest boundaries.** No auto-submit, no fake success, family gets no
+   private data, worksheet is preparation only.
+6. **Offline three-word checksum** (36 combos) — shareable state with zero
+   private data. Clever, judge-memorable.
+7. **Success metric is behavioural** (name + begin safest action), not
+   conversation length or model confidence.
+
+## Cons found → fix shipped in this build
+
+| # | Con in PRD / risk | Fix in build |
+|---|---|---|
+| 1 | Scope sprawl: Gemini Live + Dograh + Vosk + ClamAV + Firestore + FCM + QR pairing in one hackathon → half-working everything, simulation temptation | Shipped one complete no-key journey end-to-end. Live voice/Dograh explicitly **not wired**, prompt ready, labelled as needing credentials. Nothing simulated. |
+| 2 | Voice-first can exclude: noisy room, mic denied, cloud privacy unclear, elderly user | Text path is first-class and always works no-key. Browser speech button appears only if supported and is visibly labelled “may go to cloud”. Read-aloud (device TTS) for recap + action. |
+| 3 | Complexity creep: 7-stage conversation + worksheet with 15+ fields can overwhelm a simple person | Home = 1 question + 3 huge choices. One step per screen, ≥56px targets, big Devanagari, max 2 questions one at a time, one action at a time. Worksheet is optional and last. |
+| 4 | Keyword triage will miss paraphrases; PRD phrase set is curated (13 phrases) | Engine covers Hindi/Hinglish/English paraphrases: coercion without “digital arrest”, negations (“ऐप नहीं डाला, सिर्फ़ खोला”), Hindi number words, locked-out vs linked-device. 21 tests. Still honestly labelled deterministic, not “AI detection accuracy”. |
+| 5 | Amount handling: requested/debited/verified easily conflated; conflicting figures | Three separate fields; requested never prefills loss; reported debit never prefills verified; conflicts → disputed, never averaged/max-picked; worksheet reconciliation with mismatch warning. |
+| 6 | Helper-vs-victim confusion in recap and worksheet | Role detection + editable chip; recap uses उन्होंने for helper cases; worksheet relation prefilled as helper, narrative never auto-written in first person. |
+| 7 | Family pairing (QR, tokens, FCM) is heavy and privacy-risky for a prototype | Replaced with review screen + user-initiated share/copy of a generic “please call me” message. No transcript, amount or evidence can leak because none is in the message. Pairing deferred, stated openly. |
+| 8 | Emergency guidance could wait behind model/network | Fixed 1930 stamp-ticket always visible (even JS-off / offline), emergency interrupt screen before routine questions, bank number from card/official site only. |
+| 9 | AI-generic UI risk (gradients, glass, bento dashboard, emoji icons) | DHAROHAR-learned system: warm ivory paper, deep green ink, marigold, red only for emergency; Tiro Devanagari Hindi + Instrument Serif italic + DM Sans + Geist Mono; straight-line ruled grid, 01/02 index labels, step timeline, segmented controls, inline SVG shield/phone. No gradients, no glass, no emoji. |
+| 10 | Worksheet could be mistaken for a filed complaint | Every export/print stamped NOT SUBMITTED / जमा नहीं हुई; review checkbox invalidated on any edit; official portal handoff + Report Suspect note; raw story kept out of the form. |
+| 11 | Malicious instructions inside quoted messages/screenshots | All user strings via `textContent` only (XSS-safe); engine treats story as data; test case 9b proves an embedded instruction is inert. Server allowlist rejects extra tool fields. |
+| 12 | “99+” pressure could inflate claims | Built to that bar, reported with an honest scorecard and exact deductions (see QA.md). No score claimed without genuine evaluation. |
+
+## Cons that remain (not fixable in this build — stated, not hidden)
+
+- No live voice call tested (needs Gemini/Dograh credentials + billing approval).
+- No real-user comprehension test yet (PRD target: 5 participants, 4/5 pick
+  correct first action in 30s). Curated phrases ≠ fraud-detection accuracy.
+- Keyword engine will miss novel paraphrases a model might catch; the
+  correction chips are the safety net, and unknown stays unknown.
+- Browser speech quality/privacy depends on the user's browser vendor.
+- Worksheet fields follow the public NCRP checklist; the authenticated
+  portal form can differ — UI tells the user to check current instructions.
