@@ -21,6 +21,7 @@
       <p class="brand-sub" id="brandSub">साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है</p>
     </div>
   </div>
+  <p class="mode-badge" id="modeBadge" role="status">Offline मदद</p>
   <div class="lang-switch" role="group" aria-label="Language / भाषा">
     <button type="button" id="langHi" class="lang-btn is-on" aria-pressed="true">हिंदी</button>
     <button type="button" id="langEn" class="lang-btn" aria-pressed="false">English</button>
@@ -74,6 +75,12 @@
     <label class="field-label" for="storyText" data-i18n="storyLabel">आपकी बात</label>
     <textarea id="storyText" rows="6" autocomplete="off" placeholder="जैसे: मामा के नंबर से शादी का कार्ड आया…"></textarea>
 
+    <button type="button" class="btn btn-primary btn-big" id="voiceBtn" hidden>
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-i18n="voiceBtn">बात करके बताएँ</span>
+    </button>
+    <p class="small-note" id="voiceNote" hidden data-i18n="voiceNote">यह ब्राउज़र में आवाज़ से बातचीत है, फ़ोन कॉल नहीं। आवाज़ ब्राउज़र की सेवा से क्लाउड पर जा सकती है। रोकने के लिए “रोकें” दबाएँ।</p>
+    <button type="button" class="btn btn-secondary btn-big" id="stopVoiceBtn" hidden data-i18n="stopVoice">रोकें</button>
     <div class="row-gap">
       <button type="button" class="btn btn-ghost" id="micBtn" hidden>
         <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -112,6 +119,7 @@
     <h2 id="recapTitle" class="h2" data-i18n="recapTitle">क्या मैंने सही समझा?</h2>
     <blockquote class="recap-box"><p id="recapText"></p></blockquote>
     <button type="button" class="btn btn-ghost btn-small" id="readRecap" data-i18n="readAloud">सुनें</button>
+    <p class="small-note" id="geminiHint" hidden></p>
 
     <div id="questionBox" class="question-box" hidden>
       <p class="question-kicker" data-i18n="oneQuestion">एक छोटा सवाल</p>

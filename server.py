@@ -1,78 +1,70 @@
-"""Kavach Voice V4 — optional FastAPI server.
+"""Kavach Voice — FastAPI server for the Udaipur hackathon submission.
 
-Serves the static no-key app and exposes ONE tool endpoint with a strict
-server-side allowlist. The model (if ever connected) may only *propose* the
-three case fields; deterministic code returns ordered guidance and always
-requires on-screen human review. Nothing here sends, submits, calls a bank,
-or opens arbitrary links.
+Endpoints:
+  GET  /health          {ok, gemini_configured, mode} — no secrets
+  POST /api/converse    story text -> Gemini understanding (allowlisted enums)
+                        or labelled offline_deterministic fallback
+  POST /api/propose_case exactly file_action/account_misuse/money_lost
+  POST /api/prepare_alert can only open a family review; never sends
 
-Run:  pip install fastapi uvicorn   then   python server.py
-The app also works with no server at all: open index.html, or
-`python -m http.server 8000` in this folder.
+Gemini key comes only from GEMINI_API_KEY env (Render dashboard), or on the
+local VM from GEMINI_CONNECTOR=1 (Secure Vault surrogate helper). Nothing
+here submits a complaint, calls a bank, or logs story text.
+Run: pip install -r requirements.txt && python server.py
 """
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+
+import converse
 
 ROOT = Path(__file__).parent
-app = FastAPI(title="Kavach Voice V4", docs_url=None, redoc_url=None)
+app = FastAPI(title="Kavach Voice", docs_url=None, redoc_url=None)
+_limiter = converse.RateLimiter(limit=20, window=60)
 
-FILE_ACTIONS = {"received", "opened", "installed", "unknown"}
-YES_NO = {"yes", "no", "unknown"}
-ALLOWED_FIELDS = {"file_action", "account_misuse", "money_lost"}
-
-# Same priority order as core.js ACTION_ORDER.
-ACTION_ORDER = [
-    "end_coercion", "call_1930_bank", "bank_credential", "change_password",
-    "isolate_device", "whatsapp_recovery", "whatsapp_linked", "warn_contacts",
-    "two_step", "opened_check", "dont_open_verify", "preserve_evidence",
-    "report_suspect", "general_safe",
-]
-
-
-def actions_for(file_action: str, account_misuse: str, money_lost: str) -> list[str]:
-    found: set[str] = set()
-    if money_lost == "yes":
-        found.add("call_1930_bank")
-    if file_action == "installed":
-        found.add("isolate_device")
-    if account_misuse == "yes":
-        found.update({"whatsapp_linked", "warn_contacts", "two_step"})
-    if file_action == "opened":
-        found.add("opened_check")
-    if file_action == "received" and account_misuse != "yes":
-        found.update({"dont_open_verify", "report_suspect"})
-    if file_action != "unknown" or account_misuse == "yes" or money_lost == "yes":
-        found.add("preserve_evidence")
-    if not found:
-        found.add("general_safe")
-    return [a for a in ACTION_ORDER if a in found]
-
-
-def validate_propose_case(payload: object) -> tuple[bool, list[str]]:
-    """Exactly file_action / account_misuse / money_lost. Extra fields rejected."""
-    errors: list[str] = []
-    if not isinstance(payload, dict):
-        return False, ["payload must be an object"]
-    for key in payload:
-        if key not in ALLOWED_FIELDS:
-            errors.append(f"extra field rejected: {key}")
-    for key in ALLOWED_FIELDS:
-        if key not in payload:
-            errors.append(f"missing field: {key}")
-    if "file_action" in payload and payload["file_action"] not in FILE_ACTIONS:
-        errors.append("invalid file_action")
-    for key in ("account_misuse", "money_lost"):
-        if key in payload and payload[key] not in YES_NO:
-            errors.append(f"invalid {key}")
-    return (not errors), errors
+# Static allowlist: never serve source, docs or env files.
+STATIC = {
+    "/": "index.html", "/index.html": "index.html", "/deck.html": "deck.html",
+    "/styles.css": "styles.css", "/app.js": "app.js", "/core.js": "core.js",
+}
 
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "mode": "no-key static + allowlisted propose_case"}
+    configured = converse.gemini_configured()
+    return {"ok": True, "gemini_configured": configured,
+            "mode": "gemini_live" if configured else "offline_deterministic",
+            "model": converse.MODEL if configured else None}
+
+
+@app.post("/api/converse")
+async def api_converse(request: Request) -> JSONResponse:
+    if int(request.headers.get("content-length") or 0) > 16384:
+        return JSONResponse({"ok": False, "errors": ["payload too large"]},
+                            status_code=413)
+    client = request.client.host if request.client else "unknown"
+    if not _limiter.allow(client):
+        return JSONResponse(
+            {"ok": True, "mode": "offline_deterministic",
+             "reason": "rate_limited", "result": None, "review_required": True},
+            status_code=429)
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"ok": False, "errors": ["invalid JSON"]},
+                            status_code=400)
+    if not isinstance(payload, dict):
+        return JSONResponse({"ok": False, "errors": ["payload must be an object"]},
+                            status_code=422)
+    story = payload.get("story", "")
+    if not isinstance(story, str) or len(story) > converse.MAX_STORY_CHARS:
+        return JSONResponse({"ok": False, "errors": ["story missing or too long"]},
+                            status_code=422)
+    out = converse.converse(story, payload.get("language", "hi"),
+                            payload.get("revision", 1))
+    return JSONResponse(out, status_code=200 if out.get("ok") else 422)
 
 
 @app.post("/api/propose_case")
@@ -81,30 +73,43 @@ async def propose_case(request: Request) -> JSONResponse:
         payload = await request.json()
     except Exception:
         return JSONResponse({"ok": False, "errors": ["invalid JSON"]}, status_code=400)
-    ok, errors = validate_propose_case(payload)
-    if not ok:
+    errors = []
+    if not isinstance(payload, dict):
+        errors = ["payload must be an object"]
+    else:
+        allowed = {"file_action", "account_misuse", "money_lost"}
+        errors += [f"extra field rejected: {k}" for k in payload if k not in allowed]
+        errors += [f"missing field: {k}" for k in allowed if k not in payload]
+        if payload.get("file_action") not in converse.FILE_ACTIONS:
+            errors.append("invalid file_action")
+        for k in ("account_misuse", "money_lost"):
+            if payload.get(k) not in converse.YES_NO:
+                errors.append(f"invalid {k}")
+    if errors:
         return JSONResponse({"ok": False, "errors": errors}, status_code=422)
-    return JSONResponse({
-        "ok": True,
-        "actions": actions_for(payload["file_action"], payload["account_misuse"], payload["money_lost"]),
-        "review_required": True,  # a human confirms on screen before anything applies
-    })
+    result = {"file_action": payload["file_action"],
+              "account_misuse": payload["account_misuse"],
+              "money_lost": payload["money_lost"], "ongoing_threat": "unknown",
+              "credential_exposure": "unknown"}
+    return JSONResponse({"ok": True, "actions": converse.actions_for(result),
+                         "review_required": True})
 
 
 @app.post("/api/prepare_alert")
 async def prepare_alert() -> JSONResponse:
-    """Family callback: this can only open a review screen. It never sends."""
     return JSONResponse({"ok": True, "action": "open_family_review", "sent": False})
 
 
-@app.get("/")
-def index() -> FileResponse:
-    return FileResponse(ROOT / "index.html")
+def _static(name: str):
+    async def handler() -> FileResponse:
+        return FileResponse(ROOT / name)
+    return handler
 
 
-app.mount("/", StaticFiles(directory=ROOT), name="static")
+for route, filename in STATIC.items():
+    app.get(route)(_static(filename))
 
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "8000")))

@@ -1,0 +1,126 @@
+# Kavach Voice — Submission Package
+
+**Event:** Build with Gemini Mini Hackathon, Google Cloud Community Days Udaipur
+**Track:** End-to-End Calling Agent
+**Builder:** Vikram Kumar Shukla (solo)
+**Deadline:** 17 Dec 2026, 11:59 PM IST · Top-10 live pitch 20 Dec 2026
+
+**One-liner:** Kavach lets a frightened person tell their cyber-fraud story in
+Hindi, Hinglish or English — by voice or text — reflects it back for correction,
+and gives one safe step at a time, starting with 1930 when money or coercion
+is involved.
+
+**Links (fill after deploy):**
+- Live app: `https://kavach-voice.onrender.com` *(expected; confirm after Render deploy)*
+- GitHub repo: `https://github.com/Vikram-Shukl/kavach-voice` *(confirm after push)*
+- Pitch deck: `/deck.html` on the live app (printable, speaker notes included)
+
+## Description (paste-ready)
+
+Most cyber-fraud help starts by asking the victim to pick a category. Kavach
+starts with one question — “आराम से बताइए, क्या हुआ?” — and listens. The person
+speaks or types in Hindi, Hinglish or English; no account, no upload, no OTP
+ever requested. Gemini 2.5 Flash understands the account and proposes a
+two-sentence recap plus structured case fields (file received/opened/installed,
+account misuse, money lost, ongoing threat, credential exposure). Deterministic
+code validates every field against a server allowlist, scrubs any secret the
+model might echo, and decides the ordered actions — the model can never submit,
+send, or instruct a payment. The user corrects any fact on screen and the plan
+recomputes; a blocked step always gets a different safe route. Coercion or a
+debit interrupts everything with fixed 1930 + bank guidance that works even
+offline. Afterwards, an optional private worksheet prepares the complaint
+(transactions reconciled, review invalidated on edit, exports stamped
+NOT SUBMITTED) and hands off to cybercrime.gov.in, where the user files it
+themselves. If Gemini or the network is unavailable, a deterministic
+Hindi/Hinglish engine runs the same journey and the badge honestly reads
+“Offline मदद” instead of “Gemini live”. 31 automated tests pass; all demo data
+is fictional; no real call, complaint or bank action is ever made by the app.
+
+## What is live vs prepared (honest labels)
+
+| Piece | State |
+|---|---|
+| Browser voice conversation (SpeechRecognition + TTS) | Built; labelled browser/cloud, not a phone call; needs Chrome + mic permission to exercise |
+| Gemini understanding (`POST /api/converse`) | Live-verified on the build VM via Secure Vault connector (fictional stories, correct enums/recaps); on Render it needs `GEMINI_API_KEY` pasted by Vikram |
+| Deterministic offline engine | Live, 21 tests |
+| Converse validation/scrubbing | Live, 10 tests |
+| Worksheet, family review, deck, demo script | Built |
+| Real phone line (Dograh/Gemini Live audio) | **Not wired** — needs credentials, billing approval, retention checks. Not simulated. |
+| 5-person comprehension test | Not done yet — biggest remaining evidence gap |
+
+## Demo video script (60–90 seconds, exact clicks/lines)
+
+Setup: live URL open, Hindi default, badge visible. Fictional data only.
+Never dial 1930, never submit anything.
+
+1. **0:00 Home.** Say: “No category, no account. One question — आराम से
+   बताइए, क्या हुआ? The badge shows whether Gemini is actually live.”
+   Tap **अपनी बात बताएँ**.
+2. **0:10 Story.** Tap the first fictional example (wedding card, app
+   installed, ₹5,000 demanded, not sent). Tap **आगे बढ़ें**.
+3. **0:25 Recap.** Say: “₹5,000 was demanded, not sent — so no loss is
+   prefilled. Demanded is not debited.” Point at the three-word code.
+4. **0:40 Correction.** Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and अकाउंट
+   **हाँ → नहीं**. Say: “Watch the advice change — a warning poster cannot
+   do this.” Change back, tap **हाँ, सही है**.
+5. **0:55 Blocked.** Tap **यह नहीं हो पा रहा**. Say: “Stuck gets a different
+   safe route, never a repeat.”
+6. **1:05 Escalation.** Back to story, add “रुको, बैंक में ₹500 कटे दिख रहे
+   हैं।” Emergency screen interrupts. Say: “Money or coercion means 1930 and
+   the bank first — before any form. We do not dial in the demo.”
+7. **1:20 Close.** Show worksheet export stamped **NOT SUBMITTED** and the
+   cybercrime.gov.in handoff. Say: “Kavach prepares; the citizen files.
+   Gemini understands, code decides.”
+
+Voice variant (if mic cooperates): on the story screen tap **बात करके बताएँ**,
+let the greeting play, speak the example, and let the recap read aloud.
+**रोकें** stops voice instantly. If recognition fails twice, Kavach itself
+offers typing — show that honestly rather than retaking silently.
+
+## Judge Q&A — hardest questions
+
+**“What does this do that a warning message cannot?”**
+It listens, separates demanded from debited and received from installed, and
+changes its advice when you correct a fact. Demo step 4, live, judge picks
+the fact.
+
+**“Is this a real calling agent / phone call?”**
+No, and we label it so: it is a browser voice conversation (recognition +
+speech synthesis) with a Gemini brain and deterministic guardrails. A real
+phone line needs telephony credentials, consent and retention controls; we
+did not simulate one.
+
+**“What if Gemini hallucinates dangerous advice?”**
+The model only proposes enum fields and a recap. Server allowlist validation
+rejects bad enums, ignores extra fields, scrubs secrets, and deterministic
+code generates every action from a fixed priority list. The user confirms on
+screen before anything applies. Emergency guidance is fixed copy that needs
+no model.
+
+**“What if there is no internet / no key?”**
+The same journey runs on the deterministic Hindi/Hinglish engine, the badge
+reads “Offline मदद”, and the 1930 ticket is always visible. Demo reliability
+does not depend on venue Wi-Fi.
+
+**“Do you store people's stories?”**
+Story text is sent to the server/Gemini only in live mode, is never logged by
+the app, and worksheet data stays in page memory. Browser speech recognition
+may use the browser vendor's cloud and is labelled as such. No account, no
+database.
+
+**“Why not auto-file the complaint?”**
+Login, identity and evidence belong on the official portal. Auto-filing would
+create false confidence and legal risk. Kavach prepares a checked worksheet
+and hands off; exports are stamped NOT SUBMITTED.
+
+**“How accurate is the detection?”**
+31 automated tests cover the PRD cases, negations, paraphrases, corrections
+and validation attacks, and live Gemini was verified on fictional stories.
+That is not a detection-accuracy claim. The honest next evidence is the
+5-person comprehension test: can a simple person pick the correct first
+action within 30 seconds?
+
+**“What happens after the hackathon?”**
+Comprehension test first, then a consented phone line with a dedicated test
+number, retention review, and guidance re-verified against current RBI/PIB/
+NCRP pages before any public launch.

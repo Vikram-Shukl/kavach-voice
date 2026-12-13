@@ -1,10 +1,10 @@
-# QA — Kavach Voice V4 (13 Dec 2026)
+# QA — Kavach Voice (13 Dec 2026, submission build)
 
 Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
-## Automated tests — 21/21 pass
+## Automated tests — 31/31 pass (21 Node + 10 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 
@@ -31,26 +31,42 @@ Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 | Amounts | Hindi words (दो लाख, पाँच सौ) + digits (₹1,500) | pass |
 | Recap length | ≤2 sentences | pass |
 
-## Server + serving checks
+## Converse (Gemini brain) tests — 10/10 pass
 
-- `python -m http.server`: `/`, `/index.html`, `/styles.css`, `/app.js`,
-  `/core.js` all **200** (sizes 25,062 / 11,928 / 64,718 / 22,615 B).
+`python3 -m unittest discover -s tests` (pure logic, no FastAPI/network):
+mock Gemini accepted with ordered actions; extra fields ignored, never
+echoed; bad enum rejected to labelled offline; secret echo (OTP/account/PIN)
+scrubbed; no-key and transport-failure both labelled
+`offline_deterministic`, never Gemini; emergency actions first; recap capped
+at 2 sentences; story size + rate limits; payload carries runtime prompt +
+schema + untrusted-evidence rule.
+
+## Live verification (13 Dec 2026, build VM, fictional data only)
+
+- **Gemini brain live** via Secure Vault connector (`GEMINI_CONNECTOR=1`,
+  gemini-2.5-flash): PRD wedding-card story → correct recap, installed /
+  misuse yes / money no, ordered actions, ~2.6s. Received-only story →
+  received / money no. Key never entered the app or logs.
+- **FastAPI server live** in a venv (`pip install -r requirements.txt`):
+  `/health` → `gemini_configured:true, mode:gemini_live`;
+  `POST /api/converse` → `mode:gemini_live` with validated result;
+  `/` 200; `/server.py` 404 (static allowlist); propose_case extra field
+  rejected. Render deploy itself is **not** done — Vikram pastes the key.
 - `node --check app.js core.js`: syntax OK.
-- `server.py` compiles; allowlist logic exercised with FastAPI stubbed
-  (FastAPI is **not installed** in this VM — the live server was not run;
-  install step is in README). Valid payload accepted, extra field and bad
-  enum rejected, action order matches core.js.
-- XSS: no `innerHTML`/`eval`/`document.write` anywhere; 41 `textContent`
-  render sites in app.js.
+- XSS: no `innerHTML`/`eval`/`document.write` anywhere; user and model text
+  rendered with `textContent` only.
 
 ## Not verified (honest gaps)
 
 - No browser screenshot / Playwright run at 360/390/768/1280 in this build
   session — CSS breakpoints exist (760px, 400px), ≥56px targets, visible
   focus, reduced-motion support, but visual QA on real devices is pending.
-- Browser speech recognition not exercised (needs Chrome + mic + network);
-  it is labelled may-be-cloud, text path is the guaranteed route.
-- No live Gemini/Dograh call — credentials not wired, by design.
+- Browser speech recognition/TTS loop built but not exercised with a real
+  mic in this session (needs Chrome + mic + network); labelled may-be-cloud,
+  not a phone call; text path is the guaranteed route.
+- No real phone line (Dograh/Gemini Live audio) — not wired, not simulated.
+- Render deployment not done yet (Vikram's key-paste step); cold start and
+  deployed Gemini therefore unverified.
 - No participant comprehension test (PRD target: 5 people, 4/5 correct
   first action within 30s). Curated phrases do not prove detection accuracy.
 
@@ -65,6 +81,6 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
 | Simplicity of UX | 93 | −7 worksheet still long (optional, last); visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 90 | −10 live voice not wired; FastAPI not run live here |
-| Demo readiness (2-min script, fictional data) | 94 | −6 family pairing is share/copy, not QR pairing |
-| **Overall self-score** | **≈93** | A real judge + live voice + 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| Technical completeness (tests, allowlist, offline) | 94 | −6 no real phone line; Render deploy + deployed-key check pending |
+| Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
+| **Overall self-score** | **≈94** | Live Gemini brain + voice loop + deck moved it up from ≈93. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

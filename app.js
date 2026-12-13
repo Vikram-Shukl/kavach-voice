@@ -1,5 +1,6 @@
-/* Kavach Voice V4 — UI logic. All user strings rendered with textContent only.
-   Nothing is auto-sent. No network calls. State lives in memory only. */
+/* Kavach Voice — UI logic. User strings via textContent only. Nothing is
+   auto-sent/submitted. Story text goes to /api/converse only when served
+   over http(s); the badge always shows the real mode (Gemini live/offline). */
 (function () {
   'use strict';
   var C = window.KavachCore;
@@ -15,12 +16,20 @@
       c1t: 'अपनी बात बताएँ', c1s: 'लिखकर या बोलकर, अपने शब्दों में',
       c2t: 'अभी मदद चाहिए', c2s: 'धमकी मिल रही है या पैसे कटे हैं — पहले यह',
       c3t: 'शिकायत तैयार करें', c3s: 'निजी वर्कशीट भरें, जमा आप खुद करेंगे',
-      privacyNote: 'आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।',
+      privacyNote: 'कोई खाता नहीं। ऊपर का बैज बताता है कि Gemini live है या Offline मदद। Gemini live होने पर आपकी लिखी बात समझने के लिए सर्वर और Gemini को जाती है; Offline में सब इसी डिवाइस पर होता है। OTP, PIN या पासवर्ड कभी मत लिखिए।',
       storyTitle: 'क्या हुआ, अपने शब्दों में लिखिए',
       storyHint: 'जैसे किसी अपने को बताते हैं। नाम, नंबर, OTP या पासवर्ड मत लिखिए। रुककर सोच सकते हैं — कोई जल्दी नहीं।',
       storyLabel: 'आपकी बात',
       storyPlaceholder: 'जैसे: मामा के नंबर से शादी का कार्ड आया…',
       micBtn: 'बोलकर लिखें',
+      voiceBtn: 'बात करके बताएँ', stopVoice: 'रोकें',
+      voiceNote: 'यह ब्राउज़र में आवाज़ से बातचीत है, फ़ोन कॉल नहीं। आवाज़ ब्राउज़र की सेवा से क्लाउड पर जा सकती है। रोकने के लिए “रोकें” दबाएँ।',
+      voiceGreeting: 'नमस्ते, मैं कवच का AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आराम से बताइए, क्या हुआ?',
+      voiceMore: 'और कुछ बताना चाहते हैं?',
+      voiceFail: 'आवाज़ ठीक से सुनाई नहीं दी। कोई बात नहीं — लिखकर बताइए, या नीचे के बटन इस्तेमाल कीजिए।',
+      modeLive: 'Gemini live', modeOffline: 'Offline मदद',
+      thinking: 'आपकी बात समझ रहे हैं…',
+      hintPrefix: 'पहला कदम सुझाव: ',
       micWarn: 'ध्यान दें: बोलकर लिखना आपके ब्राउज़र की सेवा है और आवाज़ क्लाउड पर जा सकती है। लिखना हमेशा इसी डिवाइस पर रहता है।',
       micListening: 'सुन रहे हैं… बोलिए। फिर से दबाकर रोकें।',
       micError: 'बोलकर लिखना नहीं हो पाया। कोई बात नहीं — लिखकर बताइए, वही काफी है।',
@@ -117,12 +126,20 @@
       c1t: 'Tell what happened', c1s: 'Type or speak, in your own words',
       c2t: 'I need help now', c2s: 'Being threatened, or money debited — this first',
       c3t: 'Prepare a complaint', c3s: 'Fill a private worksheet; you submit it yourself',
-      privacyNote: 'What you type never leaves this device. No account, no upload. The speak-to-type button is your browser\u2019s service and may send audio to the cloud, so it is labelled separately.',
+      privacyNote: 'No account. The badge above shows whether Gemini is live or you are on Offline help. When Gemini is live, your typed account goes to the server and Gemini so it can be understood; offline, everything stays on this device. Never write an OTP, PIN or password.',
       storyTitle: 'Write what happened, in your own words',
       storyHint: 'Like telling someone you trust. Do not write names, numbers, OTPs or passwords. Take your time — there is no hurry.',
       storyLabel: 'Your account',
       storyPlaceholder: 'Example: A wedding card came from my uncle\u2019s number…',
       micBtn: 'Speak to type',
+      voiceBtn: 'Talk to Kavach', stopVoice: 'Stop',
+      voiceNote: 'This is a voice conversation in your browser, not a phone call. Audio may go to the cloud through your browser\u2019s service. Tap Stop any time.',
+      voiceGreeting: 'Hello, I am Kavach, an AI assistant. Please leave out OTPs, PINs and passwords. Take your time — what happened?',
+      voiceMore: 'Would you like to tell me more?',
+      voiceFail: 'I could not hear that clearly. That is fine — please type instead, or use the buttons below.',
+      modeLive: 'Gemini live', modeOffline: 'Offline help',
+      thinking: 'Understanding what you said…',
+      hintPrefix: 'First-step suggestion: ',
       micWarn: 'Note: speak-to-type is your browser\u2019s service and audio may go to the cloud. Typing always stays on this device.',
       micListening: 'Listening… speak now. Tap again to stop.',
       micError: 'Speak-to-type did not work. That is fine — typing is enough.',
@@ -266,6 +283,21 @@
   var planStatus = {};       /* id -> done | blocked-done | skipped */
   var questionsLeft = [];
   var emergencyReturn = 'recap';
+  var mode = 'offline_deterministic'; /* badge shows the REAL mode, always */
+  var geminiRecap = null, geminiQuestion = null, geminiHint = '';
+  var revision = 0, voiceMode = false, voiceFails = 0, voiceAskedMore = false;
+
+  function setMode(m) {
+    mode = m === 'gemini_live' ? 'gemini_live' : 'offline_deterministic';
+    var b = $('modeBadge');
+    b.textContent = mode === 'gemini_live' ? t().modeLive : t().modeOffline;
+    b.classList.toggle('is-live', mode === 'gemini_live');
+  }
+  if (/^https?:$/.test(location.protocol) && window.fetch) {
+    fetch('/health').then(function (r) { return r.json(); })
+      .then(function (h) { setMode(h && h.gemini_configured ? 'gemini_live' : 'offline_deterministic'); })
+      .catch(function () { setMode('offline_deterministic'); });
+  }
 
   function t() { return T[lang]; }
   function el(tag, cls, text) {
@@ -295,7 +327,7 @@
     var em = document.createElement('em'); em.textContent = t().hero2; hero.appendChild(em);
     $('storyText').placeholder = t().storyPlaceholder;
     $('familyMsg').textContent = t().familyMsg;
-    renderExamples();
+    renderExamples(); setMode(mode);
     updateNarrativeHint(); updateReconcile(); renderTxLabels();
     if (state) renderRecap(false);
     if (plan.length) renderAction();
@@ -343,7 +375,61 @@
   /* ---------- speech: visibly labelled browser service, may be cloud ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recog = null, listening = false;
-  if (SR) { $('micBtn').hidden = false; $('micWarn').hidden = false; }
+  if (SR) {
+    $('micBtn').hidden = false; $('micWarn').hidden = false;
+    $('voiceBtn').hidden = false; $('voiceNote').hidden = false;
+  }
+  function stopVoice() {
+    voiceMode = false;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (recog && listening) { try { recog.stop(); } catch (e) {} }
+    $('stopVoiceBtn').hidden = true;
+  }
+  $('stopVoiceBtn').addEventListener('click', stopVoice);
+  function listenOnce(onSaid) {
+    if (!SR) return;
+    if (window.speechSynthesis) speechSynthesis.cancel(); /* barge-in */
+    recog = new SR();
+    recog.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    recog.interimResults = false;
+    var got = false;
+    recog.onstart = function () { listening = true; $('micStatus').textContent = t().micListening; };
+    recog.onresult = function (e) {
+      got = true; voiceFails = 0;
+      $('micStatus').textContent = '';
+      onSaid(e.results[0][0].transcript);
+    };
+    recog.onerror = function () { voiceFail(); };
+    recog.onend = function () {
+      listening = false;
+      if (!got && voiceMode) voiceFail(); /* silence is never treated as "no" */
+    };
+    try { recog.start(); } catch (e) { voiceFail(); }
+  }
+  function voiceFail() {
+    if (!voiceMode) { $('micStatus').textContent = t().micError; return; }
+    voiceFails++;
+    if (voiceFails === 1 && !voiceAskedMore) {
+      voiceAskedMore = true;
+      $('micStatus').textContent = t().voiceMore;
+      speak(t().voiceMore, function () {
+        if (voiceMode) listenOnce(voiceSaid);
+      });
+    } else {
+      $('micStatus').textContent = t().voiceFail; /* offer text/buttons */
+      stopVoice(); $('storyText').focus();
+    }
+  }
+  function voiceSaid(said) {
+    var box = $('storyText');
+    box.value = (box.value ? box.value.replace(/\s+$/, '') + ' ' : '') + said;
+    submitStory();
+  }
+  $('voiceBtn').addEventListener('click', function () {
+    voiceMode = true; voiceFails = 0; voiceAskedMore = false;
+    $('stopVoiceBtn').hidden = false;
+    speak(t().voiceGreeting, function () { if (voiceMode) listenOnce(voiceSaid); });
+  });
   $('micBtn').addEventListener('click', function () {
     if (listening && recog) { recog.stop(); return; }
     recog = new SR();
@@ -360,11 +446,12 @@
     recog.onend = function () { listening = false; if ($('micStatus').textContent === t().micListening) $('micStatus').textContent = ''; };
     try { recog.start(); } catch (e) { $('micStatus').textContent = t().micError; }
   });
-  function speak(text) {
-    if (!window.speechSynthesis) return;
+  function speak(text, onDone) {
+    if (!window.speechSynthesis) { if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'; u.rate = 0.95;
+    if (onDone) { u.onend = onDone; u.onerror = onDone; }
     speechSynthesis.speak(u);
   }
   $('readRecap').addEventListener('click', function () { speak($('recapText').textContent); });
@@ -374,14 +461,63 @@
   });
 
   /* ---------- story -> triage ---------- */
-  $('storySubmit').addEventListener('click', function () {
+  function finishStory() {
+    questionsLeft = C.clarifyingQuestions(state);
+    if (C.isEmergency(state)) { openEmergency(state, 'recap'); return; }
+    renderRecap(true); show('recap');
+    if (voiceMode) {
+      var say = $('recapText').textContent;
+      if (!$('questionBox').hidden) say += ' ' + $('questionText').textContent;
+      speak(say);
+    }
+  }
+  function mergeGemini(result) {
+    /* Gemini proposes; deterministic state keeps amounts and any stronger
+       local signal. User correction chips remain the final word. */
+    if (result.file_action !== 'unknown') state.file_action = result.file_action;
+    ['account_misuse', 'money_lost', 'ongoing_threat'].forEach(function (k) {
+      if (result[k] === 'yes' || state[k] === 'unknown') state[k] = result[k];
+    });
+    if (result.credential_exposure !== 'unknown') state.credential_exposure = result.credential_exposure;
+    geminiRecap = { hi: result.recap_hi, en: result.recap_en };
+    geminiQuestion = result.clarifying_question || null;
+    geminiHint = result.first_action_hint || '';
+  }
+  function submitStory() {
     var story = $('storyText').value.trim();
     state = C.extract(story);
     approved = false; plan = []; planIndex = 0; planStatus = {};
-    questionsLeft = C.clarifyingQuestions(state);
-    if (C.isEmergency(state)) openEmergency(state, 'recap');
-    else { renderRecap(true); show('recap'); }
-  });
+    geminiRecap = null; geminiQuestion = null; geminiHint = '';
+    revision++;
+    /* Emergency never waits for the network or the model. */
+    if (C.isEmergency(state) || !/^https?:$/.test(location.protocol) || !window.fetch) {
+      if (!/^https?:$/.test(location.protocol)) setMode('offline_deterministic');
+      finishStory(); return;
+    }
+    var myRevision = revision;
+    $('micStatus').textContent = t().thinking;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch('/api/converse', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ story: story, language: lang, revision: myRevision }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (out) {
+      if (timer) clearTimeout(timer);
+      if (myRevision !== revision) return; /* stale callback discarded */
+      $('micStatus').textContent = '';
+      if (out && out.mode === 'gemini_live' && out.result) {
+        setMode('gemini_live'); mergeGemini(out.result);
+      } else setMode('offline_deterministic');
+      finishStory();
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      if (myRevision !== revision) return;
+      $('micStatus').textContent = '';
+      setMode('offline_deterministic'); finishStory();
+    });
+  }
+  $('storySubmit').addEventListener('click', submitStory);
 
   function openEmergency(st, returnTo) {
     emergencyReturn = returnTo || 'home';
@@ -403,7 +539,10 @@
   function renderRecap(resetQuestions) {
     if (!state) return;
     if (resetQuestions) questionsLeft = C.clarifyingQuestions(state);
-    $('recapText').textContent = C.recap(state, lang);
+    $('recapText').textContent = (geminiRecap && geminiRecap[lang]) || C.recap(state, lang);
+    var hint = $('geminiHint');
+    hint.hidden = !geminiHint;
+    if (geminiHint) hint.textContent = t().hintPrefix + geminiHint;
     $('checksumLine').textContent = t().checksum(C.checksumWords(state));
     renderQuestion(); renderChips();
   }
@@ -418,12 +557,13 @@
     if (!questionsLeft.length) { box.hidden = true; return; }
     var qid = questionsLeft[0];
     box.hidden = false;
-    $('questionText').textContent = t()[qid];
+    $('questionText').textContent = geminiQuestion || t()[qid];
     var btns = $('questionBtns'); btns.textContent = '';
     Q_OPTIONS[qid].forEach(function (opt) {
       var b = el('button', 'seg-btn', t()[opt[1]]); b.type = 'button';
       b.addEventListener('click', function () {
         state = C.applyAnswer(state, qid, opt[0]);
+        geminiQuestion = null;
         approved = false;
         questionsLeft = questionsLeft.slice(1);
         if (C.isEmergency(state)) { openEmergency(state, 'recap'); return; }
@@ -453,6 +593,7 @@
         b.addEventListener('click', function () {
           if (state[field] === opt[0]) return;
           state = C.applyCorrection(state, field, opt[0]);
+          geminiRecap = null; geminiQuestion = null; geminiHint = '';
           approved = false; plan = []; planIndex = 0; planStatus = {};
           questionsLeft = C.clarifyingQuestions(state);
           renderRecap(false);
@@ -466,6 +607,10 @@
     approved = true;
     plan = C.actionsFor(state); planIndex = 0; planStatus = {};
     renderAction(); show('action');
+    if (voiceMode) {
+      var a = ACTIONS[plan[0]][lang];
+      speak(a.t + '. ' + t().why + ': ' + a.w);
+    }
   });
 
   /* ---------- one action at a time ---------- */
@@ -632,6 +777,8 @@
   /* ---------- clear / reset wipes all state ---------- */
   function resetAll() {
     if (!window.confirm(t().resetConfirm)) return;
+    stopVoice(); revision++;
+    geminiRecap = null; geminiQuestion = null; geminiHint = '';
     state = null; approved = false; plan = []; planIndex = 0; planStatus = {}; questionsLeft = [];
     $('storyText').value = ''; $('micStatus').textContent = ''; $('familyStatus').textContent = '';
     form.reset();

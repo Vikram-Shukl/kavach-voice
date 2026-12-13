@@ -1,4 +1,13 @@
-# कवच Kavach Voice V4
+# कवच Kavach Voice
+
+**Build with Gemini Mini Hackathon · CCD Udaipur · End-to-End Calling Agent track**
+Deadline 17 Dec 2026 11:59 PM IST · Pitch 20 Dec · Solo: Vikram Kumar Shukla
+Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.html`
+
+> **Judge in 30 seconds:** open the app, tap **अपनी बात बताएँ**, tap the first
+> fictional example, submit. ₹5,000 demanded is *not* prefilled as lost.
+> Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and watch the plan change. The badge
+> always shows the real mode: **Gemini live** or **Offline मदद**.
 
 Hindi-first cyber first aid for India. A worried person tells what happened in
 their own words — Hindi, Hinglish or English — and Kavach reflects it back,
@@ -26,21 +35,38 @@ python -m http.server 8000
 Open <http://127.0.0.1:8000>. On Windows use `py -m http.server 8000` if
 `python` is not on PATH.
 
-### Optional FastAPI server (allowlisted tool endpoint)
+### FastAPI server (Gemini brain + allowlisted tools)
 ```bat
-pip install fastapi uvicorn
+pip install -r requirements.txt
 python server.py
 ```
-Serves the same app plus `POST /api/propose_case`, which accepts **exactly**
-`file_action`, `account_misuse`, `money_lost`, rejects extra fields, and
-returns ordered guidance with `review_required: true`. `prepare_alert` can
-only open a family review — it never sends.
+- `GET /health` → `{ok, gemini_configured, mode}` (no secrets)
+- `POST /api/converse` → story text to Gemini 2.5 Flash
+  (`KAVACH_GEMINI_MODEL`) with `Incident_Agent_Prompt.txt` as system
+  instruction; structured JSON validated against a strict allowlist, secrets
+  scrubbed, rate/size limited, story never logged. No key / failure →
+  labelled `offline_deterministic` and the frontend uses `core.js`.
+- `POST /api/propose_case` accepts **exactly** `file_action`,
+  `account_misuse`, `money_lost`; extra fields rejected;
+  `review_required: true` always. `prepare_alert` only opens a review.
+
+Key comes only from `GEMINI_API_KEY` env (Render dashboard; see
+`render.yaml`, `sync: false`). On the local build VM, `GEMINI_CONNECTOR=1`
+uses the Muse Secure Vault surrogate helper — the key never enters the app.
+
+### Deploy (Render free plan)
+`render.yaml` is ready: build `pip install -r requirements.txt`, start
+`python server.py`, health `/health`. Vikram's 2-minute step: create the
+Render service from the GitHub repo and paste `GEMINI_API_KEY` in the
+dashboard. Free plan cold start can take ~50s — open the live URL before
+the demo and check the badge reads **Gemini live**.
 
 ### Tests
 ```bat
 node --test "tests/*.test.js"
 ```
-21 tests, no dependencies. See `QA.md`.
+31 tests: 21 Node triage/correction tests + 10 Python converse-validation
+tests (`python3 -m unittest discover -s tests`). See `QA.md`.
 
 ## How it works
 
@@ -50,7 +76,10 @@ node --test "tests/*.test.js"
 | `styles.css` | Warm ivory paper, deep green ink, marigold accent, red only for emergency; ruled grid, numbered index labels |
 | `core.js` | Deterministic Hindi/Hinglish/English triage engine (UMD — same code in browser and Node tests) |
 | `app.js` | UI flow, full Hindi/English, one action at a time, worksheet, family review |
-| `server.py` | Optional FastAPI + server-side allowlist validation |
+| `server.py` | FastAPI: `/health`, `/api/converse`, allowlisted tools, static allowlist |
+| `converse.py` | Pure Gemini-brain logic: payload, validation, secret scrubbing, offline labelling |
+| `deck.html` | 8-slide pitch deck, printable, speaker notes |
+| `docs/SUBMISSION.md` | Track, description, demo script, judge Q&A |
 | `Incident_Agent_Prompt.txt` | Runtime voice-agent instructions only (for a future live voice route) |
 | `tests/core.test.js` | Master-prompt §06 cases 1–9 logic + correction journeys |
 
@@ -68,11 +97,19 @@ are stamped **NOT SUBMITTED / जमा नहीं हुई**; family message
 only sent by the user; user text is rendered with `textContent` only, so a
 malicious instruction inside a story is inert.
 
-## What is NOT in this build (needs credentials + explicit approval)
+## Voice + Gemini (what is live, what is not)
 
-- Live Gemini voice conversation (Google ADK / Gemini Live) — prompt is
-  ready in `Incident_Agent_Prompt.txt`; no key is wired, no call is simulated.
-- Dograh phone line — not connected; no number bought, nothing published.
+- **Browser voice conversation:** “बात करके बताएँ” speaks the greeting,
+  listens (hi-IN/en-IN), reads the recap/question/first action aloud;
+  **रोकें** cancels speech + mic (barge-in). Silence is never “no”; after two
+  recognition failures Kavach offers typing/buttons. Labelled honestly:
+  browser service, may use cloud, **not a phone call**.
+- **Gemini brain:** live-verified on the build VM through the Secure Vault
+  connector with fictional stories (correct recap + enums, ~3s). On Render it
+  activates when Vikram pastes `GEMINI_API_KEY`; until then the badge reads
+  **Offline मदद** and nothing pretends otherwise.
+- **Not wired:** real phone line (Dograh / Gemini Live audio), local Vosk,
+  ClamAV, Firestore/FCM pairing. No number bought, no call simulated.
 - Local Vosk speech, ClamAV file scan, Firestore/FCM family pairing — the
   family flow here is review + user-initiated share/copy only.
 - Browser speech recognition is the browser's own service and **may be
@@ -80,8 +117,10 @@ malicious instruction inside a story is inert.
 
 ## Privacy
 
-Typed stories and worksheet data stay in page memory on the device. Nothing
-is uploaded, logged or stored. “सब मिटाकर फिर शुरू करें” wipes state
+In **Offline मदद** mode typed stories stay on the device. In **Gemini live**
+mode the story text is sent to the Kavach server and Gemini to be understood;
+the app never logs it and stores nothing. Worksheet data stays in page
+memory either way. “सब मिटाकर फिर शुरू करें” wipes state
 (downloaded files and clipboard copies are outside the page's reach — the UI
 says so). The three-word code (e.g. डाला · फैला · बचा) encodes only the three
 case categories — all 36 combinations, reversible, no name/amount/detail.

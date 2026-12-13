@@ -1,7 +1,10 @@
 # Kavach V4 — 2-minute demo script
 
-Setup: open `index.html` (or `python -m http.server 8000`). Hindi default.
-Use only the fictional examples. Never call 1930 or submit anything in demo.
+Setup: open the live URL (wake Render free plan ~1 min early) or
+`index.html` locally. Hindi default. Check the badge: **Gemini live** when
+the key is deployed, **Offline मदद** otherwise — say which one it is, out
+loud. Use only fictional examples. Never call 1930 or submit anything.
+60–90s video version: `docs/SUBMISSION.md`.
 
 **0:00–0:20 — One question.**
 Home screen. “No categories, no account. One question — आराम से बताइए, क्या
@@ -34,9 +37,10 @@ no incident, no amount. “It is never auto-sent — the user chooses.”
 Open worksheet: add two transactions, show reconciliation mismatch warning,
 edit a field and watch review invalidate, export TXT stamped
 **NOT SUBMITTED**. Point at cybercrime.gov.in handoff.
-Close honestly: “Text triage, actions and worksheet are live and tested
-(21/21). Live Gemini/Dograh voice is not wired — it needs credentials, and
-we did not simulate it. Browser speech is labelled as possibly cloud.”
+Close honestly: “Gemini understands, deterministic code decides, and the
+badge never lies about which mode you are in. 31/31 tests. This is a browser
+voice conversation, not a phone call — a real line needs credentials and
+consent, and we did not simulate it.”
 
 If asked “what does this do that a warning message cannot?” — repeat the
 0:40 correction live and let the judge pick the fact to change.

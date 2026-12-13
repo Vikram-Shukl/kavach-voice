@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कवच Kavach — Pitch Deck · Build with Gemini, CCD Udaipur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--paper2:#F3ECDC;--ink:#123B2A;--soft:#33513F;--marigold:#C77F0A;
+--bright:#E6A817;--red:#B3261E;--line:#D8CFBB;--card:#FFFDF7;
+--serif:"Tiro Devanagari Hindi","Instrument Serif",Georgia,serif;
+--sans:"DM Sans","Noto Sans Devanagari",system-ui,sans-serif;
+--mono:"Geist Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper2);color:var(--ink);font-family:var(--sans);font-size:20px;line-height:1.55}
+.slide{max-width:1060px;min-height:88vh;margin:28px auto;background:var(--paper);
+  border:2px solid var(--ink);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 47px,rgba(18,59,42,.045) 47px 48px)}
+.kicker{font-family:var(--mono);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--marigold);font-weight:600;margin:0 0 18px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0 0 22px}
+h1{font-size:clamp(48px,8vw,88px)} h2{font-size:clamp(38px,6vw,62px)}
+em{font-style:italic;color:var(--marigold)}
+.lede{font-size:24px;color:var(--soft);max-width:34em}
+.big{font-family:var(--serif);font-size:clamp(28px,4.4vw,42px);line-height:1.4}
+.rows{border-top:2px solid var(--ink);margin-top:26px}
+.row{display:flex;gap:22px;padding:20px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.no{font-family:var(--mono);color:var(--marigold);font-weight:600;font-size:15px}
+.row strong{font-size:25px;display:block}
+.row span{color:var(--soft)}
+.quote{border-left:6px solid var(--bright);background:var(--card);padding:24px 28px;
+  font-family:var(--serif);font-size:clamp(25px,4vw,36px);line-height:1.45;margin:24px 0}
+.ticket{display:inline-flex;gap:16px;align-items:center;border:2.5px dashed var(--red);
+  border-radius:6px;padding:10px 24px;background:#FFF9F4;color:var(--red);font-weight:700}
+.ticket b{font-family:var(--mono);font-size:40px}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-family:var(--mono);
+  font-weight:600;letter-spacing:.14em;padding:8px 18px;transform:rotate(-3deg)}
+.foot{margin-top:auto;padding-top:30px;display:flex;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.notes{max-width:1060px;margin:-14px auto 28px;padding:14px 28px;background:var(--card);
+  border:1.5px dashed var(--marigold);font-size:17px;color:var(--soft)}
+.notes b{color:var(--ink)}
+@media print{body{background:#fff}.slide{margin:0;border:0;min-height:auto;page-break-after:always}.notes{display:none}}
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="kicker">Build with Gemini · CCD Udaipur · End-to-End Calling Agent</p>
+  <h1>आराम से बताइए,<br><em>क्या हुआ?</em></h1>
+  <p class="lede"><strong>कवच Kavach</strong> — Hindi-first cyber first aid. A frightened
+  person does not need to know what kind of fraud this is. They tell their story;
+  Kavach reflects it, lets them correct it, and gives one safe step at a time.</p>
+  <p class="ticket">पैसे कटे या धमकी? <b>1930</b></p>
+  <div class="foot"><span>VIKRAM KUMAR SHUKLA · SOLO</span><span>01 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> Open in Hindi with the one question. No categories, no account, no form first. Say clearly: independent AI assistant, not government, not a phone call — a browser voice conversation.</aside>
+
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h2>“मुझे नहीं पता ये किस<br>तरह का <em>फ्रॉड</em> है।”</h2>
+  <div class="rows">
+    <div class="row"><span class="no">01</span><div><strong>Complaint portals ask for a category first</strong><span>The person least able to name the fraud is the one who just lived it.</span></div></div>
+    <div class="row"><span class="no">02</span><div><strong>Warnings cannot listen</strong><span>A poster cannot tell “₹5,000 demanded” from “₹5,000 debited” — and that difference changes everything.</span></div></div>
+    <div class="row"><span class="no">03</span><div><strong>Panic makes people obey the caller</strong><span>Digital-arrest pressure works because the next safe step is not in front of them.</span></div></div>
+  </div>
+  <div class="foot"><span>KAVACH</span><span>02 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> One line each. Do not invent statistics. The wedge is category-free storytelling in Hindi/Hinglish.</aside>
+
+<section class="slide">
+  <p class="kicker">Live demo · Tell → Check → One step</p>
+  <div class="quote">“मामा के नंबर से शादी का कार्ड आया। मैंने ऐप डाल लिया।
+  अब मेरे नंबर से भी वही फ़ाइल जा रही है। पाँच हज़ार माँगे थे, मैंने भेजे नहीं।”</div>
+  <div class="rows">
+    <div class="row"><span class="no">01</span><div><strong>बात करके बताएँ — browser voice, labelled cloud</strong><span>Greeting, listening, recap read aloud, Stop = barge-in. Text always works.</span></div></div>
+    <div class="row"><span class="no">02</span><div><strong>Gemini understands, guardrails decide</strong><span>Recap in ≤2 sentences. Requested ₹5,000 is never prefilled as lost.</span></div></div>
+    <div class="row"><span class="no">03</span><div><strong>One action, why, how to check</strong><span>कर लिया · यह नहीं हो पा रहा · बात सुधारें</span></div></div>
+  </div>
+  <div class="foot"><span>FICTIONAL DEMO DATA ONLY</span><span>03 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> Run the fictional example live. Point at the mode badge — “Gemini live” only when it truly is. If venue Wi-Fi fails, the badge flips to Offline मदद and the same journey continues.</aside>
+
+<section class="slide">
+  <p class="kicker">The judge’s hardest question</p>
+  <h2>What does this do that a<br>warning message <em>cannot?</em></h2>
+  <p class="big">Change one fact — “ऐप डाला” → “सिर्फ़ मिली” — and watch the advice
+  change. Isolation and linked-device steps disappear. “Don’t open, verify”
+  appears. A correction clears the old approval and recomputes the plan.</p>
+  <p class="lede">Let the judge pick the fact to change. That is the product.</p>
+  <div class="foot"><span>CORRECTION PROOF</span><span>04 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> Invite a judge to choose the correction. Received ≠ opened ≠ installed; demanded ≠ debited; helper ≠ victim.</aside>
+
+<section class="slide">
+  <p class="kicker">When the person is stuck</p>
+  <h2>“WhatsApp खुल ही<br>नहीं रहा।”</h2>
+  <p class="big">Kavach never repeats an impossible instruction. It switches to a
+  different safe route: warn contacts from another phone, then official account
+  recovery. Blocked is a state we design for, not an error.</p>
+  <div class="rows">
+    <div class="row"><span class="no">→</span><div><strong>Emergency interrupts everything</strong><span>Coercion or a debit jumps straight to fixed 1930 + bank guidance — before any question, even if the model or network fails.</span></div></div>
+  </div>
+  <div class="foot"><span>BLOCKED-STEP ROUTE</span><span>05 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> Tap यह नहीं हो पा रहा live. Then add “बैंक में ₹500 कटे” and show the emergency interrupt. Never dial 1930 in the demo.</aside>
+
+<section class="slide">
+  <p class="kicker">Safety &amp; honesty</p>
+  <h2>Help first.<br><em>Paperwork later.</em></h2>
+  <div class="rows">
+    <div class="row"><span class="no">01</span><div><strong>Never asks for OTP, PIN or password</strong><span>Secrets are scrubbed server-side even if a model echoes one.</span></div></div>
+    <div class="row"><span class="no">02</span><div><strong>Worksheet is preparation, not a filing</strong><span><span class="stamp">NOT SUBMITTED</span> &nbsp;Real submission happens by the user on cybercrime.gov.in.</span></div></div>
+    <div class="row"><span class="no">03</span><div><strong>No simulation, no false success</strong><span>Mode badge shows Gemini live vs Offline मदद. Family message is generic and user-sent only.</span></div></div>
+  </div>
+  <div class="foot"><span>1930 · CYBERCRIME.GOV.IN</span><span>06 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> Honesty is a feature: no fake call timer, no threat percentage, no government branding, no promised refund.</aside>
+
+<section class="slide">
+  <p class="kicker">How it is built</p>
+  <h2>Gemini understands.<br><em>Code decides.</em></h2>
+  <div class="rows">
+    <div class="row"><span class="no">01</span><div><strong>Gemini 2.5 Flash + runtime safety prompt</strong><span>Structured JSON: recap, three case fields, threat, credential exposure, one clarifying question.</span></div></div>
+    <div class="row"><span class="no">02</span><div><strong>Server allowlist validation</strong><span>Bad enums rejected, extra fields ignored, secrets scrubbed, rate + size limits, story never logged.</span></div></div>
+    <div class="row"><span class="no">03</span><div><strong>Deterministic Hindi/Hinglish engine underneath</strong><span>Same journey offline. Emergency path needs no model at all.</span></div></div>
+    <div class="row"><span class="no">04</span><div><strong>31 automated tests passing</strong><span>21 triage/correction tests + 10 converse-validation tests. Fictional data only.</span></div></div>
+  </div>
+  <div class="foot"><span>FASTAPI · VANILLA JS · NO ACCOUNT</span><span>07 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> The model proposes; deterministic code disposes. That is why a hallucination cannot become an instruction to pay, submit or share a code.</aside>
+
+<section class="slide">
+  <p class="kicker">Impact &amp; close</p>
+  <h2>One person, one story,<br><em>one safe step.</em></h2>
+  <p class="big">Success is not a completed form. It is a worried person who can
+  name and begin the safest next action — and explain how to check it.</p>
+  <p class="lede">Next: five-person comprehension test with fictional cases,
+  then a real phone line only with consent, credentials and retention controls.
+  Until then, we label exactly what is live — and what is not.</p>
+  <p class="ticket">कवच <b>1930</b></p>
+  <div class="foot"><span>THANK YOU · सवाल?</span><span>08 / 08</span></div>
+</section>
+<aside class="notes"><b>Speaker:</b> Close on the outcome, invite the correction test again, and state the honest next step. Do not claim a score.</aside>
+
+</body>
+</html>
