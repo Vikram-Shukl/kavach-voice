@@ -4,8 +4,15 @@
 (verified), credits **471 left** (500 free, no payment/card/number/telephony).
 Agent **Kavach**: https://app.dograh.com/workflow/16115?view=canvas — v2
 **Draft, not published**, voice **Anika** (Hindi female), feminine grammar
-live (greeting "Namaste, main Kavach ki AI sahayak hoon. OTP, PIN ya password
-mat bataiye. Aaram se bataiye, kya hua?"). Dograh default LLM stack (Gemini
+live (greeting in the caller's language — Hindi "Namaste, main Kavach ki
+AI sahayak hoon. Aaram se bataiye, kya hua?", English by time of day in
+India, Marwadi "Khamma Ghani", Punjabi "Sat Sri Akal", Bengali "Nomoskar",
+Marathi "Namaskar", Gujarati "Kem Cho", Tamil "Vanakkam",
+Telugu/Kannada/Malayalam "Namaskaram/Namaskara", Odia "Namaskar", Urdu
+"Assalamualaikum", Bhojpuri "Pranam", Haryanvi "Ram Ram" — then ask what
+happened; no OTP/PIN warning in the greeting, that rule stays internal:
+never ask for a code, warn only if the person is about to share one or
+asks). Dograh default LLM stack (Gemini
 BYOK key not entered), STT **Multilingual Auto-detect**, hints Hindi+English
 only; LANGUAGE rule now covers Hindi/Hinglish/English + Marathi, Bengali,
 Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi (voice quality may

@@ -57,7 +57,10 @@ test('text: plain human microcopy, no AI greeting', () => {
   for (const s of ['1930', '112', '181', 'NOT SUBMITTED']) {
     assert.ok(html.includes(s) || app.includes(s), 'fact: ' + s);
   }
-  assert.ok(app.includes('Never share an OTP, PIN or password'));
+  // no OTP/PIN warning in greeting/opening lines (vikram, 14 Dec);
+  // contextual safety copy stays in the privacy note
+  assert.ok(!app.includes('Never share an OTP, PIN or password'));
+  assert.ok(app.includes('Never type an OTP, PIN or password'));
 });
 
 test('suggestion sub-lines exist in every shell language', () => {

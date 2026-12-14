@@ -152,6 +152,46 @@
     return String(text == null ? '' : text).replace(/1930/g, SPOKEN_HELPLINE);
   }
 
+  /* Greeting in the person's own language, then ask what happened.
+     No OTP/PIN warning in the greeting: the safety rule stays internal
+     (never ask for a code; warn only if the person is about to share
+     one or asks). English greeting follows the time of day in IST. */
+  var GREETINGS = {
+    hi: 'नमस्ते, मैं कवच हूँ। आराम से बताइए, क्या हुआ?',
+    hinglish: 'Namaste, main Kavach hoon. Aaram se bataiye, kya hua?',
+    marwadi: 'Khamma Ghani, main Kavach hoon. Aaram su batao, kai hoyo?',
+    pa: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ ਕਵਚ ਹਾਂ। ਆਰਾਮ ਨਾਲ ਦੱਸੋ, ਕੀ ਹੋਇਆ?',
+    bn: 'নমস্কার, আমি কবচ। আরাম করে বলুন, কী হয়েছে?',
+    mr: 'नमस्कार, मी कवच आहे. निवांत सांगा, काय झालं?',
+    gu: 'કેમ છો, હું કવચ છું. નિરાંતે કહો, શું થયું?',
+    ta: 'வணக்கம், நான் கவச். நிதானமாகச் சொல்லுங்கள், என்ன நடந்தது?',
+    te: 'నమస్కారం, నేను కవచ్. నెమ్మదిగా చెప్పండి, ఏమైంది?',
+    kn: 'ನಮಸ್ಕಾರ, ನಾನು ಕವಚ್. ನಿಧಾನವಾಗಿ ಹೇಳಿ, ಏನಾಯಿತು?',
+    ml: 'നമസ്കാരം, ഞാൻ കവച് ആണ്. സാവധാനം പറയൂ, എന്താണ് സംഭവിച്ചത്?',
+    or: 'ନମସ୍କାର, ମୁଁ କବଚ। ଧୀରେ କୁହନ୍ତୁ, କଣ ହେଲା?',
+    ur: 'السلام علیکم، میں کاوچ ہوں۔ آرام سے بتائیے، کیا ہوا؟',
+    bhojpuri: 'Pranam, hum Kavach bani. Aaram se batain, ka bhail?',
+    haryanvi: 'Ram Ram, main Kavach su. Aaram te batao, ke hoya?'
+  };
+  var GREETING_ALIASES = { raj: 'marwadi', rajasthani: 'marwadi', marwari: 'marwadi',
+    bho: 'bhojpuri', hry: 'haryanvi', odia: 'or', punjabi: 'pa', bengali: 'bn',
+    marathi: 'mr', gujarati: 'gu', tamil: 'ta', telugu: 'te', kannada: 'kn',
+    malayalam: 'ml', urdu: 'ur', hindi: 'hi', english: 'en' };
+  function istHour(date) {
+    var d = date instanceof Date ? date : new Date();
+    return Math.floor(((d.getUTCHours() * 60 + d.getUTCMinutes() + 330) % 1440) / 60);
+  }
+  function greetingFor(lang, date) {
+    var code = String(lang || 'en').toLowerCase();
+    code = GREETING_ALIASES[code] || code;
+    if (code === 'en') {
+      var h = istHour(date);
+      var part = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+      return part + ', I am Kavach. Tell me, what happened?';
+    }
+    return GREETINGS[code] || greetingFor('en', date);
+  }
+
   /* ---------- ordered, deduplicated actions ---------- */
   var ACTION_ORDER = ['end_coercion','call_1930_bank','bank_credential','change_password',
     'isolate_device','whatsapp_recovery','whatsapp_linked','warn_contacts','two_step',
@@ -535,6 +575,7 @@
   return { extract: extract, actionsFor: actionsFor, isEmergency: isEmergency,
     markHelplineSaid: markHelplineSaid,
     spokenText: spokenText, SPOKEN_HELPLINE: SPOKEN_HELPLINE,
+    greetingFor: greetingFor, GREETINGS: GREETINGS,
     validateComplaint: validateComplaint, draftNarrative: draftNarrative,
     buildProforma: buildProforma, proformaText: proformaText, websiteGuide: websiteGuide,
     clarifyingQuestions: clarifyingQuestions, applyAnswer: applyAnswer, applyCorrection: applyCorrection,

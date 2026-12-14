@@ -12,7 +12,7 @@
       step1: 'बताएँ', step2: 'जाँचें', step3: 'पहला कदम', step4: 'शिकायत',
       kicker: 'एक-एक कदम',
       hero1: 'कवच से', hero2: 'बात कीजिए',
-      callSub: 'यह जानना ज़रूरी नहीं कि फ्रॉड किस तरह का है। OTP, PIN या पासवर्ड यहाँ कभी मत बताइए।',
+      callSub: 'यह जानना ज़रूरी नहीं कि फ्रॉड किस तरह का है। बस बताइए क्या हुआ।',
       callStart: 'Call शुरू करें', callName: 'कवच',
       callHonest: 'यह call browser में चलती है, phone line पर नहीं। आवाज़ browser की speech service से cloud पर जा सकती है।',
       typeInstead: 'लिखकर बताना है?', callMute: 'Mute', callEnd: 'Call खत्म करें',
@@ -26,7 +26,7 @@
       callEnded: 'Call खत्म हो गई',
       callNoMic: 'यहाँ mic नहीं मिल रहा। नीचे लिखकर बताइए, वही काफी है।',
       callPlanT: 'पहला कदम', callSeeSteps: 'कदम देखें',
-      lede: 'मैं कवच हूँ, एक AI सहायक। OTP, PIN या पासवर्ड मत बताइए। बस बताइए क्या हुआ।',
+      lede: 'मैं कवच हूँ, एक AI सहायक। बस बताइए क्या हुआ।',
       greet1: 'क्या हुआ?', greet2: 'अपने शब्दों में बताइए। पहला कदम कवच निकाल देगा।',
       navNewCall: 'नई call', navCall: 'Call करें', navFile: 'फ़ाइल जाँचें',
       navSafety: 'महिला सुरक्षा', navGuide: 'शिकायत guide', navLink: 'Link जाँचें',
@@ -57,7 +57,7 @@
       micBtn: 'बोलकर लिखें',
       voiceBtn: 'बोलकर बताएँ', stopVoice: 'रोकें',
       voiceNote: 'यह ब्राउज़र में आवाज़ से बातचीत है, फ़ोन कॉल नहीं। आवाज़ ब्राउज़र की सेवा से क्लाउड पर जा सकती है। रोकने के लिए “रोकें” दबाएँ।',
-      voiceGreeting: 'नमस्ते, मैं कवच हूँ। OTP, PIN या पासवर्ड मत बताइए। बताइए, क्या हुआ?',
+      voiceGreeting: 'नमस्ते, मैं कवच हूँ। आराम से बताइए, क्या हुआ?',
       voiceMore: 'और कुछ?',
       voiceFail: 'आवाज़ साफ़ नहीं आई। नीचे लिखकर बताइए, या button इस्तेमाल कीजिए।',
       modeLive: 'Gemini live', modeOffline: 'Offline मदद',
@@ -241,7 +241,7 @@
       step1: 'Describe', step2: 'Check', step3: 'First step', step4: 'Complaint',
       kicker: 'One step at a time',
       hero1: 'Talk to', hero2: 'Kavach',
-      callSub: 'No need to know what kind of fraud it is. Never share an OTP, PIN or password here.',
+      callSub: 'No need to know what kind of fraud it is. Just say what happened.',
       callStart: 'Start call', callName: 'Kavach',
       callHonest: 'This call runs in your browser, not on a phone line. Your voice may go to the cloud through the browser\u2019s speech service.',
       typeInstead: 'Prefer to type?', callMute: 'Mute', callEnd: 'End call',
@@ -255,7 +255,7 @@
       callEnded: 'Call ended',
       callNoMic: 'The mic is not available here. Type below instead — it works the same.',
       callPlanT: 'Your first step', callSeeSteps: 'See the steps',
-      lede: 'I am Kavach, an AI assistant. Never share an OTP, PIN or password. Just say what happened.',
+      lede: 'I am Kavach, an AI assistant. Just say what happened.',
       greet1: 'What happened?', greet2: 'Tell it in your own words. Kavach works out the first step.',
       navNewCall: 'New call', navCall: 'Call', navFile: 'Check a file',
       navSafety: 'Women safety', navGuide: 'Filing guide', navLink: 'Check a link',
@@ -286,7 +286,7 @@
       micBtn: 'Dictate',
       voiceBtn: 'Talk instead', stopVoice: 'Stop',
       voiceNote: 'Voice runs in your browser, not on a phone line. Audio may go to the cloud through the browser\u2019s speech service.',
-      voiceGreeting: 'Hello, I am Kavach. Never share an OTP, PIN or password. Tell me what happened.',
+      voiceGreeting: 'Hello, I am Kavach. Tell me, what happened.',
       voiceMore: 'Anything else?',
       voiceFail: 'I could not hear that. Type it below, or use the buttons.',
       modeLive: 'Gemini live', modeOffline: 'Offline help',
@@ -553,6 +553,11 @@
     var merged = {}; Object.keys(base).forEach(function (k) { merged[k] = base[k]; });
     Object.keys(shell).forEach(function (k) { merged[k] = shell[k]; });
     return merged;
+  }
+  /* Spoken greeting in the selected language (English: time of day, IST).
+     No OTP/PIN warning in the greeting; that rule stays internal. */
+  function voiceGreeting() {
+    return (C && C.greetingFor) ? C.greetingFor(lang, new Date()) : t().voiceGreeting;
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -829,7 +834,7 @@
   $('voiceBtn').addEventListener('click', function () {
     voiceMode = true; voiceFails = 0; voiceAskedMore = false;
     $('stopVoiceBtn').hidden = false;
-    speak(t().voiceGreeting, function () { if (voiceMode) listenOnce(voiceSaid); });
+    speak(voiceGreeting(), function () { if (voiceMode) listenOnce(voiceSaid); });
   });
   $('micBtn').addEventListener('click', function () {
     if (listening && recog) { recog.stop(); return; }
@@ -991,7 +996,7 @@
   }
   function startBrowserCall() {
     if (!SR) { callFallback(t().callNoMic); return; }
-    speak(t().voiceGreeting, function () {
+    speak(voiceGreeting(), function () {
       if (callActive && !callMuted && !dograhMode) listenOnce(voiceSaid);
     });
   }
@@ -1004,7 +1009,7 @@
     $('capYouWrap').hidden = true; $('capYou').textContent = '';
     $('callMute').classList.remove('is-on');
     $('callMute').setAttribute('aria-pressed', 'false');
-    setCapKavach(t().voiceGreeting);
+    setCapKavach(voiceGreeting());
     setCallState('connecting');
     show('call');
     if (callTimerId) clearInterval(callTimerId);

@@ -142,9 +142,16 @@ recapping it; never repeat it in later replies, summaries or closings unless
 the person asks again or a genuinely new money-loss fact emerges. Otherwise
 first_action_hint must NOT mention 1930 at all (file, harassment, link and
 credential-only cases get their own first step).
-Reply in the user's language: Hindi, Hinglish, English, Marathi, Bengali,
-Tamil, Telugu, Kannada, Malayalam, Gujarati or Punjabi; switch when they
-switch. Voice quality may vary by language.
+Reply in the user's language: Hindi, Hinglish, English, Punjabi, Bengali,
+Marathi, Marwadi/Rajasthani, Gujarati, Tamil, Telugu, Kannada, Malayalam,
+Odia, Urdu, Bhojpuri or Haryanvi; switch when they switch. Greet in their
+language (Hindi Namaste, English by time of day in India, Marwadi Khamma
+Ghani, Punjabi Sat Sri Akal, Bengali Nomoskar, Marathi Namaskar, Gujarati
+Kem Cho, Tamil Vanakkam, Telugu/Kannada/Malayalam Namaskaram/Namaskara,
+Odia Namaskar, Urdu Assalamualaikum, Bhojpuri Pranam, Haryanvi Ram Ram),
+then ask what happened. No OTP/PIN warning in the greeting or opening;
+never ask for a code, warn only if the person is about to share one or
+asks. Voice quality may vary by language.
 """
 
 

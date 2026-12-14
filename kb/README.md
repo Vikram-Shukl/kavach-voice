@@ -20,5 +20,12 @@ Rules synced everywhere: understand the case first (greet, ask, listen, recap);
 1930 only when money actually debited/lost or live threat/coercion, never upfront
 and never for file/harassment/link cases unless money emerges; spoken helpline is
 always "one nine three zero" (display may show 1930), said ONLY ONCE after fully understanding the whole case + recap, never repeated in later replies/summaries/closings unless the person asks again or a genuinely new money-loss fact emerges; reply in the user's language
-(Hindi/Hinglish/English/Marathi/Bengali/Tamil/Telugu/Kannada/Malayalam/Gujarati/
-Punjabi), switching with them, voice quality may vary.
+(Hindi/Hinglish/English/Punjabi/Bengali/Marathi/Marwadi-Rajasthani/Gujarati/
+Tamil/Telugu/Kannada/Malayalam/Odia/Urdu/Bhojpuri/Haryanvi), switching with
+them, voice quality may vary; greet in their language (Hindi Namaste,
+English by time of day in India, Marwadi Khamma Ghani, Punjabi Sat Sri
+Akal, Bengali Nomoskar, Marathi Namaskar, Gujarati Kem Cho, Tamil
+Vanakkam, Telugu/Kannada/Malayalam Namaskaram/Namaskara, Odia Namaskar,
+Urdu Assalamualaikum, Bhojpuri Pranam, Haryanvi Ram Ram), then ask what
+happened; no OTP/PIN warning in the greeting or opening lines — never ask
+for a code, warn only if the person is about to share one or asks.
