@@ -33,6 +33,14 @@ STATIC = {
     "/styles.css": "styles.css", "/app.js": "app.js", "/core.js": "core.js",
     "/filecheck.js": "filecheck.js", "/i18n.js": "i18n.js",
     "/vendor/gsap.min.js": "vendor/gsap.min.js",
+    "/assets/logo.png": "assets/logo.png",
+    "/assets/logo-tile-192.png": "assets/logo-tile-192.png",
+    "/assets/logo-tile-512.png": "assets/logo-tile-512.png",
+    "/assets/favicon.ico": "assets/favicon.ico",
+    "/assets/favicon-16.png": "assets/favicon-16.png",
+    "/assets/favicon-32.png": "assets/favicon-32.png",
+    "/assets/favicon-48.png": "assets/favicon-48.png",
+    "/assets/apple-touch-icon.png": "assets/apple-touch-icon.png",
 }
 
 

@@ -1560,3 +1560,14 @@ html[data-theme="geist"] .composer-pill textarea{border:0;box-shadow:none;backgr
 #screen-call.is-on{animation:none}
 
 .call-diag{font-size:11px;opacity:.55;text-align:center;margin:8px auto 0;max-width:560px;word-break:break-word}
+
+/* Kavach logo (vikram's navy script K on cream) */
+.brand-mark{width:30px;height:30px;background:#FDF8F5;border:1px solid rgba(8,28,51,.14);
+  border-radius:8px;overflow:visible;clip-path:none}
+.brand-logo{display:block;width:23px;height:23px;object-fit:contain}
+html[data-theme="geist"] .brand-mark,html[data-theme="raycast"] .brand-mark,
+html[data-theme="linear"] .brand-mark{background:#FDF8F5;border-color:rgba(8,28,51,.14);
+  clip-path:none}
+html[data-theme="geist"] .brand-mark{border-radius:7px}
+#screen-call .call-logo{width:46px;height:46px;object-fit:contain;border-radius:12px;
+  margin:0 auto 8px;box-shadow:0 8px 28px rgba(0,0,0,.35)}

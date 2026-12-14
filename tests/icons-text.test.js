@@ -15,7 +15,7 @@ const I18N = require(path.join(root, 'i18n.js'));
 test('icons: verbatim Lucide set, licence noted, no hand-drawn paths left', () => {
   assert.ok(html.includes('Icons: Lucide (lucide.dev), ISC licence'));
   for (const name of ['phone', 'phone-call', 'phone-off', 'mic', 'mic-off',
-    'arrow-up', 'shield-check', 'file-search', 'file-warning',
+    'arrow-up', 'file-search', /* shield-check retired: vikram logo is the brand mark */ 'file-warning',
     'heart-handshake', 'life-buoy', 'book-open', 'globe', 'link-2',
     'file-text', 'languages', 'chevrons-up-down', 'plus', 'menu', 'x',
     'check', 'download', 'arrow-left', 'arrow-right',

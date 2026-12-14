@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kavach — What happened?</title>
 <meta name="description" content="Cyber fraud? Say what happened. Kavach gives you the first safe step and prepares your complaint. Not a government service.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234ADE80%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%20%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%20%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
@@ -17,8 +20,7 @@
 
 <div class="app-shell">
 <aside class="sidebar" id="sidebar" aria-label="Kavach menu">
-  <div class="side-brand"><span class="brand-mark" aria-hidden="true">K<i class="brand-dot"></i></span>
-    <svg class="lucide lucide-shield-check shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+  <div class="side-brand"><span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logo.png" alt=""><i class="brand-dot"></i></span>
     <div>
       <p class="brand-name">Kavach</p>
       <p class="brand-sub" id="brandSub">Cyber first aid · Not a government service</p>
@@ -101,6 +103,7 @@
   <section id="screen-call" class="screen" aria-labelledby="callTitle" data-call-state="connecting">
     <div class="call-stage">
       <div class="call-top">
+        <img class="call-logo" src="assets/logo-tile-192.png" alt="" aria-hidden="true">
         <h2 id="callTitle" class="call-name" data-i18n="callName">Kavach</h2>
         <p class="call-status" id="callStatus" role="status">Connecting to Kavach…</p>
         <p class="call-timer mono" id="callTimer">00:00</p>
