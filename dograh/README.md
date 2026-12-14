@@ -7,15 +7,21 @@ Agent **Kavach**: https://app.dograh.com/workflow/16115?view=canvas — v2
 live (greeting "Namaste, main Kavach ki AI sahayak hoon. OTP, PIN ya password
 mat bataiye. Aaram se bataiye, kya hua?"). Dograh default LLM stack (Gemini
 BYOK key not entered), STT **Multilingual Auto-detect**, hints Hindi+English
-only, LANGUAGE rule live. **Test Chat PASS** (13 Dec): wedding-card recap +
-correction question; "bank mein 500 kate" -> first-sentence 1930 escalation.
+only; LANGUAGE rule now covers Hindi/Hinglish/English + Marathi, Bengali,
+Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi (voice quality may
+vary by language — honest note in prompt). **Test Chat PASS** (13 Dec): wedding-card recap +
+correction question; "bank mein 500 kate" -> after hearing the story, first line one nine three zero + bank (spoken digits).
 **Test Audio audible voice VERIFIED on Vikram's phone browser (14 Dec)** —
 desktop Chrome produced no audible TTS with Arushi or Anika (YouTube audio
 fine), phone worked. **Multilanguage verified:** English story -> full
-English recap; Hinglish "Bank mein paise cut gaye hain" -> first sentence
-1930 + Hinglish follow-up. Prompt flaw (OTP question before 1930) fixed with
-HARD RULE in Dograh prompt, `../Incident_Agent_Prompt.txt` and
-`workflow.json` guardrails. No phone number attached; not a real inbound
+English recap; Hinglish "Bank mein paise cut gaye hain" -> one nine three zero first line +
+Hinglish follow-up. Rule synced 14 Dec evening after live feedback (agent
+said 1930 without understanding the case): understand first (greet, ask,
+listen, recap); 1930 only when money actually debited/lost or live
+threat/coercion, never upfront, never for file/harassment/link cases
+unless money emerges; spoken helpline always "one nine three zero".
+Live Dograh prompt must be re-pasted from `../Incident_Agent_Prompt.txt`
+and re-published for this to take effect on the call. No phone number attached; not a real inbound
 line. Complaint help: after safety actions the agent offers guided
 questions + a NOT SUBMITTED proforma for cybercrime.gov.in; it never fills
 or submits on the portal.
@@ -68,7 +74,7 @@ Draft, greeting + full runtime prompt in the Start Node, Hindi voice
 1. **Audible TTS retest** in his own Chrome (spoken input already verified
    14 Dec): check speaker/output device and browser tab audio, run Test
    Audio again and confirm the agent's voice is actually heard; note
-   greeting, recap accuracy, 1930 clarity, barge-in and silence handling;
+   greeting, recap accuracy, one nine three zero clarity (spoken English digits), no 1930 before understanding the case, barge-in and silence handling;
    log pass/fail + credit balance in `../QA.md`.
 2. **Optional Gemini BYOK:** paste his own Gemini API key into Dograh's key
    field himself (never repo/chat) if he wants the Dograh agent on Gemini
@@ -107,8 +113,9 @@ than the exact label. Docs: <https://docs.dograh.com>.
    `gemini-2.5-flash`, the model the web app is verified with; if the
    picker shows a different Flash id, use it and write the exact id down.
 7. **Language/voice:** set speech-to-text and text-to-speech to Hindi
-   (hi-IN). Pick a calm, clear Hindi voice. The agent must accept
-   Hindi/Hinglish/English and reply in the caller's language.
+   (hi-IN). Pick a calm, clear Hindi voice. The agent must reply in the caller's language: Hindi, Hinglish,
+   English, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati
+   or Punjabi, switching when they switch; voice quality may vary.
 8. **Interruptions:** enable caller barge-in if Dograh offers it — Kavach
    must stop speaking when the caller speaks.
 9. **Test Chat first** (text). Run every rehearsal case in

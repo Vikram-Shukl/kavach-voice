@@ -15,3 +15,10 @@ authority). This is general information, not legal advice.
 | `04-women-safety.md` | Harassment, stalking, fake profile: 112 / 181 |
 | `05-file-check.md` | Unknown file/APK guidance, encrypted files |
 | `06-link-check.md` | Suspicious link / number / UPI guidance |
+
+Rules synced everywhere: understand the case first (greet, ask, listen, recap);
+1930 only when money actually debited/lost or live threat/coercion, never upfront
+and never for file/harassment/link cases unless money emerges; spoken helpline is
+always "one nine three zero" (display may show 1930); reply in the user's language
+(Hindi/Hinglish/English/Marathi/Bengali/Tamil/Telugu/Kannada/Malayalam/Gujarati/
+Punjabi), switching with them, voice quality may vary.

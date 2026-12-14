@@ -6,7 +6,7 @@ Keywords: pareshan, gande message, dirty messages, stalking, peecha, fake profil
 - Save proof first: uncropped screenshots showing the message, username/profile link and date/time; screen-record disappearing content; do not delete chats.
 - Then report and block on the platform.
 - Immediate danger: call **112**. Women helpline: **181**.
-- If money was demanded or paid, also call **1930**.
+- Only if money was actually paid/lost, also call **one nine three zero** (1930). Money merely demanded: do not pay, save proof — no helpline line needed.
 
 ## Which portal category
 Keywords: category, other cyber crime, women children section, bullying, sexting, NCW

@@ -144,6 +144,13 @@
     return s;
   }
 
+  /* Spoken helpline is always English digits, one by one. Display text
+     may show 1930; anything sent to TTS goes through spokenText(). */
+  var SPOKEN_HELPLINE = 'one nine three zero';
+  function spokenText(text) {
+    return String(text == null ? '' : text).replace(/1930/g, SPOKEN_HELPLINE);
+  }
+
   /* ---------- ordered, deduplicated actions ---------- */
   var ACTION_ORDER = ['end_coercion','call_1930_bank','bank_credential','change_password',
     'isolate_device','whatsapp_recovery','whatsapp_linked','warn_contacts','two_step',
@@ -152,9 +159,12 @@
   function actionsFor(s) {
     var set = {};
     function add(id) { set[id] = true; }
-    if (s.ongoing_threat === 'yes') add('end_coercion');
+    /* Understand first: 1930 only when money actually debited/lost or
+       live threat/coercion. File/harassment/link and credential-only
+       cases never get the helpline unless money loss emerges. */
+    if (s.ongoing_threat === 'yes') { add('end_coercion'); add('call_1930_bank'); }
     if (s.money_lost === 'yes') add('call_1930_bank');
-    if (s.credential_exposure === 'banking') { add('bank_credential'); if (s.money_lost !== 'yes') add('call_1930_bank'); }
+    if (s.credential_exposure === 'banking') add('bank_credential');
     if (s.credential_exposure === 'password' || s.credential_exposure === 'banking') add('change_password');
     if (s.file_action === 'installed') add('isolate_device');
     if (s.account_misuse === 'yes' && s.access === 'locked_out') { add('whatsapp_recovery'); add('warn_contacts'); }
@@ -167,7 +177,7 @@
   }
 
   function isEmergency(s) {
-    return s.ongoing_threat === 'yes' || s.money_lost === 'yes' || s.credential_exposure === 'banking';
+    return s.ongoing_threat === 'yes' || s.money_lost === 'yes'; /* credential-only: secure account, no 1930 interrupt */
   }
 
   /* At most 2 routine questions, one at a time, only if the answer changes the action.
@@ -504,6 +514,7 @@
   }
 
   return { extract: extract, actionsFor: actionsFor, isEmergency: isEmergency,
+    spokenText: spokenText, SPOKEN_HELPLINE: SPOKEN_HELPLINE,
     validateComplaint: validateComplaint, draftNarrative: draftNarrative,
     buildProforma: buildProforma, proformaText: proformaText, websiteGuide: websiteGuide,
     clarifyingQuestions: clarifyingQuestions, applyAnswer: applyAnswer, applyCorrection: applyCorrection,

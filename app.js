@@ -883,7 +883,7 @@
     if (callActive) { setCapKavach(text); setCallState('speaking'); }
     if (!window.speechSynthesis) { if (onDone) onDone(); return; }
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
+    var u = new SpeechSynthesisUtterance(C && C.spokenText ? C.spokenText(text) : String(text).replace(/1930/g, 'one nine three zero')); /* caption keeps 1930, voice says one nine three zero */
     u.lang = I18N.locale(lang); u.rate = 0.95; u.pitch = 1.0;
     var voice = bestVoice(u.lang);
     if (voice) u.voice = voice;

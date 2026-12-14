@@ -6,7 +6,7 @@ Keywords: complaint ke baad, acknowledgement, track complaint, status, FIR nahi,
 - Track it on cybercrime.gov.in under "Track Your Complaint" with mobile number + acknowledgement number.
 - The acknowledgement number is NOT an FIR — it only proves the complaint was received.
 - Soft copy at a police station is not compulsory in every case. Go for an FIR when the amount is large, harassment is involved, the suspect is identifiable, the bank asks for an FIR, or the portal complaint is not acted on. Take acknowledgement printout, ID, evidence and bank statement.
-- If 1930 was called first, complete the portal complaint with that same acknowledgement ID — do not create a second complaint.
+- If one nine three zero (1930) was called first, complete the portal complaint with that same acknowledgement ID — do not create a second complaint.
 
 ## Zero FIR
 Keywords: zero FIR, thana, police station, BNSS 173, e-zero, dusra ilaka

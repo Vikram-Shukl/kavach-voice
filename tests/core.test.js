@@ -80,8 +80,9 @@ test('case 7a: coercion paraphrase without "digital arrest"', () => {
 test('case 7b: shared banking code — bank first, code never echoed', () => {
   const s = C.extract('मैंने OTP बता दिया था।');
   assert.equal(s.credential_exposure, 'banking');
-  assert.equal(C.isEmergency(s), true);
+  assert.equal(C.isEmergency(s), false); /* understand first: no 1930 interrupt without money lost/threat */
   assert.ok(C.actionsFor(s).includes('bank_credential'));
+  assert.ok(!C.actionsFor(s).includes('call_1930_bank'));
   assert.ok(!C.recap(s, 'hi').match(/\d{4,}/));
 });
 
@@ -207,4 +208,32 @@ test('recap is at most two sentences', () => {
   const s = C.extract('मामा के नंबर से कार्ड आया। मैंने ऐप डाल लिया। मेरे नंबर से मैसेज जा रहे हैं। पाँच हज़ार माँगे थे, भेजे नहीं।');
   const sentences = C.recap(s, 'hi').split('।').filter(x => x.trim());
   assert.ok(sentences.length <= 2, C.recap(s, 'hi'));
+});
+
+test('1930 rule: understand first, helpline only on money lost or live threat', () => {
+  const base = { ongoing_threat: 'no', money_lost: 'no', credential_exposure: 'none',
+    file_action: 'received', account_misuse: 'no', access: 'available' };
+  assert.ok(!C.actionsFor(base).includes('call_1930_bank'), 'file case: no 1930');
+  assert.ok(!C.actionsFor({ ...base, file_action: 'unknown', account_misuse: 'yes' })
+    .includes('call_1930_bank'), 'harassment/misuse case: no 1930');
+  assert.ok(C.actionsFor({ ...base, money_lost: 'yes' }).includes('call_1930_bank'));
+  const threat = C.actionsFor({ ...base, ongoing_threat: 'yes' });
+  assert.equal(threat[0], 'end_coercion'); assert.ok(threat.includes('call_1930_bank'));
+  assert.equal(C.spokenText('1930 par call kariye'), 'one nine three zero par call kariye');
+  assert.ok(!C.spokenText('call 1930 now').includes('1930'));
+});
+
+test('prompt, workflow and KB carry the synced rules', () => {
+  const fs = require('fs');
+  const prompt = fs.readFileSync(__dirname + '/../Incident_Agent_Prompt.txt', 'utf8');
+  const wf = fs.readFileSync(__dirname + '/../dograh/workflow.json', 'utf8');
+  const kb = fs.readFileSync(__dirname + '/../kb/01-money-1930-bank.md', 'utf8');
+  for (const doc of [prompt, wf, kb]) {
+    assert.match(doc, /one nine three zero/);
+    assert.match(doc, /[Uu]nderstand the case first|UNDERSTAND THE CASE FIRST/);
+  }
+  for (const lang of ['Marathi','Bengali','Tamil','Telugu','Kannada','Malayalam','Gujarati','Punjabi'])
+    assert.ok(prompt.includes(lang) && wf.includes(lang), lang);
+  assert.match(prompt, /voice quality and pronunciation may vary/);
+  assert.ok(!prompt.includes('1930 par call kariye'), 'spoken line uses English digits');
 });
