@@ -1,64 +1,52 @@
-# Kavach V4 — 2-minute demo script
+# Kavach — 60–90 second demo script
 
-Setup: open https://kavach-voice.onrender.com (live and verified
-14 Dec 2026) a minute early — Render free plan cold start is ~50s after
-idle — or `index.html` locally. Hindi default. Check the badge:
-**Gemini live** on the deployed app, **Offline मदद** if Gemini/network
-fails — say which one it is, out loud. Use only fictional examples. Never call 1930 or submit anything.
-60–90s video version: `docs/SUBMISSION.md`.
+Setup: open https://kavach-voice.onrender.com a minute early (Render free
+plan cold start ~50s after idle). English home, Kole-dark dashboard, navy K
+logo, heading **“What happened?”**, badge **Gemini live** (say the mode out
+loud; if it reads Offline, say so). Fictional data only. Never dial 1930,
+never submit anything.
 
-**0:00–0:20 — One question.**
-Home screen: sidebar, “नमस्ते — कवच से बात कीजिए, क्या हुआ?”, four
-suggestion cards. “No categories, no account. One question, and a green
-Call button — this is a calling agent, not a chatbot.” Tap **Call शुरू करें**
-to show the call screen (connecting, timer, waveform, captions), end it,
-then type in the composer: tap the first fictional example (wedding card,
-app installed, ₹5,000 demanded, not sent). Submit.
+**0:00–0:12 — Call screen first.**
+Tap **Start call**. Gemini Live-style dark stage, glowing orb, captions,
+bottom pill. Say: “No category, no account. One question: what happened?
+Anika's voice runs through Dograh inside our own call UI — and if it cannot
+connect, the screen says so and falls back honestly.” End the call.
+(Connection verification is pending; do not claim Anika connected unless
+the diagnostics line shows connected.)
 
-**0:20–0:40 — Reflect + correct.**
-Recap appears in two sentences. Point at the money line: “₹5,000 was
-*demanded*, not sent — so no loss is prefilled. Requested is not lost.”
-Show the three-word code: डाला · फैला · बचा — no name, no amount.
+**0:12–0:30 — Story.**
+Type or tap the fictional example: wedding-card file on WhatsApp, app
+installed, ₹5,000 demanded, not sent. Submit. Recap appears.
+Say: “Kavach first understands the case and reflects it back. ₹5,000 was
+demanded, not sent, so no loss is prefilled. Demanded is not debited.”
 
-**0:40–1:00 — The judge's hardest question.**
-“Watch the advice respond to a correction.” On the chips, change
-फ़ाइल: **ऐप डाला → सिर्फ़ मिली** and अकाउंट: **हाँ → नहीं**. Recap and plan
-recompute; isolation and linked-device steps disappear, “don't open, verify”
-appears. Change back, confirm, first action shows with why + how to check.
+**0:30–0:48 — Correction.**
+Change file **installed → only received** and account misuse **yes → no**.
+Say: “Watch the advice change. Isolation steps disappear, don't-open-verify
+appears. A warning poster cannot do this. Let the judge pick the fact.”
+Change back and confirm; first safe step shows with why + how to check.
 
-**1:00–1:20 — Blocked step + escalation.**
-Tap **यह नहीं हो पा रहा** — a *different* safe route appears, never a repeat.
-Then restart the story and add: “रुको, बैंक में ₹500 कटे दिख रहे हैं।”
-Emergency screen interrupts before any question: 1930 + bank first.
-“We do not make a real call in the demo.” Tap आगे बढ़ें.
+**0:48–1:05 — Money cut.**
+Add: “Wait, ₹500 was debited from my bank.” After the recap, escalation
+leads: call **“one nine three zero”** and your bank.
+Say: “Only when money is actually gone, or there is live threat, does
+Kavach escalate, and the number is spoken in English digits. We do not
+dial in the demo.”
 
-**1:20–1:40 — Family, without leaking.**
-Finish actions → **परिवार से मदद माँगें**. Show the generic message:
-no incident, no amount. “It is never auto-sent — the user chooses.”
+**1:05–1:20 — File-check verdict.**
+**Check a file** → `demo-files/out/shaadi-card.apk`: “Strong danger signs,
+SMS plus Accessibility permissions. The file never left this device, no
+upload, no VirusTotal.” Then `band-file.zip`: “Locked file, inside could
+not be checked. Unknown, never safe.”
 
-**1:40–2:00 — Guided complaint + honest close.**
-Tap **शिकायत तैयार करें**: answer a few one-per-screen questions (skip is
-allowed), land on the proforma in portal order — Copy per field, checklist,
-preparation + 11 website registration steps + 8 after-steps (acknowledgement is not an FIR, Zero FIR); same guide from home option 06. Edit the narrative, watch review invalidate, export
-TXT stamped **NOT SUBMITTED**. Point at cybercrime.gov.in handoff. If asked
-about n8n: same proforma via consent-only webhook on the build VM,
-nothing stored; n8n is not reachable from Render, so the deployed app
-generates locally and labels it.
-Close honestly: “Gemini understands, deterministic code decides, and the
-badge never lies about which mode you are in. 129 tests. This is a browser
-voice conversation, not a phone call. The same Kavach agent on Dograh Cloud
-passed Test Chat on 13 Dec — recap, correction, first-sentence 1930
-escalation; audible two-way voice verified on my phone on 14 Dec, and
-multilanguage proven — English recap, Hinglish escalation. No phone number
-is attached, and we did not simulate a call.”
+**1:20–1:30 — Proforma close.**
+**Complaint form**: answer a few one-per-screen questions, show the
+portal-order proforma with Copy buttons, export stamped **NOT SUBMITTED**.
+Close: “Gemini brain, grounded in our verified knowledge base. Code
+decides. n8n prepares the complaint workflow behind it. Kavach prepares;
+the citizen files on cybercrime.gov.in. 130 tests, fictional data only.”
 
-If asked “what does this do that a warning message cannot?” — repeat the
-0:40 correction live and let the judge pick the fact to change.
-
-**Optional file-check beat (30s).** Home → **फ़ाइल चेक करो** → choose
-`demo-files/out/shaadi-card.apk`: “Strong danger signs — an Android app
-asking for SMS and Accessibility. The file never left this device; no
-upload, no VirusTotal.” Then `band-file.zip`: “Locked file — inside
-could not be checked. No scanner can see inside an encrypted file, so
-we say unknown, never safe.” Then **गंदे message** (05): safety first,
-112/181, evidence before block, correct category mapping.
+Optional one-liners if asked: UI switches across 11 languages (voice is
+Hindi/Hinglish/English, other languages prompted, quality may vary);
+Meteor shower button breaks the UI and rebuilds it in Kole/Geist/Raycast/
+Linear themes; women-safety route is no-blame, evidence first, 112/181.

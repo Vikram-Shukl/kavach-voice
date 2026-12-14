@@ -2,12 +2,12 @@
 
 Reviewed: `Kavach_V4_PRD.pdf` (8 pp.) + `Kavach_V4_Master_Prompt.txt`,
 13 Dec 2026. Direction from vikram: target a 99+ judge score, fix the cons,
-keep it simple enough for a simple person, UI like the DHAROHAR
-website-learned design, never AI-generic, never claim a score not earned.
+keep it simple enough for a simple person, UI learned from real
+websites (Kole Jain, Gemini Live), never AI-generic, never claim a score not earned.
 
 ## Pros (kept and built on)
 
-1. **Story-first, category-last.** “आराम से बताइए, क्या हुआ?” removes the
+1. **Story-first, category-last.** “What happened? Tell it in your own words.” removes the
    hardest step for a panicked person — naming the fraud type.
 2. **Correction as the demo.** Judge changes “installed” → “only received”
    and watches advice disappear. This is the product's proof, not a feature list.
@@ -28,28 +28,27 @@ website-learned design, never AI-generic, never claim a score not earned.
 |---|---|---|
 | 1 | Scope sprawl: Gemini Live + Dograh + Vosk + ClamAV + Firestore + FCM + QR pairing in one hackathon → half-working everything, simulation temptation | Shipped one complete no-key journey end-to-end first, then wired the two verifiable voice routes: browser voice + live Gemini, and a Dograh Cloud agent (**Test Chat verified 13 Dec; audible phone voice + multilanguage verified 14 Dec**; no phone number). Vosk/ClamAV/Firestore stayed out. Nothing simulated. |
 | 2 | Voice-first can exclude: noisy room, mic denied, cloud privacy unclear, elderly user | Text path is first-class and always works no-key. Browser speech button appears only if supported and is visibly labelled “may go to cloud”. Read-aloud (device TTS) for recap + action. |
-| 3 | Complexity creep: 7-stage conversation + worksheet with 15+ fields can overwhelm a simple person | Home = 1 question + 3 huge choices. One step per screen, ≥56px targets, big Devanagari, max 2 questions one at a time, one action at a time. Complaint prep is guided one-question-per-screen with skip/back, ending in a portal-order proforma; the long worksheet is optional. |
-| 4 | Keyword triage will miss paraphrases; PRD phrase set is curated (13 phrases) | Engine covers Hindi/Hinglish/English paraphrases: coercion without “digital arrest”, negations (“ऐप नहीं डाला, सिर्फ़ खोला”), Hindi number words, locked-out vs linked-device. 86 tests total. Still honestly labelled deterministic, not “AI detection accuracy”. |
+| 3 | Complexity creep: 7-stage conversation + worksheet with 15+ fields can overwhelm a simple person | Home = 1 question + 4 plain rows + composer + Start call. One step per screen, max 2 questions one at a time, one action at a time. Complaint prep is guided one-question-per-screen with skip/back, ending in a portal-order proforma; the long worksheet is optional. |
+| 4 | Keyword triage will miss paraphrases; PRD phrase set is curated (13 phrases) | Engine covers Hindi/Hinglish/English paraphrases: coercion without “digital arrest”, negations (“ऐप नहीं डाला, सिर्फ़ खोला”), Hindi number words, locked-out vs linked-device. 130 tests total (92 Node + 38 Python). Still honestly labelled deterministic, not “AI detection accuracy”. |
 | 5 | Amount handling: requested/debited/verified easily conflated; conflicting figures | Three separate fields; requested never prefills loss; reported debit never prefills verified; conflicts → disputed, never averaged/max-picked; worksheet reconciliation with mismatch warning. |
 | 6 | Helper-vs-victim confusion in recap and worksheet | Role detection + editable chip; recap uses उन्होंने for helper cases; worksheet relation prefilled as helper, narrative never auto-written in first person. |
 | 7 | Family pairing (QR, tokens, FCM) is heavy and privacy-risky for a prototype | Replaced with review screen + user-initiated share/copy of a generic “please call me” message. No transcript, amount or evidence can leak because none is in the message. Pairing deferred, stated openly. |
-| 8 | Emergency guidance could wait behind model/network | Fixed 1930 stamp-ticket always visible (even JS-off / offline), emergency interrupt screen before routine questions, bank number from card/official site only. |
-| 9 | AI-generic UI risk (gradients, glass, bento dashboard, emoji icons) | DHAROHAR-learned system: warm ivory paper, deep green ink, marigold, red only for emergency; Tiro Devanagari Hindi + Instrument Serif italic + DM Sans + Geist Mono; straight-line ruled grid, 01/02 index labels, step timeline, segmented controls, inline SVG shield/phone. No gradients, no glass, no emoji. |
+| 8 | Emergency guidance could wait behind model/network, or fire before understanding | Understand case first and recap; only money actually debited or live threat/coercion escalates to spoken “one nine three zero” + bank, deterministic and offline-capable. No red banner on home. |
+| 9 | AI-generic UI risk (gradients, glass, bento dashboard, emoji icons) | Learned from real sites: Kole-dark dashboard, Lucide icons verbatim, human microcopy, navy K logo, Gemini Live-style call screen. Meteor shower rebuilds Kole/Geist/Raycast/Linear themes. |
 | 10 | Worksheet could be mistaken for a filed complaint | Every export/print stamped NOT SUBMITTED / जमा नहीं हुई; review checkbox invalidated on any edit; official portal handoff + Report Suspect note; raw story kept out of the form. |
 | 11 | Malicious instructions inside quoted messages/screenshots | All user strings via `textContent` only (XSS-safe); engine treats story as data; test case 9b proves an embedded instruction is inert. Server allowlist rejects extra tool fields. |
 | 12 | “99+” pressure could inflate claims | Built to that bar, reported with an honest scorecard and exact deductions (see QA.md). No score claimed without genuine evaluation. |
 
 ## Cons that remain (not fixable in this build — stated, not hidden)
 
-- Audible Dograh voice verified on phone 14 Dec 2026 (desktop Chrome
-  never produced audible TTS), multilanguage proven; agent is still an
-  unpublished draft on Dograh's default LLM (Gemini BYOK not entered),
-  and no real phone number is attached. n8n proforma route is live but
-  VM-local and not reachable from Render (`n8n_configured: false` on the
-  deployed app), so the live app at https://kavach-voice.onrender.com
-  (deployed and verified 14 Dec 2026, badge “Gemini live”; free-plan
-  cold start ~50s after idle — open a minute before demo) honestly
-  generates the proforma locally and labels it.
+- Anika voice via published Dograh agent + headless widget in our call
+  UI; **live website connection verification pending** (widget loads,
+  automated test fell back to labelled browser voice). Gemini key inside
+  Dograh still to be entered by Vikram; no real phone number. Voice
+  Hindi/Hinglish/English, other languages prompted, quality may vary;
+  UI 11 languages (English/Hindi full, others shell + key strings).
+  n8n proforma route is live but VM-local and not reachable from Render,
+  so the live app generates the proforma locally and labels it.
 - No real-user comprehension test yet (PRD target: 5 participants, 4/5 pick
   correct first action in 30s). Curated phrases ≠ fraud-detection accuracy.
 - Keyword engine will miss novel paraphrases a model might catch; the

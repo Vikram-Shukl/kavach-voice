@@ -9,12 +9,14 @@ Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.ht
 > `gemini_live`, model `gemini-2.5-flash`). Render free plan sleeps when
 > idle: first open can take ~50s, so open the link a minute before demo.
 >
-> **Judge in 30 seconds:** open the app — it is a **calling agent, not a
-> chatbot**: the green **Call शुरू करें** button beside the composer. Tap it for the browser call
-> (connecting, timer, waveform, live captions, mute, रोकें barge-in, red
-> End Call), or use **लिखकर बताएँ** and the first fictional example. ₹5,000 demanded is *not* prefilled as lost.
-> Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and watch the plan change. The badge
-> always shows the real mode: **Gemini live** or **Offline मदद**.
+> **Judge in 30 seconds:** open the app — English **“What happened?”** on a
+> Kole-dark dashboard with the navy K logo. It is a **calling agent, not a
+> chatbot**: tap **Start call** for the Gemini Live-style call screen
+> (glowing orb, captions, bottom pill; Anika voice via Dograh headless
+> widget, connection verification pending, honest browser-voice fallback),
+> or type the first fictional example. ₹5,000 demanded is *not* prefilled
+> as lost. Change file **installed → only received** and watch the plan
+> change. The badge always shows the real mode: **Gemini live** or Offline.
 
 English-default cyber first aid for India, with a language switcher (Hindi, Hinglish, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi). A worried person tells what happened in
 their own words — Hindi, Hinglish or English — and Kavach reflects it back,
@@ -22,20 +24,22 @@ lets them correct it, gives **one safe step at a time**, and helps prepare a
 guided complaint proforma for cybercrime.gov.in. It never submits anything, never calls anyone,
 and is not a bank, police or government service.
 
-**Home (Gemini-clean dashboard):** left sidebar (नई call, Call करें, फ़ाइल चेक,
-महिला सुरक्षा, Website guide, Link / नंबर चेक, शिकायत तैयार करें, mode badge,
-हिंदी/English), a big “नमस्ते — कवच से बात कीजिए, क्या हुआ?” greeting, four
-suggestion cards (फ़ाइल आई है — खोलूँ या नहीं? · पैसे कट गए हैं · कोई परेशान
-कर रहा है · Website पर शिकायत), and a bottom composer pill with mic, send and
-a prominent green **Call शुरू करें** button. Call opens the call screen
-(connecting state, timer, waveform, live captions, mute, रोकें barge-in, red
-End Call) running the browser voice loop with the Gemini brain. Honest small
-print: browser call demo, real phone number coming soon — no PSTN claim.
-End-to-end: Dograh voice agent + browser call + Gemini understanding +
-guided complaint proforma.
+**Home (Kole-dark dashboard):** left sidebar (New call, Call, Check a
+file, Women safety, Filing guide, Check a link, Complaint form, Meteor
+shower, mode badge, language switcher), heading “What happened? Tell it in
+your own words.”, four list rows (A file came on WhatsApp · Money left my
+account · Someone is troubling me · File the complaint), and a composer
+pill (“Describe what happened…”) with mic, send and **Start call**. No red
+banner; 1930 lives inside the money-loss flow and filing guide, spoken as
+“one nine three zero”. Call opens the Gemini Live-style call screen with
+Anika's voice via the Dograh headless widget (published agent; live
+connection verification pending; labelled browser-voice fallback).
+End-to-end: Dograh voice + Gemini brain grounded in `kb/` + deterministic
+guardrails + n8n complaint workflow + guided proforma. Meteor shower
+breaks the UI and rebuilds it in Kole/Geist/Raycast/Linear themes.
 
 ## Judge: try the local file checker in 30 seconds
-1. Open the app → **फ़ाइल चेक करो** (04).
+1. Open the app → **Check a file**.
 2. Choose `demo-files/out/shaadi-card.apk` (synthetic, safe, not installable).
    Verdict: **खतरे के मजबूत संकेत** — Android app with SMS + Accessibility
    permissions. The file never leaves the device; there is no upload and
@@ -44,10 +48,10 @@ guided complaint proforma.
    नहीं हो पाया**, never "safe". `saaf-card.pdf` returns no signs, with
    the not-a-guarantee wording. Regenerate fixtures any time:
    `node demo-files/make-demo-files.js`.
-3. **गंदे message / परेशान कर रहा है** (05): safety first (112 / 181,
+3. **Someone is troubling me**: safety first (112 / 181,
    evidence before block, never pay), then guided questions into a
    correctly-categorised proforma.
-4. **Website par complaint kaise karein** (06, also from plan/proforma
+4. **Filing guide** (also from plan/proforma
    screens): preparation checklist, 11 numbered steps to register on
    cybercrime.gov.in (type it yourself, correct category, OTP only on
    the official website, acknowledgement number), then **uske baad
@@ -109,7 +113,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-129 tests: 91 Node tests + 38 Python tests
+130 tests: 92 Node tests + 38 Python tests
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
@@ -118,7 +122,7 @@ node --test "tests/*.test.js"
 | File | Role |
 |---|---|
 | `index.html` | Semantic screens; 1930 leads the money-loss flow and filing guide (no home banner) |
-| `styles.css` | Warm ivory paper, deep green ink, marigold accent, red only for emergency; ruled grid, numbered index labels |
+| `styles.css` | Kole-dark panels, hairline borders, Inter type, Lucide icons; Meteor themes Kole/Geist/Raycast/Linear |
 | `core.js` | Deterministic Hindi/Hinglish/English triage engine (UMD — same code in browser and Node tests) |
 | `filecheck.js` | Local-only static file checker (UMD): magic bytes, APK permissions, encrypted=unknown; file never uploaded/executed, no VirusTotal |
 | `demo-files/` | Synthetic safe demo files + generator for the file checker (no real malware) |
@@ -134,9 +138,9 @@ node --test "tests/*.test.js"
 | `Incident_Agent_Prompt.txt` | Runtime voice-agent instructions only (for a future live voice route) |
 | `tests/core.test.js` | Master-prompt §06 cases 1–9 logic + correction journeys |
 
-Flow: **बताएँ → जाँचें → एक कदम → शिकायत**. An urgent signal (coercion,
-money debited, banking code shared) interrupts straight to fixed 1930/bank
-guidance before any routine question. At most two clarifying questions, one
+Flow: **tell → check → one step → complaint**. Kavach first understands
+the case and recaps it; only money actually debited or live
+threat/coercion escalates to “one nine three zero” + bank as the next line. At most two clarifying questions, one
 at a time. Every action has *why*, *how to check*, and buttons
 **कर लिया / यह नहीं हो पा रहा / बात सुधारें** — a blocked step always gets a
 *different* safe route, never a repeat.
@@ -159,14 +163,17 @@ malicious instruction inside a story is inert.
   connector with fictional stories (correct recap + enums, ~3s), and live
   on Render since 14 Dec 2026 (https://kavach-voice.onrender.com, badge
   **Gemini live**, `/health` mode `gemini_live`). If Gemini/network fails,
-  the badge reads **Offline मदद** and nothing pretends otherwise.
-- **Dograh Cloud agent:** created 13 Dec 2026, voice now **Anika**
-  (Hindi female, feminine grammar). **Test Chat verified**; **audible
-  two-way Test Audio verified on Vikram's phone browser 14 Dec**
-  (desktop Chrome produced no audible TTS). Multilanguage verified:
-  English recap, Hinglish 1930 escalation. Agent is an unpublished draft
-  on Dograh's default LLM stack (Gemini BYOK key not entered), credits
-  471 left, no phone number attached. See `dograh/README.md`.
+  the badge reads Offline and nothing pretends otherwise.
+- **Dograh Cloud agent:** voice **Anika** (Hindi female, feminine
+  grammar), agent **published (v3)**, headless widget embedded in our
+  Gemini Live-style call UI with the real embed token. Test Chat and
+  audible phone voice verified 13–14 Dec; **live website connection
+  verification pending** (widget loads; automated test could not connect,
+  honest browser-voice fallback shown). Gemini key inside Dograh still to
+  be entered by Vikram; no phone number attached. Voice scope:
+  Hindi/Hinglish/English; other Indian languages are prompted in the
+  agent, quality may vary. UI itself switches across 11 languages
+  (English/Hindi full, others shell + key strings). See `dograh/README.md`.
 - **Guided complaint + n8n:** one-question flow → portal-order proforma
   (Copy per field, checklist, website guide: preparation + 11 registration steps + 8 after-steps, NOT SUBMITTED).
   n8n workflow live on the build VM (VM-local, not reachable from Render —
@@ -182,7 +189,7 @@ malicious instruction inside a story is inert.
 
 ## Privacy
 
-In **Offline मदद** mode typed stories stay on the device. In **Gemini live**
+In offline mode typed stories stay on the device. In **Gemini live**
 mode the story text is sent to the Kavach server and Gemini to be understood;
 the app never logs it and stores nothing. Worksheet data stays in page
 memory either way. “सब मिटाकर फिर शुरू करें” wipes state

@@ -5,11 +5,12 @@
 **Builder:** Vikram Kumar Shukla (solo)
 **Deadline:** 17 Dec 2026, 11:59 PM IST · Top-10 live pitch 20 Dec 2026
 
-**One-liner:** Kavach is an end-to-end calling agent for cyber fraud: a
-frightened person taps the green **Call शुरू करें** beside the composer, tells their story by voice in
-Hindi, Hinglish or English, hears it reflected back for correction, and gets
-one safe step at a time — starting with 1930 when money or coercion is
-involved — ending in a guided complaint proforma.
+**One-liner:** Kavach is an end-to-end calling agent for cyber fraud:
+English “What happened?” on a Kole-dark dashboard (navy K logo), tap
+**Start call**, tell the story by voice, Kavach first understands and
+reflects it back for correction, then gives one safe step at a time —
+escalating to “one nine three zero” + bank only when money was actually
+debited or there is live threat — ending in a guided complaint proforma.
 
 **Links:**
 - Live app: **https://kavach-voice.onrender.com** — deployed and verified
@@ -17,38 +18,41 @@ involved — ending in a guided complaint proforma.
   `gemini_configured: true`, mode `gemini_live`, model `gemini-2.5-flash`).
   Render free plan sleeps when idle, so the first open can take ~50s —
   open the link a minute before demo.
-- GitHub repo (public, verified 14 Dec 2026 at commit `566451b`):
+- GitHub repo (public):
   https://github.com/Vikram-Shukl/kavach-voice
 - Pitch deck: `/deck.html` on the live app (printable, speaker notes included)
 
 ## Description (paste-ready)
 
 Most cyber-fraud help starts by asking the victim to pick a category, or
-drops them into a chatbot. Kavach opens on a clean dashboard (sidebar,
-“नमस्ते — कवच से बात कीजिए, क्या हुआ?”, four suggestion cards) with a
-prominent green **Call शुरू करें** button beside the composer; Call opens
-the call screen — connecting state,
-timer, waveform, live captions, mute, रोकें barge-in, red End Call — and
-Kavach asks “आराम से बताइए, क्या हुआ?” and listens. The same agent runs on
-Dograh for phone-style voice; the web demo is honestly labelled a browser
-call (real phone number coming soon, no PSTN claim). The person speaks (or
-types, secondary) in Hindi, Hinglish or English; no account, no upload, no OTP
-ever requested. Gemini 2.5 Flash understands the account and proposes a
-two-sentence recap plus structured case fields (file received/opened/installed,
-account misuse, money lost, ongoing threat, credential exposure). Deterministic
-code validates every field against a server allowlist, scrubs any secret the
-model might echo, and decides the ordered actions — the model can never submit,
-send, or instruct a payment. The user corrects any fact on screen and the plan
-recomputes; a blocked step always gets a different safe route. Coercion or a
-debit interrupts everything with fixed 1930 + bank guidance that works even
-offline. Afterwards, guided one-question-at-a-time complaint preparation builds an
-NCRP-order proforma (Copy per field, editable narrative, documents checklist,
-website guide in Hindi/English (preparation + 11 registration steps + 8 after-steps, also inside proforma print/download), exports stamped NOT SUBMITTED)
-and hands off to cybercrime.gov.in, where the user files it themselves.
-An n8n workflow can generate the same proforma, only on explicit consent. If Gemini or the network is unavailable, a deterministic
-Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 105 automated tests pass; all demo data
-is fictional; no real call, complaint or bank action is ever made by the app.
+drops them into a chatbot. Kavach opens in English — “What happened? Tell
+it in your own words.” — on a Kole-dark dashboard with a navy K logo, four
+plain rows (A file came on WhatsApp · Money left my account · Someone is
+troubling me · File the complaint) and a composer with **Start call**.
+Call opens a Gemini Live-style screen (glowing orb, captions, bottom
+pill) with Anika's voice through the Dograh headless widget inside our
+own UI; live connection verification is pending and any fallback to
+browser voice is labelled on screen. No red banner, no account, no OTP
+ever requested. Kavach first understands the case and recaps it; only
+money actually debited or live threat/coercion escalates, spoken as
+“one nine three zero” plus bank. Gemini 2.5 Flash is the brain, grounded
+in a curated verified knowledge base (`kb/`, retrieved chunks cited as
+kb_sources), proposing a recap and structured case fields; deterministic
+code validates every field against a server allowlist, scrubs secrets,
+and decides the ordered actions. The user corrects any fact and the plan
+recomputes; a blocked step gets a different safe route. Guided
+one-question complaint preparation builds an NCRP-order proforma (Copy
+per field, editable narrative, checklist, filing guide, NOT SUBMITTED)
+and hands off to cybercrime.gov.in; an n8n workflow prepares the same
+proforma only on explicit consent. UI switches across 11 languages
+(English/Hindi full; others shell + key strings); voice is
+Hindi/Hinglish/English, other languages prompted, quality may vary.
+Meteor shower breaks the UI and rebuilds it in Kole/Geist/Raycast/Linear
+themes. If Gemini or the network is unavailable, a deterministic engine
+runs the same journey and the badge honestly reads Offline instead of
+“Gemini live”. 130 automated tests pass (92 Node + 38 Python); all demo
+data is fictional; no real call, complaint or bank action is ever made
+by the app.
 
 ## What is live vs prepared (honest labels)
 
@@ -60,53 +64,21 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Converse validation/scrubbing | Live, 10 tests |
 | Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
 | n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local and **not reachable from Render** (`/health` on the deployed app: `n8n_configured: false`), so on the live app the proforma generates locally and is labelled as such. |
-| Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free credits: 471 of 500 left as of 14 Dec 2026 (no payment made), Hindi voice now “Anika” (Arushi first), Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
-| Dograh Test Audio (14 Dec 2026) | **Audible two-way voice VERIFIED on Vikram's phone browser.** Desktop Chrome produced no audible TTS (Arushi/Anika, YouTube fine) though STT heard him; phone worked. Feminine grammar fix live (greeting “main Kavach ki AI sahayak hoon”). Multilanguage verified: English story → English recap; Hinglish money-cut → first-sentence 1930 + Hinglish follow-up. Prompt flaw (OTP question before 1930) fixed with HARD RULE, re-verified. |
-| Dograh phone line | **Not attached**: no phone number or telephony, agent unpublished draft, no spend; not a real inbound line. |
-| Local file checker | **Built 14 Dec 2026**: home option फ़ाइल चेक करो; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
-| Women safety / cyber bullying flow | **Built 14 Dec 2026**: home option गंदे message / परेशान कर रहा है; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
-| Police-station guidance | **Encoded 14 Dec 2026** (sources: cybercrime.gov.in + public guidance; general information, not legal advice): golden hour 1–2h, 1930 first, same acknowledgement ID on portal; exact portal sequence; acknowledgement is NOT an FIR, Track Your Complaint; when to visit cyber police station/local thana with ack printout + ID + evidence + bank statement; Zero FIR any station (BNSS 173), officer name + FIR copy; e-Zero FIR states, 3-day station visit. In the app website guide (home 06) and inside the proforma output. |
+| Dograh agent (Cloud) | **Published v3, headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
+| Dograh phone line | **Not attached**: no phone number or telephony, no spend; not a real inbound line. |
+| Local file checker | **Built 14 Dec 2026**: home row Check a file; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
+| Women safety / cyber bullying flow | **Built 14 Dec 2026**: home row Someone is troubling me; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
+| Police-station guidance | **Encoded 14 Dec 2026** (sources: cybercrime.gov.in + public guidance; general information, not legal advice): golden hour 1–2h, 1930 first, same acknowledgement ID on portal; exact portal sequence; acknowledgement is NOT an FIR, Track Your Complaint; when to visit cyber police station/local thana with ack printout + ID + evidence + bank statement; Zero FIR any station (BNSS 173), officer name + FIR copy; e-Zero FIR states, 3-day station visit. In the app Filing guide and inside the proforma output. |
 | 5-person comprehension test | Not done yet — biggest remaining evidence gap |
 
-## Demo video script (60–90 seconds, exact clicks/lines)
+## Demo video script (60–90 seconds)
 
-Setup: open https://kavach-voice.onrender.com a minute early (free-plan
-cold start ~50s after idle), English default with 11-language switcher, badge “Gemini live” visible.
-Fictional data only.
-Never dial 1930, never submit anything.
-
-1. **0:00 Home.** Say: “No category, no account. नमस्ते — कवच से बात
-   कीजिए, क्या हुआ? The sidebar badge shows whether Gemini is live.”
-   Show the four suggestion cards, tap the green **Call शुरू करें** for
-   the call screen (connecting, timer, waveform), end it, then type the
-   story in the composer for a reliable take.
-2. **0:10 Story.** Tap the first fictional example (wedding card, app
-   installed, ₹5,000 demanded, not sent). Tap **आगे बढ़ें**.
-3. **0:25 Recap.** Say: “₹5,000 was demanded, not sent — so no loss is
-   prefilled. Demanded is not debited.” Point at the three-word code.
-4. **0:40 Correction.** Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and अकाउंट
-   **हाँ → नहीं**. Say: “Watch the advice change — a warning poster cannot
-   do this.” Change back, tap **हाँ, सही है**.
-5. **0:55 Blocked.** Tap **यह नहीं हो पा रहा**. Say: “Stuck gets a different
-   safe route, never a repeat.”
-6. **1:05 Escalation.** Back to story, add “रुको, बैंक में ₹500 कटे दिख रहे
-   हैं।” Emergency screen interrupts. Say: “Money or coercion means 1930 and
-   the bank first — before any form. We do not dial in the demo.”
-7. **1:20 Close.** Guided complaint: answer 3-4 questions, show the
-   proforma in portal order with Copy buttons, export stamped
-   **NOT SUBMITTED**, cybercrime.gov.in handoff. Say: “Kavach prepares;
-   the citizen files. Gemini understands, code decides.”
-
-Optional Dograh beat (only if time): open the Kavach agent in Dograh Cloud
-and run Test Chat with the wedding-card story, then the “bank mein 500
-kate” correction — show the first-sentence 1930 escalation. Label it
-exactly: “Dograh Test Chat verified 13 Dec; audible voice verified on
-phone 14 Dec; multilanguage verified; no phone number attached.”
-
-Voice variant (if mic cooperates): on the story screen tap **बात करके बताएँ**,
-let the greeting play, speak the example, and let the recap read aloud.
-**रोकें** stops voice instantly. If recognition fails twice, Kavach itself
-offers typing — show that honestly rather than retaking silently.
+Full script: `DEMO_SCRIPT.md`. Beats: call screen first → fictional
+wedding-card story → correction changes advice → money-cut escalates to
+“one nine three zero” → file-check verdict (strong signs; locked file
+unknown, never safe) → proforma close stamped NOT SUBMITTED. Fictional
+data only; never dial 1930, never submit. Do not claim Anika connected
+unless diagnostics show connected.
 
 ## Judge Q&A — hardest questions
 
@@ -116,17 +88,14 @@ changes its advice when you correct a fact. Demo step 4, live, judge picks
 the fact.
 
 **“Is this a real calling agent / phone call?”**
-Not a phone call, and we label it so. Two verified pieces: (1) a browser
-voice conversation (recognition + speech synthesis) with a Gemini brain and
-deterministic guardrails; (2) a Dograh Cloud agent “Kavach” whose Test Chat
-was verified on 13 Dec 2026 — correct recap, correction question, and a
-first-sentence 1930 + bank escalation when a debit was added. On 14 Dec,
-audible two-way Test Audio was verified on Vikram's phone browser (desktop
-Chrome never produced audible TTS), feminine grammar was fixed live, and
-multilanguage was proven (English recap; Hinglish 1930 escalation). The agent is an
-unpublished draft on Dograh's default LLM stack, and no phone number is
-attached. A real phone line needs telephony credentials, India carrier KYC,
-consent and retention controls; we did not simulate one.
+Not a phone line, and we label it so. The website call screen runs
+Anika's voice through the published Dograh agent's headless widget inside
+our own Gemini Live-style UI, with a Gemini brain grounded in our
+knowledge base on the web path; live connection verification is pending
+and fallback to browser voice is labelled on screen. Test Chat and
+audible phone-browser voice were verified 13–14 Dec. A real phone line
+needs telephony, India carrier KYC, consent and retention controls; we
+did not simulate one.
 
 **“What if Gemini hallucinates dangerous advice?”**
 The model only proposes enum fields and a recap. Server allowlist validation
@@ -154,7 +123,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-105 automated tests cover the PRD cases, negations, paraphrases, corrections
+130 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the
