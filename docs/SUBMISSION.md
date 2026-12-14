@@ -30,11 +30,11 @@ recomputes; a blocked step always gets a different safe route. Coercion or a
 debit interrupts everything with fixed 1930 + bank guidance that works even
 offline. Afterwards, guided one-question-at-a-time complaint preparation builds an
 NCRP-order proforma (Copy per field, editable narrative, documents checklist,
-10-step portal filing guide in Hindi/English, exports stamped NOT SUBMITTED)
+website guide in Hindi/English (preparation + 11 registration steps + 8 after-steps, also inside proforma print/download), exports stamped NOT SUBMITTED)
 and hands off to cybercrime.gov.in, where the user files it themselves.
 An n8n workflow can generate the same proforma, only on explicit consent. If Gemini or the network is unavailable, a deterministic
 Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 73 automated tests pass; all demo data
+“Offline मदद” instead of “Gemini live”. 78 automated tests pass; all demo data
 is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## What is live vs prepared (honest labels)
@@ -52,7 +52,7 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Dograh phone line | **Not attached**: no phone number or telephony, agent unpublished draft, no spend; not a real inbound line. |
 | Local file checker | **Built 14 Dec 2026**: home option फ़ाइल चेक करो; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
 | Women safety / cyber bullying flow | **Built 14 Dec 2026**: home option गंदे message / परेशान कर रहा है; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
-| Police-station guidance | **Encoded 14 Dec 2026** (sources: cybercrime.gov.in + public guidance; general information, not legal advice): golden hour 1–2h, 1930 first, same acknowledgement ID on portal; exact portal sequence; acknowledgement is NOT an FIR, Track Your Complaint; when to visit cyber police station/local thana with ack printout + ID + evidence + bank statement; Zero FIR any station (BNSS 173), officer name + FIR copy; e-Zero FIR states, 3-day station visit. In proforma “Portal ke baad kya?” section. |
+| Police-station guidance | **Encoded 14 Dec 2026** (sources: cybercrime.gov.in + public guidance; general information, not legal advice): golden hour 1–2h, 1930 first, same acknowledgement ID on portal; exact portal sequence; acknowledgement is NOT an FIR, Track Your Complaint; when to visit cyber police station/local thana with ack printout + ID + evidence + bank statement; Zero FIR any station (BNSS 173), officer name + FIR copy; e-Zero FIR states, 3-day station visit. In the app website guide (home 06) and inside the proforma output. |
 | 5-person comprehension test | Not done yet — biggest remaining evidence gap |
 
 ## Demo video script (60–90 seconds, exact clicks/lines)
@@ -137,7 +137,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-73 automated tests cover the PRD cases, negations, paraphrases, corrections
+78 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the

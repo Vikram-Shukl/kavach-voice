@@ -127,7 +127,7 @@
       copyBtn: 'Copy', copied: 'कॉपी हो गया', emptyField: '— खाली (पता नहीं)',
       narrativeEditT: 'विवरण बदलना है?', narrativeApply: 'बदला विवरण proforma में डालें',
       checklistT: 'दस्तावेज़ और सबूत की सूची',
-      portalStepsT: 'cybercrime.gov.in पर भरने का पूरा तरीका',
+      portalStepsT: 'Website पर शिकायत कैसे register करें',
       proformaDownload: 'Proforma डाउनलोड करें (TXT)',
       n8nT: 'n8n से proforma बनाना है?',
       n8nS: 'यह वैकल्पिक है। बटन दबाने पर ही आपके जवाब सर्वर के ज़रिए n8n workflow को जाएँगे, वहाँ कुछ सहेजा नहीं जाएगा। न दबाएँ तो सब इसी डिवाइस पर रहेगा।',
@@ -175,7 +175,16 @@
       sfQuestionsT: 'कुछ सवाल, ताकि शिकायत सही बने',
       sfToProforma: 'शिकायत proforma बनाइए →',
       sfNcwNote: 'अगर पुलिस सुनवाई न करे तो राष्ट्रीय महिला आयोग (NCW) — ncw.nic.in — पर भी शिकायत कर सकते हैं। जानकारी के लिए: BNS धारा 78 (पीछा करना/stalking), 79 और 351 (धमकी) — यह कानूनी सलाह नहीं है।',
-      afterPortalT: 'पोर्टल के बाद क्या?',
+      afterPortalT: 'उसके बाद क्या होगा?',
+      c6t: 'Website पर शिकायत कैसे करें',
+      c6s: 'cybercrime.gov.in पर एक-एक कदम, और उसके बाद क्या होगा',
+      guideKicker: 'सरकारी website पर शिकायत',
+      guideTitle: 'Website पर शिकायत कैसे करें',
+      guideLede: 'शिकायत आप खुद cybercrime.gov.in पर जमा करेंगे। नीचे एक-एक कदम दिया है — धीरे-धीरे, बिना जल्दबाज़ी। कवच आपकी ओर से कुछ जमा नहीं करता।',
+      guideOtpWarn: 'OTP सिर्फ़ सरकारी website पर भरना है। किसी इंसान को OTP कभी मत बताइए — बैंक या पुलिस OTP नहीं माँगते।',
+      guidePrepT: 'तैयारी — पहले यह तैयार रखें',
+      guideBtn: 'Website पर शिकायत कैसे करें — पूरे कदम देखें',
+      guideTypeNote: 'बेहतर है browser में खुद cybercrime.gov.in टाइप करके खोलें, ताकि नाम पक्का रहे।',
       sfQ: {
         platform: 'कहाँ परेशान कर रहा है?',
         since: 'कब से हो रहा है?',
@@ -313,7 +322,7 @@
       copyBtn: 'Copy', copied: 'Copied', emptyField: '— blank (not known)',
       narrativeEditT: 'Want to change the narrative?', narrativeApply: 'Put edited narrative in proforma',
       checklistT: 'Documents and evidence checklist',
-      portalStepsT: 'How to fill it on cybercrime.gov.in, step by step',
+      portalStepsT: 'How to register the complaint on the website',
       proformaDownload: 'Download proforma (TXT)',
       n8nT: 'Make the proforma with n8n?',
       n8nS: 'This is optional. Only when you tap the button do your answers go through the server to the n8n workflow, where nothing is stored. If you do not tap it, everything stays on this device.',
@@ -361,7 +370,16 @@
       sfQuestionsT: 'A few questions so the complaint is right',
       sfToProforma: 'Make my complaint proforma →',
       sfNcwNote: 'If the police do not listen, you can also complain to the National Commission for Women (NCW) at ncw.nic.in. For information: BNS section 78 (stalking), 79 and 351 (threats) — this is not legal advice.',
-      afterPortalT: 'After the portal, what next?',
+      afterPortalT: 'What happens after that?',
+      c6t: 'How to complain on the website',
+      c6s: 'cybercrime.gov.in step by step, and what happens after',
+      guideKicker: 'Complaint on the official website',
+      guideTitle: 'How to register the complaint on the website',
+      guideLede: 'You submit the complaint yourself on cybercrime.gov.in. Every step is below, one at a time — slowly, no hurry. Kavach submits nothing for you.',
+      guideOtpWarn: 'The OTP is entered only on the official website. Never tell the OTP to any person — banks and police never ask for OTP.',
+      guidePrepT: 'Preparation — keep these ready first',
+      guideBtn: 'How to complain on the website — see all steps',
+      guideTypeNote: 'Better to type cybercrime.gov.in yourself in the browser, so the name is certain.',
       sfQ: {
         platform: 'Where is the harassment happening?',
         since: 'Since when?',
@@ -484,6 +502,7 @@
     if (state) renderRecap(false);
     if (typeof fcResult !== 'undefined' && fcResult && $('screen-filecheck').classList.contains('is-on')) renderFileCheck();
     if ($('screen-safety').classList.contains('is-on')) renderSafety();
+    renderGuide();
     if (plan.length) renderAction();
     if (guidedQueue.length && $('screen-guided').classList.contains('is-on')) renderGuided();
     if (currentProforma && $('screen-proforma').classList.contains('is-on') && guidedAnswers) {
@@ -495,9 +514,9 @@
   $('langEn').addEventListener('click', function () { lang = 'en'; applyLang(); });
 
   /* ---------- screens ---------- */
-  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1 };
+  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4 };
   function show(name) {
-    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety'].forEach(function (s) {
+    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
     var step = STEP_OF[name];
@@ -521,6 +540,24 @@
   $('afterWorksheet').addEventListener('click', function () { prefillWorksheet(); startGuided(); });
   $('afterFamily').addEventListener('click', function () { show('family'); });
   $('afterAgain').addEventListener('click', resetAll);
+  /* ---------- website guide (prep + 11 steps + after) ---------- */
+  var guideReturn = 'home';
+  function renderGuide() {
+    var g = C.websiteGuide(lang);
+    var fill = function (id, items) {
+      var box = $(id); if (!box) return; box.textContent = '';
+      items.forEach(function (x) { box.appendChild(el('li', null, x)); });
+    };
+    fill('guidePrep', g.prep); fill('guideSteps', g.steps); fill('guideAfter', g.after);
+    if ($('guideSource')) $('guideSource').textContent = g.source;
+  }
+  function openGuide(from) { guideReturn = from; renderGuide(); show('guide'); }
+  $('goGuide').addEventListener('click', function () { openGuide('home'); });
+  $('afterGuide').addEventListener('click', function () { openGuide('after'); });
+  $('actionGuide').addEventListener('click', function () { openGuide('action'); });
+  $('proformaGuide').addEventListener('click', function () { openGuide('proforma'); });
+  $('guideBack').addEventListener('click', function () { show(guideReturn); });
+
 
   /* ---------- examples (fictional) ---------- */
   function renderExamples() {
@@ -1232,10 +1269,14 @@
     $('proformaNarrativeHint').textContent = t().narrativeHint(p.narrative_chars);
     var cl = $('proformaChecklist'); cl.textContent = '';
     p.checklist.forEach(function (c) { cl.appendChild(el('li', null, lang === 'hi' ? c.hi : c.en)); });
+    var g = C.websiteGuide(lang);
+    var pr = $('proformaPrep'); pr.textContent = '';
+    (p.portal_prep || g.prep).forEach(function (x) { pr.appendChild(el('li', null, x)); });
     var st = $('proformaSteps'); st.textContent = '';
-    p.portal_steps.forEach(function (s) { st.appendChild(el('li', null, s)); });
+    (p.portal_steps || g.steps).forEach(function (s) { st.appendChild(el('li', null, s)); });
     var af = $('proformaAfter'); af.textContent = '';
-    (p.after_portal || []).forEach(function (x) { af.appendChild(el('li', null, x)); });
+    (p.after_portal || g.after).forEach(function (x) { af.appendChild(el('li', null, x)); });
+    $('proformaGuideSource').textContent = p.guide_source || g.source;
     $('proformaSuspectNote').textContent = p.report_suspect_note;
     $('proformaReview').checked = false;
     $('n8nStatus').textContent = '';

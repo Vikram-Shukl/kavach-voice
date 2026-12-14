@@ -4,7 +4,7 @@ Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
-## Automated tests — 73/73 pass (44 Node + 29 Python)
+## Automated tests — 78/78 pass (46 Node + 32 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 
@@ -50,7 +50,12 @@ Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
   Online and Social Media Related Crime; Women/Children = sexual
   content CP/RGR, some anonymous + untrackable), NCW route, BNS
   78/79/351 information only. Tests cover category mapping + proforma.
-- Police-station guidance encoded in proforma "Portal ke baad kya?":
+- Website guide (home 06 + plan/proforma buttons, same content inside
+  proforma print/download): preparation (5) + 11 registration steps +
+  8 after-steps, Devanagari Hindi default + English; tests assert step
+  count, category mapping, OTP-never-to-a-person warning, ack ≠ FIR,
+  Zero FIR/e-Zero/1930-same-ID in JS and Python.
+- Police-station guidance encoded in the guide's after-steps:
   golden hour, exact portal sequence, acknowledgement ≠ FIR, Track Your
   Complaint, when/what to take to cyber police station/local thana,
   Zero FIR any station (BNSS 173), e-Zero FIR states + 3-day visit.
@@ -140,7 +145,7 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   name/mobile/state/district, skip + back + progress, prefill from triage)
   -> NCRP-order field-by-field proforma with Copy per field, editable
   narrative (portal-safe, 200+ hint), documents checklist (ID 5MB,
-  evidence 10MB), 10-step cybercrime.gov.in filing guide in Hindi/English,
+  evidence 10MB), website guide (preparation + 11 registration steps + 8 after-steps) in Hindi/English,
   Report Suspect route, NOT SUBMITTED stamp. NCRP checklist facts checked
   14 Dec 2026 via public sources; live portal form is final authority.
   Secret fields rejected in JS, Python and n8n alike.
@@ -189,4 +194,4 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
 | Technical completeness (tests, allowlist, offline) | 98 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
 | Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
-| **Overall self-score** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 73/73 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, Render deploy, demo video and 5-person test pending. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| **Overall self-score** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 78/78 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, Render deploy, demo video and 5-person test pending. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

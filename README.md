@@ -31,11 +31,17 @@ choices — अपनी बात बताएँ · अभी मदद चा
    `node demo-files/make-demo-files.js`.
 3. **गंदे message / परेशान कर रहा है** (05): safety first (112 / 181,
    evidence before block, never pay), then guided questions into a
-   correctly-categorised proforma. The proforma ends with
-   **Portal ke baad kya?** — acknowledgement is not an FIR, when to go
-   to the police station, Zero FIR (BNSS 173). Guidance checked
-   14 Dec 2026 against cybercrime.gov.in and public sources; general
-   information, not legal advice.
+   correctly-categorised proforma.
+4. **Website par complaint kaise karein** (06, also from plan/proforma
+   screens): preparation checklist, 11 numbered steps to register on
+   cybercrime.gov.in (type it yourself, correct category, OTP only on
+   the official website, acknowledgement number), then **uske baad
+   kya hoga** — 8 after-steps: Track Your Complaint, acknowledgement
+   is not an FIR, when to go to the police station and what to take,
+   Zero FIR (BNSS 173), e-Zero FIR 3-day rule. The same guide travels
+   inside the proforma print/download. Guidance checked 14 Dec 2026
+   against cybercrime.gov.in and public sources; general information,
+   not legal advice.
 
 ## Run it (no key, no account, works offline after first load)
 
@@ -87,7 +93,7 @@ the demo and check the badge reads **Gemini live**.
 ```bat
 node --test "tests/*.test.js"
 ```
-73 tests: 44 Node tests + 29 Python tests
+78 tests: 46 Node tests + 32 Python tests
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
@@ -143,7 +149,7 @@ malicious instruction inside a story is inert.
   on Dograh's default LLM stack (Gemini BYOK key not entered), credits
   471 left, no phone number attached. See `dograh/README.md`.
 - **Guided complaint + n8n:** one-question flow → portal-order proforma
-  (Copy per field, checklist, 10-step filing guide, NOT SUBMITTED).
+  (Copy per field, checklist, website guide: preparation + 11 registration steps + 8 after-steps, NOT SUBMITTED).
   n8n workflow live on the build VM (VM-local; consent-only forwarding,
   execution-data saving off, optional Sheets/Gmail nodes disabled).
   See `n8n/README.md`.

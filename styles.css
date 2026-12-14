@@ -251,3 +251,9 @@ legend{font-family:var(--serif);font-size:27px;padding-right:16px}
   .topbar,.steps,.wrap,.footer,.emergency-bar{display:none!important}
   #printArea{display:block;white-space:pre-wrap;font-family:var(--sans);color:#000;padding:24px}
 }
+
+/* Website guide: numbered steps, big readable text */
+.guide-steps{counter-reset:guide;list-style:none;padding-left:0}
+.guide-steps li{counter-increment:guide;position:relative;padding:14px 0 14px 64px;border-top:1px solid var(--line-soft);font-size:20px;line-height:1.55;margin:0}
+.guide-steps li::before{content:counter(guide,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--marigold);border:2px solid currentColor;border-radius:999px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+#screen-guide .check-list li,#proformaPrep li,#proformaAfter li{font-size:20px;line-height:1.55}

@@ -110,9 +110,9 @@ class TestHarassmentAndAfterPortal(unittest.TestCase):
         self.assertEqual(errors, [])
         p = complaint.build_proforma(a, "hi")
         self.assertIn("Cyber Bullying/Stalking/Sexting", p["fields"][0]["value"])
-        self.assertEqual(len(p["after_portal"]), 5)
-        self.assertIn("FIR nahi hai", " ".join(p["after_portal"]))
-        self.assertIn("golden hour", " ".join(p["portal_steps"]))
+        self.assertEqual(len(p["after_portal"]), 8)
+        self.assertIn("FIR नहीं है", " ".join(p["after_portal"]))
+        self.assertIn("golden hour", " ".join(p["portal_prep"]))
         self.assertIn("Portal ke baad kya", complaint.proforma_text(p, "hi"))
 
     def test_suspect_file_field(self):
@@ -124,3 +124,42 @@ class TestHarassmentAndAfterPortal(unittest.TestCase):
         p = complaint.build_proforma(a, "en")
         sf = [f for f in p["fields"] if f["key"] == "suspect_file"]
         self.assertTrue(sf and "shaadi-card.apk" in sf[0]["value"])
+
+
+class WebsiteGuideTest(unittest.TestCase):
+    def test_guide_counts_and_content_both_languages(self):
+        for lang in ("hi", "en"):
+            g = complaint.website_guide(lang)
+            self.assertEqual(len(g["prep"]), 5, lang)
+            self.assertEqual(len(g["steps"]), 11, lang)
+            self.assertEqual(len(g["after"]), 8, lang)
+            steps = " ".join(g["steps"])
+            for needle in ("cybercrime.gov.in", "Register a Complaint",
+                           "Financial Fraud", "Other Cyber Crime",
+                           "Women/Children", "I Accept", "I Understand",
+                           "Get OTP", "UTR", "Suspect Details", "Preview",
+                           "Confirm & Submit"):
+                self.assertIn(needle, steps, (lang, needle))
+            after = " ".join(g["after"])
+            for needle in ("Track Your Complaint", "Zero FIR", "BNSS",
+                           "e-Zero FIR", "1930"):
+                self.assertIn(needle, after, (lang, needle))
+            self.assertIn("14 Dec 2026", g["source"])
+
+    def test_hindi_devanagari_otp_and_ack_not_fir(self):
+        g = complaint.website_guide("hi")
+        self.assertIn("खुद टाइप", g["steps"][0])
+        self.assertIn("किसी इंसान को कभी मत बताइए", g["steps"][4])
+        self.assertIn("FIR नहीं है", " ".join(g["after"]))
+        en = complaint.website_guide("en")
+        self.assertIn("never tell it to any person", en["steps"][4])
+        self.assertIn("NOT an FIR", " ".join(en["after"]))
+
+    def test_proforma_text_carries_guide(self):
+        p = complaint.build_proforma({"category": "financial"}, "hi")
+        self.assertEqual(len(p["portal_prep"]), 5)
+        txt = complaint.proforma_text(p, "hi")
+        self.assertIn("तैयारी", txt)
+        self.assertIn("Website पर शिकायत कैसे register करें", txt)
+        self.assertIn("उसके बाद क्या होगा", txt)
+        self.assertIn("NOT SUBMITTED", txt)

@@ -36,11 +36,11 @@ no incident, no amount. “It is never auto-sent — the user chooses.”
 **1:40–2:00 — Guided complaint + honest close.**
 Tap **शिकायत तैयार करें**: answer a few one-per-screen questions (skip is
 allowed), land on the proforma in portal order — Copy per field, checklist,
-exact portal filing steps + Portal ke baad kya (acknowledgement is not an FIR, Zero FIR). Edit the narrative, watch review invalidate, export
+preparation + 11 website registration steps + 8 after-steps (acknowledgement is not an FIR, Zero FIR); same guide from home option 06. Edit the narrative, watch review invalidate, export
 TXT stamped **NOT SUBMITTED**. Point at cybercrime.gov.in handoff. If asked
 about n8n: same proforma via consent-only webhook, nothing stored.
 Close honestly: “Gemini understands, deterministic code decides, and the
-badge never lies about which mode you are in. 73/73 tests. This is a browser
+badge never lies about which mode you are in. 78/78 tests. This is a browser
 voice conversation, not a phone call. The same Kavach agent on Dograh Cloud
 passed Test Chat on 13 Dec — recap, correction, first-sentence 1930
 escalation; audible two-way voice verified on my phone on 14 Dec, and

@@ -142,6 +142,80 @@ def portal_safe(text):
     return re.sub(r"[#$@^*`'~|!]", "", text)
 
 
+WEBSITE_GUIDE = {
+    "hi": {
+        "prep": [
+            "अपना मोबाइल फ़ोन पास रखें — वही नंबर जो आपके पास हो, क्योंकि OTP उसी पर आएगा।",
+            "पहचान पत्र (ID) की साफ़ फोटो तैयार रखें। यह सिर्फ़ सरकारी पोर्टल पर अपलोड होगा, कवच में नहीं।",
+            "सबूत तैयार रखें: screenshot, chat, SMS, बैंक statement या रसीद — जो भी आपके पास है।",
+            "पैसे गए हों तो हर लेन-देन का 12 अंकों का UTR नंबर, रकम, समय और बैंक का नाम बैंक रिकॉर्ड देखकर लिख लें।",
+            "पैसे गए हों तो पहले 1–2 घंटे सबसे कीमती हैं (golden hour): सबसे पहले 1930 पर कॉल करें और अपने बैंक को भी बताएँ, फिर वेबसाइट पर शिकायत करें।"
+        ],
+        "steps": [
+            "फ़ोन या कंप्यूटर के browser में खुद टाइप करके cybercrime.gov.in खोलें। किसी के भेजे हुए link से मत खोलें, और नाम अक्षर-अक्षर ध्यान से देखें — मिलते-जुलते नाम वाली नकली website भी होती हैं।",
+            "Website पर “Register a Complaint” वाला बटन दबाएँ।",
+            "सही वाला विकल्प चुनें: पैसे गए हों तो “Financial Fraud”; गंदे message, पीछा करना (stalking), fake profile या hacking हो तो “Other Cyber Crime”; महिलाओं/बच्चों से जुड़ा sexual content हो तो “Women/Children” वाला हिस्सा।",
+            "शर्तें पढ़कर “I Accept” दबाएँ, फिर नीचे जाकर “I Understand” दबाएँ।",
+            "अपना राज्य (state) चुनें, अपना नाम और मोबाइल नंबर लिखें, “Get OTP” दबाएँ। SMS में आया OTP और तस्वीर में दिखे अक्षर (captcha) भरकर “Login” दबाएँ। याद रखें: OTP सिर्फ़ इस सरकारी website पर भरना है — किसी इंसान को कभी मत बताइए, बैंक या पुलिस भी OTP नहीं माँगते।",
+            "“Incident Details” भरें: घटना का प्रकार (category), घटना की तारीख़ और समय, जगह या platform (जैसे WhatsApp, Instagram), और क्या हुआ अपने शब्दों में। कवच proforma का विवरण यहाँ copy करके paste कर सकते हैं। सबूत की फाइलें भी यहीं upload करें।",
+            "पैसे गए हों तो हर लेन-देन का 12 अंकों का UTR नंबर, रकम और बैंक का नाम अलग-अलग भरें। एक से ज़्यादा लेन-देन हों तो सब लिखें।",
+            "“Suspect Details” में संदिग्ध का नंबर, नाम या profile link पता हो तो लिखें। पता न हो तो खाली छोड़ दें — यह हिस्सा वैकल्पिक (optional) है, कुछ बनाया हुआ मत लिखें।",
+            "अपनी जानकारी (नाम, पता, मोबाइल) भरें और पहचान पत्र (ID) की फोटो upload करें। ID सिर्फ़ इसी सरकारी पोर्टल पर upload करें, किसी और को मत भेजें।",
+            "“Preview” में सब कुछ ध्यान से पढ़कर जाँच लें। कुछ गलत हो तो पीछे जाकर सुधारें। सब सही हो तो “I Agree” पर टिक करके “Confirm & Submit” दबाएँ।",
+            "शिकायत जमा होते ही acknowledgement number मिलेगा। उसे नोट कर लें और screenshot भी ले लें — यही आपकी शिकायत का नंबर है, आगे हर जगह यही काम आएगा।"
+        ],
+        "after": [
+            "आपकी शिकायत आपके राज्य/केंद्र-शासित प्रदेश की पुलिस को भेजी जाती है।",
+            "स्थिति देखने के लिए cybercrime.gov.in पर “Track Your Complaint” में अपना मोबाइल नंबर और acknowledgement number डालें।",
+            "Acknowledgement number FIR नहीं है — यह सिर्फ़ शिकायत मिलने का नंबर है।",
+            "हर मामले में थाने जाकर soft copy जमा करना ज़रूरी नहीं है। लेकिन FIR के लिए थाने जाएँ जब: रकम बड़ी हो, परेशान किया जा रहा हो, संदिग्ध की पहचान पता हो, बैंक refund के लिए FIR माँगे, या पोर्टल पर सुनवाई न हो रही हो। साथ ले जाएँ: acknowledgement का printout, पहचान पत्र, सबूत (print या फ़ोन में) और बैंक statement।",
+            "Zero FIR किसी भी थाने में दर्ज हो सकती है (BNSS धारा 173) — घटना दूसरे इलाके की हो तब भी। थाने में अधिकारी का नाम लिख लें और FIR की copy ज़रूर लें।",
+            "कुछ राज्यों में तय रकम से ऊपर e-Zero FIR अपने आप बन जाती है। ऐसा हो तो 3 दिन के अंदर थाने जाकर उसे नियमित FIR कराना होता है। अपने राज्य का नियम पोर्टल या थाने से confirm कर लें।",
+            "1930 पर पहले कॉल की हो तो वही acknowledgement ID इस्तेमाल करके पोर्टल पर शिकायत पूरी करें — दूसरी नई शिकायत मत बनाएँ।",
+            "बाद में नया सबूत मिले तो acknowledgement number के साथ उसे जोड़ें या थाने को दें, ताकि वह आपकी ही शिकायत में जुड़े।"
+        ],
+        "source": "यह जानकारी 14 Dec 2026 को जाँची गई; live portal (cybercrime.gov.in) पर दिखने वाला form ही अंतिम है। यह सामान्य जानकारी है, कानूनी सलाह नहीं।"
+    },
+    "en": {
+        "prep": [
+            "Keep your mobile phone with you — the number you have in hand, because the OTP will come to it.",
+            "Keep a clear photo of your ID ready. It is uploaded only on the official portal, never in Kavach.",
+            "Keep evidence ready: screenshots, chat, SMS, bank statement or receipts — whatever you have.",
+            "If money was lost, note each transaction's 12-digit UTR number, amount, time and bank name from your bank record.",
+            "If money was lost, the first 1-2 hours matter most (golden hour): call 1930 first and tell your bank, then register on the website."
+        ],
+        "steps": [
+            "Type cybercrime.gov.in yourself in your phone or computer browser. Do not open it from a link someone sent, and check the name letter by letter — look-alike fake websites exist.",
+            "Tap the “Register a Complaint” button on the website.",
+            "Choose the right option: money lost = “Financial Fraud”; abusive messages, stalking, fake profile or hacking = “Other Cyber Crime”; sexual content involving women/children = the “Women/Children” section.",
+            "Read the terms and tap “I Accept”, then scroll down and tap “I Understand”.",
+            "Choose your state, write your name and mobile number, tap “Get OTP”. Enter the OTP from the SMS and the letters shown in the picture (captcha), then tap “Login”. Remember: the OTP is entered only on this official website — never tell it to any person; banks and police never ask for OTP.",
+            "Fill “Incident Details”: the category, incident date and time, place or platform (such as WhatsApp, Instagram), and what happened in your own words. You can copy the narrative from the Kavach proforma and paste it here. Upload evidence files here too.",
+            "If money was lost, enter each transaction's 12-digit UTR number, amount and bank name separately. If there are several transactions, enter them all.",
+            "In “Suspect Details”, write the suspect's number, name or profile link if you know it. If you do not know, leave it blank — this part is optional; never invent anything.",
+            "Fill your own details (name, address, mobile) and upload a photo of your ID. Upload ID only on this official portal, never send it to anyone else.",
+            "Read everything carefully in “Preview”. If something is wrong, go back and fix it. When all is correct, tick “I Agree” and tap “Confirm & Submit”.",
+            "When the complaint is submitted you will get an acknowledgement number. Note it down and take a screenshot too — this is your complaint number and you will need it everywhere later."
+        ],
+        "after": [
+            "Your complaint is sent to the police of your state/UT.",
+            "To see the status, open “Track Your Complaint” on cybercrime.gov.in and enter your mobile number and acknowledgement number.",
+            "The acknowledgement number is NOT an FIR — it only proves your complaint was received.",
+            "Submitting a soft copy at a police station is not compulsory in every case. But go to the police station for an FIR when: the amount is large, you are being harassed, the suspect is identifiable, the bank asks for an FIR for a refund, or the portal complaint is not being acted on. Take with you: acknowledgement printout, ID, evidence (print or on your phone) and bank statement.",
+            "A Zero FIR can be registered at any police station (BNSS section 173), even if the incident happened in another area. Note the officer's name and always take a copy of the FIR.",
+            "In some states an e-Zero FIR is auto-created above a threshold amount. If that happens, visit the police station within 3 days to convert it into a regular FIR. Confirm your state's rule on the portal or at the station.",
+            "If you already called 1930, complete the complaint on the portal using that same acknowledgement ID — do not create a second complaint.",
+            "If you find new evidence later, add it with your acknowledgement number or give it to the police station so it joins your same complaint."
+        ],
+        "source": "Checked 14 Dec 2026; the live form on cybercrime.gov.in is the final authority. This is general information, not legal advice."
+    }
+}
+
+
+def website_guide(lang="hi"):
+    return WEBSITE_GUIDE["en"] if lang == "en" else WEBSITE_GUIDE["hi"]
+
+
 def build_proforma(a, lang="hi"):
     hi = lang != "en"
     narrative = draft_narrative(a, lang)
@@ -199,32 +273,6 @@ def build_proforma(a, lang="hi"):
         {"hi": "संदिग्ध का नंबर, ईमेल, वेबसाइट या सोशल मीडिया — अगर पता हो। यह वैकल्पिक है।",
          "en": "Suspect number, email, website or social handle — if known. This is optional."},
     ]
-    steps_hi = [
-        "Paisa gaya hai to pehle 1-2 ghante sabse keemti hain (golden hour): sabse pehle 1930 par call karein, UTR, rakam, samay aur bank ka naam taiyaar rakhein. 1930 par pehle call ki ho to wahi acknowledgement ID se portal par shikayat poori karein — dusri shikayat na banayein.",
-        "Browser mein khud type karke cybercrime.gov.in kholein. Kisi message ke link se kabhi na kholein.",
-        "Register a Complaint chunein. Paisa gaya hai to Financial Fraud; pareshan/bullying ke liye Other Cyber Crime > Online and Social Media Related Crime > Cyber Bullying/Stalking/Sexting ya Fake/Impersonating Profile. Women/Children wala hissa khaas taur par sexual content (CP/RGR) ke liye hai, jahan kuch categories mein anonymous report hota hai (woh track nahi hota).",
-        "I Accept, phir I Understand dabayein. Apna rajya chunein.",
-        "Apna mobile number daalkar Get OTP karein, captcha bharkar Login karein. OTP kisi ko na batayein.",
-        "Incident Details bharein: category, ghatna ki tareekh-samay, jagah/platform, vivaran (proforma se copy karein, 200+ akshar). Paisa gaya ho to har len-den ka 12-ankon ka UTR aur rakam alag-alag bharein.",
-        "Suspect Details: jo pata hai wahi bharein, na pata ho to khaali chhodein — yeh vaikalpik hai.",
-        "Complainant Details bharein aur pehchan patra portal par hi upload karein. Saboot bhi yahin upload karein; file seema form mein dekhkar maanein.",
-        "Preview mein sab dhyaan se padhein. Galat ho to peeche jaakar sudhaarein.",
-        "I Agree karke Confirm & Submit karein.",
-        "Acknowledgement number/PDF sambhalkar rakhein. Yeh FIR nahi hai — sthiti Track Your Complaint se dekhein.",
-    ]
-    steps_en = [
-        "If money was lost, the first 1-2 hours matter most (golden hour): call 1930 first, keeping UTR, amount, time and bank name ready. If you already called 1930, complete the complaint on the portal with that same acknowledgement ID — do not create a second complaint.",
-        "Type cybercrime.gov.in yourself in the browser. Never open it from a message link.",
-        "Choose Register a Complaint. Money lost: Financial Fraud. Harassment/bullying: Other Cyber Crime > Online and Social Media Related Crime > Cyber Bullying/Stalking/Sexting or Fake/Impersonating Profile. The Women/Children section is specifically for sexual content (CP/RGR), where some categories allow anonymous reporting (which cannot be tracked).",
-        "Tap I Accept, then I Understand. Choose your state.",
-        "Enter your mobile number, tap Get OTP, fill the captcha and Login. Tell the OTP to no one.",
-        "Fill Incident Details: category, incident date/time, place/platform, description (copy from the proforma, 200+ characters). If money was lost, enter each transaction’s 12-digit UTR and amount separately.",
-        "Suspect Details: fill only what you know; leave blank if unknown — this is optional.",
-        "Fill Complainant Details and upload your ID on the portal itself. Upload evidence here too; follow the file limit shown in the form.",
-        "Read the Preview carefully. Go back and fix anything wrong.",
-        "Tick I Agree and Confirm & Submit.",
-        "Keep the acknowledgement number/PDF safe. It is not an FIR — check status with Track Your Complaint.",
-    ]
     return {
         "ok": True,
         "stamp": "NOT SUBMITTED / जमा नहीं हुई",
@@ -239,8 +287,10 @@ def build_proforma(a, lang="hi"):
         "verified_total": verified,
         "total_mismatch": bool(verified and txs and abs(total - verified) > 0.005),
         "checklist": checklist,
-        "portal_steps": steps_hi if hi else steps_en,
-        "after_portal": ["Acknowledgement number FIR nahi hai. Portal ki shikayat aapke rajya/kendra-shasit pradesh ki police ko jaati hai. Acknowledgement PDF/number sambhalkar rakhein aur portal par Track Your Complaint se sthiti dekhein.", "Har case mein thane jaakar soft copy jama karana compulsory nahi hai. Lekin FIR ke liye acknowledgement printout, pehchan patra, saboot (print/phone) aur bank statement lekar najdeeki cyber police station ya sthaniya thane jayein — khaaskar badi rakam, pareshan karne (harassment), ya pehchan wale suspect ke case mein. Bank refund ke liye bhi FIR maangi ja sakti hai.", "Zero FIR kisi bhi thane mein darj ho sakti hai (BNSS dhara 173) — ghatna dusre kshetra ki ho tab bhi. Adhikari ka naam likh lein aur FIR ki copy lein.", "Kuch rajyon mein nishchit rakam se upar e-Zero FIR apne aap banti hai; wahan 3 din ke andar thane jaakar use niyamit FIR karana hota hai. Apne rajya ka niyam portal/thane se confirm karein.", "Yeh samanya jaankari hai, kanooni salah nahi. (Srot: cybercrime.gov.in aur sarvajanik margdarshan, 14 Dec 2026 ko janchा gaya; live portal hi antim adhikar hai.)"] if hi else ["The acknowledgement number is NOT an FIR. A portal complaint goes to your state/UT police. Keep the acknowledgement PDF/number safe and check status with Track Your Complaint on the portal.", "Submitting a soft copy at a police station is not compulsory in every case. But for an FIR, take the acknowledgement printout, ID, evidence (print/phone) and bank statement to the nearest cyber police station or local police station — especially for large amounts, harassment, or a known suspect. A bank may also ask for an FIR for a refund.", "A Zero FIR can be registered at any police station (BNSS section 173), even if the incident happened elsewhere. Note the officer’s name and take a copy of the FIR.", "In some states an e-Zero FIR is auto-created above a threshold amount; there you must visit the police station within 3 days to convert it into a regular FIR. Confirm your state’s rule on the portal/at the station.", "This is general information, not legal advice. (Sources: cybercrime.gov.in and public guidance, checked 14 Dec 2026; the live portal is the final authority.)"],
+        "portal_prep": website_guide(lang)["prep"],
+        "portal_steps": website_guide(lang)["steps"],
+        "after_portal": website_guide(lang)["after"],
+        "guide_source": website_guide(lang)["source"],
         "portal_url": "https://cybercrime.gov.in",
         "report_suspect_note": ("सिर्फ़ कोशिश हुई और पैसे नहीं गए तो पोर्टल पर 'Report Suspect' रास्ता देखें।"
                                 if hi else
@@ -256,9 +306,15 @@ def proforma_text(p, lang="hi"):
         lines.append(f"{label}: {fld['value'] if fld['value'] else '—'}")
     lines += ["", "Checklist / दस्तावेज़:"]
     lines += ["- " + (c["hi"] if hi else c["en"]) for c in p["checklist"]]
-    lines += ["", "Portal par bharne ka tareeka / How to file:"]
+    lines += ["", "तैयारी — पहले यह तैयार रखें:" if hi else "Preparation — keep these ready first:"]
+    lines += ["- " + x for x in p.get("portal_prep", [])]
+    lines += ["", "Website पर शिकायत कैसे register करें (cybercrime.gov.in):" if hi
+              else "How to register the complaint on the website (cybercrime.gov.in):"]
     lines += [f"{i}. {s}" for i, s in enumerate(p["portal_steps"], 1)]
-    lines += ["", "Portal ke baad kya? / After the portal:"]
+    lines += ["", "उसके बाद क्या होगा? (Portal ke baad kya?):" if hi
+              else "What happens after that? (After the portal):"]
     lines += ["- " + x for x in p.get("after_portal", [])]
+    if p.get("guide_source"):
+        lines += ["", p["guide_source"]]
     lines += ["", p["report_suspect_note"], p["portal_url"], p["stamp"]]
     return "\n".join(lines)

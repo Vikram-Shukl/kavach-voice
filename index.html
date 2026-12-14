@@ -71,6 +71,11 @@
         <span class="choice-text"><strong data-i18n="c5t">गंदे message / परेशान कर रहा है</strong><small data-i18n="c5s">धमकी, गंदी फोटो या बार-बार परेशान करना — पहले सुरक्षा, फिर शिकायत</small></span>
         <span class="choice-arrow" aria-hidden="true">→</span>
       </button>
+      <button type="button" class="choice" id="goGuide">
+        <span class="choice-no">06</span>
+        <span class="choice-text"><strong data-i18n="c6t">Website पर शिकायत कैसे करें</strong><small data-i18n="c6s">cybercrime.gov.in पर एक-एक कदम, और उसके बाद क्या होगा</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
     </div>
 
     <p class="privacy-note" data-i18n="privacyNote">आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।</p>
@@ -172,6 +177,7 @@
       <ol id="planList" class="plan-list"></ol>
       <p class="small-note" data-i18n="notResolved">सभी कदम हो जाने का मतलब यह नहीं कि मामला सुलझ गया। बैंक या पोर्टल की पुष्टि ही असली पुष्टि है।</p>
     </details>
+    <button type="button" class="btn btn-secondary btn-big" id="actionGuide" data-i18n="guideBtn">Website पर शिकायत कैसे करें — पूरे कदम देखें</button>
   </section>
 
   <!-- AFTER ACTIONS -->
@@ -190,8 +196,13 @@
         <span class="choice-text"><strong data-i18n="familyT">परिवार से मदद माँगें</strong><small data-i18n="familyS">सिर्फ़ “मुझे कॉल करो” वाला संदेश — कोई निजी जानकारी नहीं</small></span>
         <span class="choice-arrow" aria-hidden="true">→</span>
       </button>
-      <button type="button" class="choice" id="afterAgain">
+      <button type="button" class="choice" id="afterGuide">
         <span class="choice-no">03</span>
+        <span class="choice-text"><strong data-i18n="c6t">Website पर शिकायत कैसे करें</strong><small data-i18n="c6s">cybercrime.gov.in पर एक-एक कदम, और उसके बाद क्या होगा</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="choice" id="afterAgain">
+        <span class="choice-no">04</span>
         <span class="choice-text"><strong data-i18n="againT">फिर से शुरू करें</strong><small data-i18n="againS">सब मिटाकर नई बात</small></span>
         <span class="choice-arrow" aria-hidden="true">→</span>
       </button>
@@ -341,10 +352,14 @@
     <h3 class="h3" data-i18n="checklistT">दस्तावेज़ और सबूत की सूची</h3>
     <ul id="proformaChecklist" class="check-list"></ul>
 
-    <h3 class="h3" data-i18n="portalStepsT">cybercrime.gov.in पर भरने का पूरा तरीका</h3>
-    <ol id="proformaSteps" class="plan-list"></ol>
-    <h3 class="h3" data-i18n="afterPortalT">Portal ke baad kya? / पोर्टल के बाद क्या?</h3>
+    <h3 class="h3" data-i18n="guidePrepT">तैयारी — पहले यह तैयार रखें</h3>
+    <ul id="proformaPrep" class="check-list"></ul>
+    <h3 class="h3" data-i18n="portalStepsT">Website पर शिकायत कैसे register करें</h3>
+    <ol id="proformaSteps" class="plan-list guide-steps"></ol>
+    <h3 class="h3" data-i18n="afterPortalT">उसके बाद क्या होगा?</h3>
     <ul id="proformaAfter" class="check-list"></ul>
+    <p class="small-note" id="proformaGuideSource"></p>
+    <button type="button" class="btn btn-secondary btn-big" id="proformaGuide" data-i18n="guideBtn">Website पर शिकायत कैसे करें — पूरे कदम देखें</button>
     <p class="small-note" id="proformaSuspectNote"></p>
     <a class="btn btn-secondary btn-big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-i18n="handoffBtn">cybercrime.gov.in खोलें ↗</a>
 
@@ -424,6 +439,28 @@
     <button type="button" class="btn btn-primary btn-big" id="sfToProforma" data-i18n="sfToProforma">शिकायत proforma बनाइए →</button>
     <p class="small-note" data-i18n="sfNcwNote">अगर पुलिस सुनवाई न करे तो राष्ट्रीय महिला आयोग (NCW) — ncw.nic.in — पर भी शिकायत कर सकते हैं। जानकारी के लिए: BNS धारा 78 (पीछा करना/stalking), 79 और 351 (धमकी) — यह कानूनी सलाह नहीं है।</p>
     <button type="button" class="btn btn-link" data-back="home" data-i18n="back">← वापस</button>
+  </section>
+
+  <!-- WEBSITE GUIDE: register on cybercrime.gov.in + what happens after -->
+  <section id="screen-guide" class="screen" aria-labelledby="guideTitle">
+    <p class="kicker"><span class="mono">06</span> · <span data-i18n="guideKicker">सरकारी website पर शिकायत</span></p>
+    <h2 id="guideTitle" class="h2" data-i18n="guideTitle">Website पर शिकायत कैसे करें</h2>
+    <p class="lede" data-i18n="guideLede">शिकायत आप खुद cybercrime.gov.in पर जमा करेंगे। नीचे एक-एक कदम दिया है — धीरे-धीरे, बिना जल्दबाज़ी। कवच आपकी ओर से कुछ जमा नहीं करता।</p>
+    <p class="warn-box" data-i18n="guideOtpWarn">OTP सिर्फ़ सरकारी website पर भरना है। किसी इंसान को OTP कभी मत बताइए — बैंक या पुलिस OTP नहीं माँगते।</p>
+
+    <h3 class="h3" data-i18n="guidePrepT">तैयारी — पहले यह तैयार रखें</h3>
+    <ul id="guidePrep" class="check-list"></ul>
+
+    <h3 class="h3" data-i18n="portalStepsT">Website पर शिकायत कैसे register करें</h3>
+    <ol id="guideSteps" class="plan-list guide-steps"></ol>
+
+    <h3 class="h3" data-i18n="afterPortalT">उसके बाद क्या होगा?</h3>
+    <ul id="guideAfter" class="check-list"></ul>
+
+    <p class="small-note" id="guideSource"></p>
+    <a class="btn btn-secondary btn-big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-i18n="handoffBtn">cybercrime.gov.in खोलें ↗</a>
+    <p class="small-note" data-i18n="guideTypeNote">बेहतर है browser में खुद cybercrime.gov.in टाइप करके खोलें, ताकि नाम पक्का रहे।</p>
+    <button type="button" class="btn btn-link" id="guideBack" data-i18n="back">← वापस</button>
   </section>
 
   <div class="reset-row">
