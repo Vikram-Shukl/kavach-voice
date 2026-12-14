@@ -1106,3 +1106,34 @@ legend{font-size:16px;color:#fff}
 .composer-pill textarea{overflow:hidden}
 .lang-field{justify-content:flex-start;padding-left:10px;padding-right:2px}
 .lang-field{flex-direction:row}
+
+/* layout fix 3 (14 Dec, live 1920x755): small print under the composer was
+   clipped by the fixed 1930 strip in real Chrome (taller live fonts than
+   sandbox). Reserve the strip height (48) + its 12px bottom offset + a
+   clear gap in the main column, tighten the home rhythm at short heights,
+   and compress the sidebar so every nav row (incl. Complaint form) fits
+   without sidebar scroll at 755px. */
+.main-col{padding-bottom:92px}
+.dock-honest{line-height:1.45}
+@media (max-height:840px) and (min-width:901px){
+  .sidebar{padding-top:14px;padding-bottom:10px}
+  .side-brand{padding-bottom:12px;margin-bottom:10px}
+  .new-call{min-height:38px;margin-bottom:10px}
+  .side-item{min-height:36px}
+  .side-foot{padding-top:10px;gap:8px}
+  .composer-pill textarea{min-height:44px;padding:8px 0}
+  .dock-honest{margin-top:6px}
+}
+@media (max-height:700px) and (min-width:901px){
+  .wrap{padding-top:8px}
+  .greeting{padding-top:2px}
+  .greet-sub{margin-top:4px}
+  .suggest-grid{margin-top:10px}
+  .suggest{min-height:48px;padding:7px 18px}
+  .composer-dock{padding-top:8px}
+  .side-item{min-height:34px}
+  .new-call{min-height:36px;margin-bottom:8px}
+}
+@media (max-width:900px){
+  .main-col{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}

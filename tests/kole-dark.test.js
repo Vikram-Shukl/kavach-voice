@@ -37,3 +37,11 @@ test('1930 strip is slim dark-red alert row, call screen dark', () => {
   assert.ok(kole.includes('.orb-core{background:#14532D'));
   assert.ok(kole.includes('.wave span{background:var(--accent-green)}'));
 });
+
+test('755px: strip space reserved, short-height rhythm, sidebar fits', () => {
+  assert.ok(css.includes('.main-col{padding-bottom:92px}'), 'strip reserve');
+  assert.ok(css.includes('@media (max-height:700px) and (min-width:901px)'), 'short tier');
+  const fix = css.slice(css.indexOf('layout fix 3'));
+  assert.ok(fix.includes('.side-item{min-height:36px}'), 'sidebar rows tightened');
+  assert.ok(fix.includes('.dock-honest{line-height:1.45}'), 'small print leading');
+});

@@ -77,7 +77,7 @@ test('layout fix 1: composer clears the fixed 1930 strip at short heights', () =
 });
 
 test('layout fix 2: sticky sidebar footer is opaque over scrolling nav', () => {
-  const foot = css.slice(css.lastIndexOf('.side-foot{'));
+  const foot = css.slice(css.indexOf('layout fix 2'));
   assert.ok(foot.includes('background:var(--panel)'));
   assert.ok(foot.includes('z-index:3'));
 });
