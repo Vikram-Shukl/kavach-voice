@@ -4,7 +4,7 @@ Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
-## Automated tests — 78/78 pass (46 Node + 32 Python)
+## Automated tests — 81/81 pass (49 Node + 32 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 
@@ -210,4 +210,4 @@ build ≈97 complete, submission-as-is ≈72 at panel time.
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
 | Technical completeness (tests, allowlist, offline) | 98 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deployed + Gemini live verified 14 Dec 2026 |
 | Demo materials (deck, script, fictional data) | not scored | Deck + script exist and the live URL is now deployed/verified (14 Dec 2026, cold start ~50s — open a minute before demo), but the demo video is not recorded and the submission form is not filed — mock panel marked this down hard; calling it “95 ready” was wrong |
-| **Overall build-completeness (internal only)** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 78/78 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, demo video, submission form and 5-person test pending (Render live URL done 14 Dec 2026). A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| **Overall build-completeness (internal only)** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 81/81 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, demo video, submission form and 5-person test pending (Render live URL done 14 Dec 2026). A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

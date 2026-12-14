@@ -106,6 +106,7 @@
       suspectNote: 'अगर सिर्फ़ कोशिश हुई और पैसे नहीं गए, तो पोर्टल पर “Report Suspect” वाला रास्ता भी देखें।',
       resetAll: 'सब मिटाकर फिर शुरू करें',
       resetConfirm: 'सब मिटा दें? आपकी लिखी बात और शीट दोनों हट जाएँगी। डाउनलोड की हुई फ़ाइलें नहीं हटेंगी।',
+      resetSure: 'पक्का? सब मिट जाएगा — हाँ, मिटाकर फिर शुरू करें',
       footer: 'कवच एक स्वतंत्र AI सहायक है — बैंक, पुलिस या सरकार नहीं। मार्गदर्शन सामान्य जानकारी है, कानूनी सलाह नहीं।',
       ticketLabel: 'पैसे कटे या धमकी?', ticketSub: 'राष्ट्रीय साइबर हेल्पलाइन · बैंक को भी बताएँ',
       examples: [
@@ -136,6 +137,7 @@
       n8nOk: 'n8n से proforma बन गया। ऊपर वाला proforma उसी से आया है।',
       n8nLocal: 'n8n उपलब्ध नहीं है, इसलिए proforma इसी डिवाइस पर बना है। कोई जानकारी बाहर नहीं गई।',
       n8nConfirm: 'आपके जवाब सर्वर के ज़रिए n8n workflow को जाएँगे। वहाँ कुछ सहेजा नहीं जाएगा। भेजें?',
+      n8nSure: 'हाँ, भेजकर proforma बनाओ',
       backWorksheet: '← वर्कशीट पर वापस',
       stageLabel: function (n) { return 'चरण ' + n; },
       c4t: 'फ़ाइल चेक करो', c4s: 'अनजान फ़ाइल आई है? खोले बिना यहीं जाँचें',
@@ -301,6 +303,7 @@
       suspectNote: 'If it was only an attempt and no money was lost, also look at the “Report Suspect” route on the portal.',
       resetAll: 'Clear everything and start again',
       resetConfirm: 'Clear everything? Your account and worksheet will both be removed. Downloaded files will not be deleted.',
+      resetSure: 'Sure? Everything will be cleared — yes, clear and start again',
       footer: 'Kavach is an independent AI assistant — not a bank, police or government. This guidance is general information, not legal advice.',
       ticketLabel: 'Money debited or threatened?', ticketSub: 'National cyber helpline · Tell your bank too',
       examples: [
@@ -331,6 +334,7 @@
       n8nOk: 'Proforma made by n8n. The proforma above came from it.',
       n8nLocal: 'n8n is not available, so the proforma was made on this device. Nothing was sent out.',
       n8nConfirm: 'Your answers will go through the server to the n8n workflow. Nothing is stored there. Send?',
+      n8nSure: 'Yes, send and build the proforma',
       backWorksheet: '← Back to worksheet',
       stageLabel: function (n) { return 'Stage ' + n; },
       c4t: 'Check a file', c4s: 'Got an unknown file? Check it here without opening',
@@ -479,6 +483,7 @@
 
   /* ---------- language ---------- */
   function applyLang() {
+    if (typeof resetArmed !== 'undefined' && resetArmed) disarmReset();
     document.documentElement.lang = lang;
     document.title = lang === 'hi' ? 'कवच Kavach — आराम से बताइए, क्या हुआ?' : 'Kavach — Take your time. What happened?';
     $('brandSub').textContent = t().brandSub;
@@ -1325,13 +1330,26 @@
     renderProforma(C.buildProforma(v.ok ? v.answers : a, lang));
     show('proforma');
   });
+  var n8nArmed = false, n8nTimer = null;
   $('n8nBtn').addEventListener('click', function () {
     var a = guidedAnswers || answersFromForm();
     a.language = lang;
     if (!/^https?:$/.test(location.protocol) || !window.fetch) {
       $('n8nStatus').textContent = t().n8nLocal; return;
     }
-    if (!window.confirm(t().n8nConfirm)) return;
+    if (!n8nArmed) { /* in-page consent, no native dialog */
+      n8nArmed = true;
+      $('n8nStatus').textContent = t().n8nConfirm;
+      $('n8nBtn').textContent = t().n8nSure;
+      if (n8nTimer) clearTimeout(n8nTimer);
+      n8nTimer = setTimeout(function () {
+        n8nArmed = false; $('n8nBtn').textContent = t().n8nBtn;
+      }, 6000);
+      return;
+    }
+    n8nArmed = false;
+    if (n8nTimer) { clearTimeout(n8nTimer); n8nTimer = null; }
+    $('n8nBtn').textContent = t().n8nBtn;
     $('n8nStatus').textContent = t().n8nWorking;
     var payload = JSON.parse(JSON.stringify(a));
     delete payload._tx;
@@ -1528,16 +1546,45 @@
     show('proforma');
   });
 
-  /* ---------- clear / reset wipes all state ---------- */
+  /* ---------- clear / reset wipes all state ----------
+     Two-step in-page confirm (no native dialog): first tap arms the
+     button, second tap within 6s clears everything and goes home.
+     Native confirm() can be auto-dismissed/blocked and left the user
+     stuck on the recap screen (live test 14 Dec 2026). */
+  var resetArmed = false, resetTimer = null;
+  function disarmReset() {
+    resetArmed = false;
+    if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+    $('resetAll').textContent = t().resetAll;
+    var again = $('afterAgain');
+    if (again) {
+      var strong = again.querySelector('strong');
+      if (strong) strong.textContent = t().againT;
+    }
+  }
   function resetAll() {
-    if (!window.confirm(t().resetConfirm)) return;
+    if (!resetArmed) {
+      resetArmed = true;
+      $('resetAll').textContent = t().resetSure;
+      var again = $('afterAgain');
+      if (again) {
+        var strong = again.querySelector('strong');
+        if (strong) strong.textContent = t().resetSure;
+      }
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(disarmReset, 6000);
+      return;
+    }
+    disarmReset();
     stopVoice(); revision++;
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     state = null; approved = false; plan = []; planIndex = 0; planStatus = {}; questionsLeft = [];
     guidedAnswers = null; guidedQueue = []; guidedIndex = 0; currentProforma = null;
     fcResult = null; fcHash = ''; fcInstalled = null;
+    sfAnswers = { what: [] };
     $('fcResult').hidden = true; $('fcStatus').textContent = '';
     $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
+    $('recapText').textContent = ''; $('chipGroups').textContent = '';
     $('storyText').value = ''; $('micStatus').textContent = ''; $('familyStatus').textContent = '';
     form.reset();
     $('txRows').textContent = ''; $('txRows').appendChild(txRow());

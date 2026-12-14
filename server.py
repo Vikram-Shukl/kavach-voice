@@ -144,7 +144,13 @@ async def prepare_alert() -> JSONResponse:
 
 def _static(name: str):
     async def handler() -> FileResponse:
-        return FileResponse(ROOT / name)
+        # No heuristic caching: after a deploy, browsers must not mix
+        # old app.js/core.js with new index.html (stale guide text and
+        # reset behaviour were seen in the 14 Dec live test).
+        return FileResponse(
+            ROOT / name,
+            headers={"Cache-Control": "no-cache, must-revalidate"},
+        )
     return handler
 
 
