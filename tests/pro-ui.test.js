@@ -68,7 +68,7 @@ test('every non-en/hi language translates the shell keys', () => {
   const keys = ['brandSub', 'navNewCall', 'navCall', 'navFile', 'navSafety', 'navGuide',
     'navLink', 'navComplaint', 'greet1', 'greet2', 'callSub', 'sugFile', 'sugMoney',
     'sugSafety', 'sugGuide', 'composerPlaceholder', 'callStart', 'callHonest',
-    'privacyShort', 'ticketLabel', 'ticketSub', 'step1', 'storyTitle', 'recapTitle',
+    'privacyShort', 'step1', 'storyTitle', 'recapTitle',
     'guideTitle', 'done', 'back', 'langLabel'];
   for (const code of ['hinglish', 'mr', 'bn', 'ta', 'te', 'kn', 'ml', 'gu', 'pa']) {
     const dict = I18N.SHELL[code];

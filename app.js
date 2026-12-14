@@ -137,7 +137,6 @@
       resetConfirm: 'सब मिटा दें? आपकी लिखी बात और शीट दोनों हट जाएँगी। डाउनलोड की हुई फ़ाइलें नहीं हटेंगी।',
       resetSure: 'पक्का? सब मिट जाएगा — हाँ, मिटाकर फिर शुरू करें',
       footer: 'कवच एक स्वतंत्र AI सहायक है — बैंक, पुलिस या सरकार नहीं। मार्गदर्शन सामान्य जानकारी है, कानूनी सलाह नहीं।',
-      ticketLabel: 'पैसे गए हैं, या धमकी मिल रही है?', ticketSub: 'राष्ट्रीय साइबर हेल्पलाइन · फिर बैंक को call करें',
       examples: [
         'मामा के नंबर से शादी का कार्ड आया। मैंने ऐप डाल लिया। अब लोग कह रहे हैं मेरे नंबर से भी वही फ़ाइल जा रही है। किसी ने पाँच हज़ार माँगे थे, मैंने भेजे नहीं।',
         'मुझे शादी का कार्ड मिला, खोला नहीं।',
@@ -363,7 +362,6 @@
       resetConfirm: 'Clear everything? Your account and worksheet will both be removed. Downloaded files will not be deleted.',
       resetSure: 'Sure? Everything will be cleared — yes, clear and start again',
       footer: 'Kavach is an independent AI assistant, not a bank, the police or the government. This is general guidance, not legal advice.',
-      ticketLabel: 'Money gone, or being threatened?', ticketSub: 'National cyber helpline · Then call your bank',
       examples: [
         'A wedding card came from my uncle\u2019s number. I installed the app. Now people say the same file is going from my number. Someone demanded five thousand; I did not send it.',
         'I received a wedding card. I did not open it.',
@@ -1904,7 +1902,12 @@
 /* Meteor shower (14 Dec, vikram's fun feature): meteors rain over the whole
    UI, panels crack and break apart, then a new design assembles. Each theme
    follows a real site: Kole Jain dark, Vercel Geist light, Raycast, Linear.
-   Theme persists; prefers-reduced-motion swaps instantly with no shake. */
+   Theme persists; prefers-reduced-motion swaps instantly with no shake.
+   Realism pass: flickering heads with tapered glowing trails, atmospheric
+   bloom, impact flash + shockwave ring, sparks/debris with gravity and
+   bounce, smoke puffs, cracks propagating from each impact point, shake
+   proportional to impacts, panels dropping with gravity easing (GSAP),
+   rebuild settling with a slight overshoot. No sound. */
 (function () {
   'use strict';
   var THEMES = [
@@ -1939,25 +1942,6 @@
     }
   }
 
-  /* crack lines over both panels, shown while they break */
-  function addCracks(host) {
-    if (!host || host.querySelector('.cracks')) return;
-    var d = document.createElement('div');
-    d.className = 'cracks'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
-      '<polyline points="8,0 18,22 12,38 26,58 20,80 30,100"/>' +
-      '<polyline points="18,22 34,30 48,24"/>' +
-      '<polyline points="26,58 44,66 60,60"/>' +
-      '<polyline points="72,0 64,26 78,44 66,70 76,100"/>' +
-      '<polyline points="64,26 48,34 36,30"/>' +
-      '<polyline points="78,44 92,52 100,48"/>' +
-      '<polyline points="44,0 50,18 42,34"/>' +
-      '</svg>';
-    host.appendChild(d);
-  }
-  addCracks(document.querySelector('.sidebar'));
-  addCracks(document.querySelector('.main-col'));
-
   /* initial theme: ?theme= wins (screenshots/demo), else saved, else Kole */
   var startId = null;
   try {
@@ -1972,136 +1956,345 @@
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  /* Canvas meteor shower: diagonal streaks with gradient trails and
-     impact particles, the technique used across open-source portfolio
-     repos (e.g. Aceternity-style meteor effects). Choreography of the
-     break/rebuild is a GSAP timeline (greensock/GSAP, gsap.com/docs:
-     gsap.timeline, stagger, clearProps). GSAP is vendored in vendor/;
-     if it failed to load, the click handler swaps instantly. */
-  function makeMeteors(W, H) {
-    var meteors = [], i;
-    for (i = 0; i < 30; i++) {
+  /* ---- realistic canvas meteor engine ----
+     Technique: additive-blended canvas particles, the approach used in
+     open-source meteor/particle repos; break/rebuild choreography is a
+     GSAP timeline (greensock/GSAP, vendored in vendor/). If GSAP failed
+     to load, the click handler swaps the theme instantly. */
+  var TAU = Math.PI * 2;
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeScene(W, H) {
+    var meteors = [], i, big;
+    for (i = 0; i < 34; i++) {
+      big = i < 6; /* a few heavy ones do the visible damage */
+      var speed = big ? rand(950, 1450) : rand(650, 1250);
+      var ang = rand(0.32, 0.52); /* radians off vertical, leaning left */
       meteors.push({
-        x: Math.random() * (W + 300) - 100,
-        y: -60 - Math.random() * H * 0.55,
-        vx: -(260 + Math.random() * 320),
-        vy: 620 + Math.random() * 520,
-        len: 90 + Math.random() * 150,
-        r: 2 + Math.random() * 2.6,
-        delay: Math.random() * 650,
-        hitY: H * (0.35 + Math.random() * 0.6),
-        hit: false
+        x: rand(-60, W + 340), y: rand(-H * 0.62, -50),
+        vx: -Math.sin(ang) * speed, vy: Math.cos(ang) * speed,
+        r: big ? rand(3.2, 4.6) : rand(1.5, 3.1),
+        len: speed * rand(0.16, 0.26),
+        delay: big ? rand(60, 520) : rand(0, 780),
+        hitY: H * rand(0.3, 0.94),
+        flicker: rand(18, 34), phase: rand(0, TAU),
+        burnsOut: !big && Math.random() < 0.22,
+        hit: false, dead: false
       });
     }
-    return meteors;
+    return { W: W, H: H, meteors: meteors, sparks: [], debris: [],
+      smoke: [], rings: [], flashes: [], cracks: [], shake: 0,
+      crackAlpha: 1, t: 0 };
   }
-  function drawMeteors(ctx, W, H, meteors, particles, t, dt) {
-    ctx.clearRect(0, 0, W, H);
-    meteors.forEach(function (m) {
-      if (t < m.delay) return;
+
+  /* a crack: branches random-walking out from the impact point, each
+     growing over time so the fracture visibly propagates */
+  function spawnCrack(sc, x, y, power) {
+    var branches = [], n = Math.round(rand(5, 8)), i, j;
+    for (i = 0; i < n; i++) {
+      var a = (i / n) * TAU + rand(-0.4, 0.4);
+      var pts = [[x, y]], cx = x, cy = y, segs = Math.round(rand(4, 8));
+      var reach = power * rand(26, 58);
+      for (j = 0; j < segs; j++) {
+        a += rand(-0.55, 0.55);
+        var step = reach / segs * rand(0.6, 1.4);
+        cx += Math.cos(a) * step; cy += Math.sin(a) * step;
+        pts.push([cx, cy]);
+      }
+      branches.push({ pts: pts, w: rand(0.7, 1.7) });
+      /* one sub-branch halfway out */
+      if (Math.random() < 0.7 && pts.length > 3) {
+        var mid = pts[Math.floor(pts.length / 2)], sa = a + rand(-1.1, 1.1);
+        var spts = [mid], sx = mid[0], sy = mid[1];
+        for (j = 0; j < 3; j++) {
+          sa += rand(-0.5, 0.5);
+          sx += Math.cos(sa) * reach * 0.14; sy += Math.sin(sa) * reach * 0.14;
+          spts.push([sx, sy]);
+        }
+        branches.push({ pts: spts, w: rand(0.5, 1) });
+      }
+    }
+    sc.cracks.push({ branches: branches, born: sc.t, grow: rand(260, 420) });
+  }
+
+  function impact(sc, m) {
+    var power = m.r;
+    sc.flashes.push({ x: m.x, y: m.y, r: 6, max: 46 + power * 26, a: 0.95 });
+    sc.rings.push({ x: m.x, y: m.y, r: 4, max: 60 + power * 34, a: 0.55 });
+    var i, a, sp;
+    for (i = 0; i < 16 + power * 6; i++) {
+      a = rand(-Math.PI, 0); sp = rand(60, 420) * (0.5 + power / 4);
+      sc.sparks.push({ x: m.x, y: m.y, vx: Math.cos(a) * sp + m.vx * 0.12,
+        vy: Math.sin(a) * sp - 60, r: rand(0.8, 2.4), a: rand(0.7, 1),
+        life: rand(0.5, 1.15) });
+    }
+    for (i = 0; i < 4 + power * 1.5; i++) {
+      a = rand(-Math.PI, 0); sp = rand(40, 260);
+      sc.debris.push({ x: m.x, y: m.y, vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 120, s: rand(1.8, 4.6), rot: rand(0, TAU),
+        vr: rand(-9, 9), a: 1, life: rand(0.9, 1.6) });
+    }
+    for (i = 0; i < 4; i++) {
+      sc.smoke.push({ x: m.x + rand(-14, 14), y: m.y + rand(-8, 8),
+        vx: rand(-24, 24), vy: rand(-46, -14), r: rand(9, 20),
+        a: rand(0.1, 0.2), life: rand(0.9, 1.7) });
+    }
+    spawnCrack(sc, m.x, m.y, power);
+    sc.shake = Math.min(15, sc.shake + power * 2.1);
+  }
+
+  function stepScene(sc, dt) {
+    sc.t += dt * 1000;
+    var floor = sc.H - 10, i, p;
+    sc.meteors.forEach(function (m) {
+      if (m.dead || sc.t < m.delay) return;
       m.x += m.vx * dt; m.y += m.vy * dt;
       if (!m.hit && m.y >= m.hitY) {
         m.hit = true;
-        for (var i = 0; i < 14; i++) {
-          var a = Math.random() * 6.283, sp = 40 + Math.random() * 220;
-          particles.push({ x: m.x, y: m.y, vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - 90, r: 1 + Math.random() * 2.2, a: 0.95 });
-        }
-        particles.push({ x: m.x, y: m.y, vx: 0, vy: 0, r: 8, a: 0.8, flash: true });
+        if (m.burnsOut) { m.dead = true; return; }
+        impact(sc, m);
+        m.dead = true; /* the meteor spends itself on the panel */
       }
-      if (m.y > H + 160) return;
-      var tailX = m.x - m.vx / m.vy * m.len, tailY = m.y - m.len;
-      var g = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-      g.addColorStop(0, 'rgba(255,214,150,0.95)');
-      g.addColorStop(0.35, 'rgba(255,140,60,0.55)');
-      g.addColorStop(1, 'rgba(255,90,40,0)');
-      ctx.strokeStyle = g; ctx.lineWidth = m.r; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tailX, tailY); ctx.stroke();
-      ctx.fillStyle = '#FFE9C4';
-      ctx.beginPath(); ctx.arc(m.x, m.y, m.r + 0.8, 0, 6.283); ctx.fill();
+      if (m.y > sc.H + 200 || m.x < -320) m.dead = true;
     });
-    for (var j = particles.length - 1; j >= 0; j--) {
-      var p = particles[j];
-      if (p.flash) {
-        p.r += 3.4; p.a *= 0.88;
-        var fg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        fg.addColorStop(0, 'rgba(255,190,110,' + p.a + ')');
-        fg.addColorStop(1, 'rgba(255,120,50,0)');
-        ctx.fillStyle = fg;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-      } else {
-        p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a *= 0.94;
-        ctx.fillStyle = 'rgba(255,170,90,' + p.a + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-      }
-      if (p.a < 0.03) particles.splice(j, 1);
+    for (i = sc.sparks.length - 1; i >= 0; i--) {
+      p = sc.sparks[i];
+      p.vy += 980 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.y > floor && p.vy > 0) { p.y = floor; p.vy *= -0.42; p.vx *= 0.72; }
+      p.life -= dt; p.a = Math.max(0, Math.min(1, p.life * 1.6));
+      if (p.life <= 0) sc.sparks.splice(i, 1);
     }
+    for (i = sc.debris.length - 1; i >= 0; i--) {
+      p = sc.debris[i];
+      p.vy += 1150 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.y > floor && p.vy > 0) {
+        p.y = floor; p.vy *= -0.38; p.vx *= 0.66; p.vr *= 0.6;
+      }
+      p.life -= dt; p.a = Math.max(0, Math.min(1, p.life));
+      if (p.life <= 0) sc.debris.splice(i, 1);
+    }
+    for (i = sc.smoke.length - 1; i >= 0; i--) {
+      p = sc.smoke[i];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.r += 26 * dt;
+      p.life -= dt;
+      if (p.life <= 0) sc.smoke.splice(i, 1);
+    }
+    for (i = sc.flashes.length - 1; i >= 0; i--) {
+      p = sc.flashes[i];
+      p.r += (p.max - p.r) * Math.min(1, dt * 14); p.a *= Math.pow(0.0018, dt);
+      if (p.a < 0.02) sc.flashes.splice(i, 1);
+    }
+    for (i = sc.rings.length - 1; i >= 0; i--) {
+      p = sc.rings[i];
+      p.r += 340 * dt; p.a *= Math.pow(0.004, dt);
+      if (p.r > p.max || p.a < 0.02) sc.rings.splice(i, 1);
+    }
+    sc.shake *= Math.pow(0.0012, dt);
+    if (sc.shake < 0.05) sc.shake = 0;
+  }
+
+  function drawScene(ctx, sc) {
+    var W = sc.W, H = sc.H, i, p;
+    ctx.clearRect(0, 0, W, H);
+    var light = document.documentElement.getAttribute('data-theme') === 'geist';
+
+    /* cracks under everything, propagating from impact points */
+    if (sc.crackAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = sc.crackAlpha;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      sc.cracks.forEach(function (c) {
+        var prog = Math.min(1, (sc.t - c.born) / c.grow);
+        c.branches.forEach(function (b) {
+          var total = b.pts.length - 1, upto = prog * total;
+          ctx.strokeStyle = light ? 'rgba(20,20,20,0.5)' : 'rgba(255,255,255,0.55)';
+          ctx.lineWidth = b.w;
+          ctx.beginPath();
+          ctx.moveTo(b.pts[0][0], b.pts[0][1]);
+          for (var j = 1; j <= Math.floor(upto); j++) {
+            ctx.lineTo(b.pts[j][0], b.pts[j][1]);
+          }
+          var frac = upto - Math.floor(upto), k = Math.floor(upto);
+          if (k < total && frac > 0) {
+            ctx.lineTo(b.pts[k][0] + (b.pts[k + 1][0] - b.pts[k][0]) * frac,
+              b.pts[k][1] + (b.pts[k + 1][1] - b.pts[k][1]) * frac);
+          }
+          ctx.stroke();
+        });
+      });
+      ctx.restore();
+    }
+
+    /* smoke: normal blending, soft gray puffs */
+    sc.smoke.forEach(function (s) {
+      var g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+      var tone = light ? '90,90,90' : '170,170,175';
+      g.addColorStop(0, 'rgba(' + tone + ',' + (s.a * Math.min(1, s.life)) + ')');
+      g.addColorStop(1, 'rgba(' + tone + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
+    });
+
+    /* everything hot is additive */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    sc.meteors.forEach(function (m) {
+      if (m.dead || sc.t < m.delay) return;
+      var flick = 0.82 + 0.28 * Math.sin(sc.t / 1000 * m.flicker + m.phase) +
+        (Math.random() - 0.5) * 0.16;
+      var sp = Math.hypot(m.vx, m.vy), ux = m.vx / sp, uy = m.vy / sp;
+      /* tapered trail: stacked segments, wide+faint to narrow+bright */
+      var segs = 18, j, t0, t1, x0, y0, x1, y1;
+      for (j = 0; j < segs; j++) {
+        t0 = j / segs; t1 = Math.min(1, (j + 1.8) / segs); /* overlap: no beads */
+        x0 = m.x - ux * m.len * t0; y0 = m.y - uy * m.len * t0;
+        x1 = m.x - ux * m.len * t1; y1 = m.y - uy * m.len * t1;
+        var fade = Math.pow(1 - t0, 1.7) * flick;
+        ctx.strokeStyle = 'rgba(255,' + Math.round(120 + 110 * (1 - t0)) +
+          ',' + Math.round(40 + 90 * (1 - t0)) + ',' + (0.5 * fade) + ')';
+        ctx.lineWidth = Math.max(0.4, m.r * 2 * (1 - t0 * 0.85));
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+      /* atmospheric glow + white-hot core */
+      var glow = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 9);
+      glow.addColorStop(0, 'rgba(255,205,140,' + (0.55 * flick) + ')');
+      glow.addColorStop(0.4, 'rgba(255,140,60,' + (0.2 * flick) + ')');
+      glow.addColorStop(1, 'rgba(255,100,40,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 9, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,246,230,' + Math.min(1, flick + 0.15) + ')';
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.95, 0, TAU); ctx.fill();
+    });
+
+    sc.flashes.forEach(function (f) {
+      var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+      g.addColorStop(0, 'rgba(255,240,215,' + f.a + ')');
+      g.addColorStop(0.35, 'rgba(255,180,100,' + (f.a * 0.65) + ')');
+      g.addColorStop(1, 'rgba(255,110,50,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.fill();
+    });
+
+    sc.rings.forEach(function (r) {
+      ctx.strokeStyle = 'rgba(255,205,150,' + r.a + ')';
+      ctx.lineWidth = Math.max(0.6, 3.2 * (1 - r.r / r.max));
+      ctx.beginPath();
+      ctx.ellipse(r.x, r.y, r.r, r.r * 0.42, 0, 0, TAU);
+      ctx.stroke();
+    });
+
+    sc.sparks.forEach(function (s) {
+      ctx.strokeStyle = 'rgba(255,' + Math.round(150 + 70 * s.a) +
+        ',80,' + s.a + ')';
+      ctx.lineWidth = s.r;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 0.022, s.y - s.vy * 0.022);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    /* debris chunks: solid shards tumbling under gravity */
+    sc.debris.forEach(function (d) {
+      ctx.save();
+      ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+      ctx.globalAlpha = d.a;
+      ctx.fillStyle = light ? '#3a3a3a' : '#8f8f98';
+      ctx.beginPath();
+      ctx.moveTo(-d.s, d.s * 0.6); ctx.lineTo(0, -d.s);
+      ctx.lineTo(d.s, d.s * 0.5); ctx.lineTo(d.s * 0.2, d.s);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function sizeCanvas() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = window.innerWidth, H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, W: W, H: H };
   }
 
   function shower(nextIdx) {
     animating = true; btn.disabled = true;
-    var ctx = canvas.getContext('2d');
-    var W = canvas.width = window.innerWidth;
-    var H = canvas.height = window.innerHeight;
+    var sized = sizeCanvas(), ctx = sized.ctx;
+    var sc = makeScene(sized.W, sized.H);
     canvas.hidden = false;
-    var meteors = makeMeteors(W, H), particles = [];
-    var t0 = null, raf = null;
+    var shell = document.querySelector('.app-shell');
+    var sidebar = document.querySelector('.sidebar');
+    var mainCol = document.querySelector('.main-col');
+    var pieces = [document.querySelector('.suggest-grid'),
+      document.querySelector('.composer-dock')].filter(Boolean);
+    var rebuild = [sidebar, mainCol, document.querySelector('.greeting'),
+      document.querySelector('.suggest-grid'),
+      document.querySelector('.composer-dock')].filter(Boolean);
+
+    var last = null, raf = null, running = true;
     function frame(ts) {
-      if (t0 === null) t0 = ts;
-      drawMeteors(ctx, W, H, meteors, particles, ts - t0, 1 / 60);
+      if (!running) return;
+      if (last === null) last = ts;
+      var dt = Math.min(0.033, Math.max(0.001, (ts - last) / 1000));
+      last = ts;
+      stepScene(sc, dt);
+      drawScene(ctx, sc);
+      /* shake proportional to impact energy, decaying */
+      if (shell) {
+        if (sc.shake > 0) {
+          shell.style.transform = 'translate(' +
+            ((Math.random() - 0.5) * 2 * sc.shake).toFixed(1) + 'px,' +
+            ((Math.random() - 0.5) * 2 * sc.shake * 0.7).toFixed(1) +
+            'px) rotate(' + ((Math.random() - 0.5) * sc.shake * 0.06).toFixed(3) + 'deg)';
+        } else if (shell.style.transform) {
+          shell.style.transform = '';
+        }
+      }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
 
-    var sidebar = document.querySelector('.sidebar');
-    var mainCol = document.querySelector('.main-col');
-    var pieces = [sidebar, mainCol,
-      document.querySelector('.suggest-grid'),
-      document.querySelector('.composer-dock'),
-      document.querySelector('.emergency-bar')].filter(Boolean);
-    var rebuild = [sidebar, mainCol, document.querySelector('.greeting'),
-      document.querySelector('.suggest-grid'),
-      document.querySelector('.composer-dock'),
-      document.querySelector('.emergency-bar')].filter(Boolean);
-
-    /* GSAP timeline: shake -> cracks show -> panels break apart ->
-       theme swaps -> new design assembles with stagger -> cleanup. */
+    /* GSAP timeline: impacts + cracks -> panels tilt and drop under
+       gravity -> theme swaps -> new design assembles, overshoot settle. */
     var tl = window.gsap.timeline({
       onComplete: function () {
+        running = false;
         cancelAnimationFrame(raf);
         canvas.hidden = true;
-        ctx.clearRect(0, 0, W, H);
-        document.body.classList.remove('meteor-break');
+        ctx.clearRect(0, 0, sized.W, sized.H);
+        if (shell) shell.style.transform = '';
         window.gsap.set(pieces.concat(rebuild), { clearProps: 'all' });
         animating = false; btn.disabled = false;
       }
     });
-    tl.to('.app-shell', { x: -5, rotation: -0.25, duration: 0.07, repeat: 9,
-        yoyo: true, ease: 'none' }, 0)
-      .set('.app-shell', { x: 0, rotation: 0 }, 0.72)
-      .call(function () { document.body.classList.add('meteor-break'); }, null, 0.65)
-      .to(sidebar, { x: -30, y: 52, rotation: -2.6, opacity: 0,
-        duration: 0.65, ease: 'power2.in' }, 0.72)
-      .to(mainCol, { x: 20, y: 72, rotation: 1.7, opacity: 0,
-        duration: 0.65, ease: 'power2.in' }, 0.78)
+    tl.to(sidebar, { x: -34, y: 130, rotation: -3.4, opacity: 0,
+        duration: 0.78, ease: 'power2.in' }, 1.05)
+      .to(mainCol, { x: 24, y: 170, rotation: 2.1, opacity: 0,
+        duration: 0.78, ease: 'power2.in' }, 1.13)
+      .to(pieces, { y: 90, rotation: function (i) { return i ? 2.4 : -1.8; },
+        duration: 0.7, ease: 'power2.in' }, 1.1)
       .call(function () {
         applyTheme(nextIdx, true);
-        window.gsap.set(rebuild, { opacity: 0, y: 24, x: 0, rotation: 0, scale: 0.985 });
-      }, null, 1.45)
-      .to(rebuild, { opacity: 1, y: 0, scale: 1, duration: 0.55,
-        ease: 'power3.out', stagger: 0.08 }, 1.5)
-      .to({}, { duration: 0.25 });
+        window.gsap.set(rebuild, { opacity: 0, y: 30, x: 0, rotation: 0, scale: 0.978 });
+        window.gsap.to(sc, { crackAlpha: 0, duration: 0.5, ease: 'power1.out' });
+      }, null, 1.95)
+      .to(rebuild, { opacity: 1, y: 0, scale: 1, duration: 0.62,
+        ease: 'back.out(1.35)', stagger: 0.07 }, 2.0)
+      .to({}, { duration: 0.3 });
   }
 
-  /* ?meteor=freeze draws one mid-shower frame (demo/screenshot) */
+  /* ?meteor=freeze draws one mid-impact frame (demo/screenshot) */
   function freezeFrame() {
-    var ctx = canvas.getContext('2d');
-    var W = canvas.width = window.innerWidth;
-    var H = canvas.height = window.innerHeight;
+    var sized = sizeCanvas();
     canvas.hidden = false;
-    document.body.classList.add('meteor-break');
-    var meteors = makeMeteors(W, H), particles = [];
-    for (var t = 0; t <= 950; t += 16) drawMeteors(ctx, W, H, meteors, particles, t, 1 / 60);
+    var sc = makeScene(sized.W, sized.H);
+    for (var t = 0; t < 1020; t += 16) stepScene(sc, 1 / 60);
+    drawScene(sized.ctx, sc);
   }
 
   btn.addEventListener('click', function () {

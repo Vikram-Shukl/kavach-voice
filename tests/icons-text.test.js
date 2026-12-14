@@ -18,7 +18,7 @@ test('icons: verbatim Lucide set, licence noted, no hand-drawn paths left', () =
     'arrow-up', 'shield-check', 'file-search', 'file-warning',
     'heart-handshake', 'life-buoy', 'book-open', 'globe', 'link-2',
     'file-text', 'languages', 'chevrons-up-down', 'plus', 'menu', 'x',
-    'check', 'triangle-alert', 'download', 'arrow-left', 'arrow-right',
+    'check', 'download', 'arrow-left', 'arrow-right',
     'volume-2', 'square', 'upload', 'share-2', 'printer', 'credit-card',
     'external-link']) {
     assert.ok(html.includes('lucide-' + name), 'icon: ' + name);
@@ -70,8 +70,9 @@ test('suggestion sub-lines exist in every shell language', () => {
   }
 });
 
-test('layout fix 1: composer clears the fixed 1930 strip at short heights', () => {
-  assert.ok(css.includes('.main-col{padding-bottom:80px}'));
+test('layout: composer in flow, no strip to clear at short heights', () => {
+  assert.ok(css.includes('.main-col{padding-bottom:18px}'));
+  assert.ok(!css.includes('.emergency-bar'));
   assert.ok(css.includes('@media (max-height:840px) and (min-width:901px)'));
   assert.ok(css.includes('.suggest{min-height:52px'));
 });

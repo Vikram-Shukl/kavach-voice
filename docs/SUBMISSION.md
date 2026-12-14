@@ -137,7 +137,7 @@ no model.
 
 **“What if there is no internet / no key?”**
 The same journey runs on the deterministic Hindi/Hinglish engine, the badge
-reads “Offline मदद”, and the 1930 ticket is always visible. Demo reliability
+reads “Offline मदद”, and 1930 leads the money-loss flow. Demo reliability
 does not depend on venue Wi-Fi.
 
 **“Do you store people's stories?”**

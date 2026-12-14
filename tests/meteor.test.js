@@ -1,5 +1,5 @@
 /* Meteor shower feature (14 Dec): button, theme cycle + persistence,
-   reduced-motion path, and the 1930 strip in normal flow. */
+   reduced-motion path, and the red strip removed completely. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -50,18 +50,23 @@ test('each theme follows its real site language', () => {
 
 test('shower sequence: canvas meteors, shake, crack/break, assemble', () => {
   assert.ok(app.includes("getContext('2d')"), 'canvas');
-  assert.ok(app.includes('createLinearGradient'), 'meteor trails');
+  assert.ok(app.includes('createRadialGradient'), 'glow/flash gradients');
+  assert.ok(app.includes('spawnCrack'), 'cracks propagate from impacts');
+  assert.ok(app.includes('sc.rings'), 'shockwave rings');
+  assert.ok(app.includes('sc.smoke'), 'smoke puffs');
+  assert.ok(app.includes('sc.debris'), 'tumbling debris');
+  assert.ok(app.includes('devicePixelRatio'), 'DPR-aware canvas');
+  assert.ok(app.includes("globalCompositeOperation = 'lighter'"), 'additive hot layer');
   assert.ok(app.includes('window.gsap.timeline'), 'GSAP timeline choreography');
-  assert.ok(app.includes('stagger: 0.08'), 'staggered rebuild');
-  assert.ok(app.includes("classList.add('meteor-break')"), 'cracks show');
+  assert.ok(app.includes('stagger: 0.07'), 'staggered rebuild');
+  assert.ok(app.includes("ease: 'back.out(1.35)'"), 'overshoot settle');
+  assert.ok(app.includes("ease: 'power2.in'"), 'gravity drop');
+  assert.ok(app.includes('sc.shake'), 'impact-proportional shake');
   assert.ok(html.includes('vendor/gsap.min.js'), 'GSAP vendored locally');
   assert.ok(app.includes('if (reducedMotion() || !window.gsap)'),
     'instant swap if GSAP missing');
-  assert.ok(meteorCss.includes('@keyframes meteorShake'));
-  assert.ok(meteorCss.includes('body.meteor-break .sidebar'));
-  assert.ok(meteorCss.includes('body.meteor-break .main-col'));
-  assert.ok(meteorCss.includes('.cracks polyline'), 'crack lines');
-  assert.ok(meteorCss.includes('@keyframes meteorAssemble'));
+  assert.ok(meteorCss.includes('#meteorCanvas'), 'canvas overlay');
+  assert.ok(!css.includes('.cracks polyline'), 'no static crack overlay');
 });
 
 test('prefers-reduced-motion: instant swap, no shake', () => {
@@ -71,15 +76,14 @@ test('prefers-reduced-motion: instant swap, no shake', () => {
   assert.ok(meteorCss.includes('@media (prefers-reduced-motion:reduce)'));
 });
 
-test('1930 strip in normal flow inside main column, cannot clip small print', () => {
-  const mainCol = html.indexOf('class="main-col"');
-  const strip = html.indexOf('class="emergency-bar"');
-  const shellEnd = html.indexOf('</div><!-- /main-col -->');
-  assert.ok(mainCol > -1 && strip > mainCol && strip < shellEnd,
-    'strip is inside .main-col');
-  const flow = css.slice(css.indexOf('1930 strip IN FLOW'));
-  assert.ok(flow.includes('.emergency-bar{position:static'), 'not fixed');
-  assert.ok(flow.includes('margin:auto auto 14px'), 'bottom-anchored in flow');
-  assert.ok(flow.includes('.main-col{padding-bottom:0}'), 'no reserve padding');
-  assert.ok(html.includes('href="tel:1930"'), 'still dials 1930');
+test('red strip removed completely; 1930 only in money flow + guide', () => {
+  assert.ok(!html.includes('emergency-bar'), 'no strip element');
+  assert.ok(!html.includes('class="ticket"'), 'no ticket element');
+  assert.ok(!css.includes('.emergency-bar'), 'no strip CSS');
+  assert.ok(!css.includes('.ticket{'), 'no ticket CSS');
+  assert.ok(!app.includes('ticketLabel'), 'no ticket i18n keys');
+  assert.ok(!i18n.includes('ticketLabel'), 'no ticket shell keys');
+  assert.ok(html.includes('id="screen-emergency"'), 'money-loss screen stays');
+  assert.ok(html.includes('href="tel:1930"'), '1930 dials inside the flow');
+  assert.ok(css.includes('.main-col{padding-bottom:18px}'), 'small bottom padding, no reserve');
 });

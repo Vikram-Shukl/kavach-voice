@@ -117,7 +117,7 @@ node --test "tests/*.test.js"
 
 | File | Role |
 |---|---|
-| `index.html` | Semantic screens; emergency 1930 ticket always visible, even with JS off |
+| `index.html` | Semantic screens; 1930 leads the money-loss flow and filing guide (no home banner) |
 | `styles.css` | Warm ivory paper, deep green ink, marigold accent, red only for emergency; ruled grid, numbered index labels |
 | `core.js` | Deterministic Hindi/Hinglish/English triage engine (UMD — same code in browser and Node tests) |
 | `filecheck.js` | Local-only static file checker (UMD): magic bytes, APK permissions, encrypted=unknown; file never uploaded/executed, no VirusTotal |

@@ -244,14 +244,6 @@ legend{font-family:var(--display);font-size:25px;padding:0;margin-bottom:8px}
   font-size:15px;line-height:1.75;color:var(--ink-faint);text-align:center}
 
 /* 1930 emergency strip, always visible */
-.emergency-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(254,252,247,.94);backdrop-filter:blur(8px)}
-.ticket{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--red-dark);
-  background:var(--red-bg);border-radius:999px;padding:8px 26px;min-height:64px;box-shadow:var(--shadow)}
-.ticket-label{font-weight:700;font-size:16.5px;line-height:1.5}
-.ticket-number{font-family:var(--mono);font-weight:700;font-size:32px;color:var(--red);line-height:1.1}
-.ticket-sub{font-size:14px;color:var(--ink-soft);line-height:1.5}
 
 /* responsive */
 @media (max-width:760px){
@@ -262,9 +254,6 @@ legend{font-family:var(--display);font-size:25px;padding:0;margin-bottom:8px}
   .action-btns{grid-template-columns:1fr}
   .brand-sub{display:none}
   .mode-badge{font-size:13.5px}
-  .ticket-sub{display:none}
-  .ticket-label{font-size:15px}
-  .ticket-number{font-size:28px}
   .row-gap .btn-big{flex:1 1 100%}
   .steps li{padding:7px 10px;font-size:14px}
   .step-label{display:none}
@@ -283,7 +272,7 @@ legend{font-family:var(--display);font-size:25px;padding:0;margin-bottom:8px}
 #printArea{display:none}
 @media print{
   body{background:#fff;padding:0;font-size:14px}
-  .topbar,.steps,.wrap,.footer,.emergency-bar{display:none!important}
+  .topbar,.steps,.wrap,.footer{display:none!important}
   #printArea{display:block;white-space:pre-wrap;font-family:var(--sans);color:#000;padding:24px}
 }
 
@@ -459,9 +448,6 @@ body[data-screen="home"] .composer-dock{display:block}
 .dock-honest{text-align:center;margin-top:10px}
 
 /* emergency strip: slim, clear of sidebar */
-.emergency-bar{left:var(--side-w);background:rgba(255,255,255,.94)}
-.ticket{min-height:56px;padding:6px 24px}
-.ticket-number{font-size:28px}
 
 /* flow screens: clean message/step surfaces */
 .recap-box{background:var(--surface)}
@@ -482,7 +468,6 @@ body[data-screen="home"] .composer-dock{display:block}
     box-shadow:0 0 40px rgba(20,30,25,.25)}
   .sidebar.open{transform:none}
   .topbar{display:flex}
-  .emergency-bar{left:0}
   .composer-dock{width:calc(100% - 24px)}
   .suggest-grid{grid-template-columns:1fr 1fr}
   .suggest{min-height:132px}
@@ -645,7 +630,7 @@ legend{font-family:var(--font-sans);font-size:20px;font-weight:600}
 .suggest-red .ic{color:var(--danger)}
 
 /* composer: one elevation, token border */
-.composer-pill{border:1px solid var(--border-strong);border-radius:var(--radius-full);
+.composer-pill{backdrop-filter:none;border:1px solid var(--border-strong);border-radius:var(--radius-full);
   box-shadow:var(--shadow-md);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-5)}
 .composer-pill:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--focus-ring)}
 .composer-pill textarea{font-size:16px;line-height:24px}
@@ -741,12 +726,6 @@ textarea:focus,input:focus,select:focus{border-color:var(--primary);
 .btn-call-start:hover{background:var(--primary-hover)}
 
 /* emergency strip: flat, bordered */
-.emergency-bar{background:var(--background);border-top:1px solid var(--border);backdrop-filter:none}
-.ticket{background:var(--danger-soft);border:1px solid #EBC5C1;box-shadow:none;
-  border-radius:var(--radius-full);min-height:48px;padding:var(--space-1) var(--space-5)}
-.ticket-label{font-size:14px;font-weight:600}
-.ticket-number{font-size:24px}
-.ticket-sub{font-size:12px;color:var(--text-secondary)}
 .footer{font-size:12px;line-height:16px;color:var(--text-tertiary)}
 .hamburger{width:48px;height:48px}
 .hamburger:hover{background:var(--surface-muted)}
@@ -984,13 +963,6 @@ legend{font-size:16px;color:#fff}
 .call-fallback{color:#F3DFAE}
 
 /* 1930: Kole 90%-full alert banner, slim dark-red row */
-.emergency-bar{left:calc(var(--side-w) + 24px);right:12px;bottom:12px;background:transparent;
-  border:0;padding:0;backdrop-filter:none}
-.ticket{width:100%;justify-content:flex-start;gap:12px;background:#3B1518;
-  border:1px solid rgba(229,72,77,.45);border-radius:12px;min-height:48px;padding:8px 18px;box-shadow:none}
-.ticket-label{font-size:13.5px;color:#F2555A;font-weight:600}
-.ticket-number{font-size:20px;color:#FF6B6F}
-.ticket-sub{font-size:12.5px;color:#C98A8D;margin-left:auto}
 .scrim{background:rgba(0,0,0,.7)}
 .footer{color:var(--tx-3)}
 
@@ -1000,8 +972,6 @@ legend{font-size:16px;color:#fff}
   .sidebar{inset:0 auto 0 0;border-radius:0 20px 20px 0}
   .wrap{padding:18px 20px 8px}
   .composer-dock{width:calc(100% - 40px)}
-  .emergency-bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom))}
-  .ticket-sub{display:none}
   .greet-1{font-size:22px}
   .suggest{min-height:60px;padding:12px 14px}
   .sug-pill{padding:4px 10px;font-size:11.5px}
@@ -1033,7 +1003,6 @@ legend{font-size:16px;color:#fff}
 .call-ctl .ic{width:26px;height:26px}
 .call-end .ic{width:28px;height:28px;transform:none}
 .drop-ic{width:28px;height:28px}
-.ticket-ic{width:18px;height:18px;color:#F2555A}
 .lang-ic{width:14px;height:14px;color:var(--tx-3);vertical-align:-2px;margin-right:6px}
 .copy-btn .ic{width:16px;height:16px}
 .tx-remove .ic{width:16px;height:16px}
@@ -1138,23 +1107,19 @@ legend{font-size:16px;color:#fff}
   .main-col{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
-/* ===== 1930 strip IN FLOW (14 Dec structural fix) =====
-   Was fixed over the page; in real Chrome the second small-print line hid
-   behind it. Now it is the last item of the flex main column: bottom
-   anchored by margin-top:auto, never overlapping anything, at any height
-   or font size. The old padding-bottom reserves are gone. */
-.main-col{padding-bottom:0}
-.emergency-bar{position:static;left:auto;right:auto;bottom:auto;z-index:auto;
-  margin:auto auto 14px;width:min(880px,calc(100% - 72px));padding:14px 0 0;
-  background:transparent;border:0}
+/* ===== Red 1930 strip REMOVED (14 Dec, vikram) =====
+   No banner, no replacement row on home. 1930 lives only inside the
+   money-loss flow and the filing guide. Main column just gets a small
+   bottom padding; composer/small print reflow in normal flow. */
+.main-col{padding-bottom:18px}
 @media (max-width:900px){
-  .main-col{padding-bottom:0}
-  .emergency-bar{width:calc(100% - 40px);margin-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .main-col{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 
 /* ===== METEOR SHOWER (14 Dec, vikram's fun feature) =====
-   Button -> meteors rain over the whole UI, panels crack and break apart,
-   then a new design (real site's language) assembles in its place. */
+   Button -> meteors rain over the whole UI, cracks propagate from each
+   impact, panels break and drop, then a new design (real site's
+   language) assembles with an overshoot settle. Canvas + GSAP in app.js. */
 .meteor-btn{display:flex;align-items:center;gap:10px;width:100%;appearance:none;cursor:pointer;
   font:inherit;font-size:13.5px;font-weight:600;color:#fff;text-align:left;
   background:#1E1E1E;border:1px solid var(--hair-strong);border-radius:10px;
@@ -1164,61 +1129,15 @@ legend{font-size:16px;color:#fff}
 .meteor-btn .ic{width:16px;height:16px;color:#E8B33C}
 .meteor-btn:disabled{opacity:.55;cursor:wait}
 #meteorCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none}
-.theme-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(8px);
+.theme-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);
   z-index:210;margin:0;background:#262626;color:#fff;border:1px solid var(--hair-strong);
   border-radius:999px;padding:9px 20px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
   box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transition:opacity .25s ease,transform .25s ease;
   pointer-events:none;white-space:nowrap}
 .theme-toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* shake while meteors hit */
-@keyframes meteorShake{
-  0%,100%{transform:translate(0,0) rotate(0)}
-  15%{transform:translate(-5px,2px) rotate(-.25deg)}
-  30%{transform:translate(5px,-3px) rotate(.25deg)}
-  45%{transform:translate(-4px,-2px) rotate(-.2deg)}
-  60%{transform:translate(4px,3px) rotate(.2deg)}
-  75%{transform:translate(-3px,1px) rotate(-.12deg)}
-  90%{transform:translate(2px,-1px) rotate(.08deg)}}
-body.meteor-shake .app-shell{animation:meteorShake .45s ease-in-out 3}
-
-/* crack lines drawn over the panels as they break */
-.cracks{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
-  transition:opacity .3s ease;overflow:hidden;border-radius:inherit}
-.cracks svg{width:100%;height:100%}
-.cracks polyline{fill:none;stroke:rgba(255,255,255,.4);stroke-width:.7;
-  stroke-linecap:round;stroke-linejoin:round}
-html[data-theme="geist"] .cracks polyline{stroke:rgba(0,0,0,.4)}
-body.meteor-break .cracks{opacity:1}
 .main-col{position:relative}
-
-/* panels tilt, drop and fade apart */
-.sidebar,.main-col,.suggest-grid,.composer-dock,.emergency-bar{
-  transition:transform .65s cubic-bezier(.55,-.1,.7,.4),opacity .65s ease}
-body.meteor-break .sidebar{transform:translate(-26px,44px) rotate(-2.4deg);opacity:0}
-body.meteor-break .main-col{transform:translate(18px,64px) rotate(1.6deg);opacity:0}
-body.meteor-break .suggest-grid{transform:translateY(30px) rotate(-1deg)}
-body.meteor-break .composer-dock{transform:translateY(46px) rotate(1.2deg)}
-body.meteor-break .emergency-bar{transform:translateY(58px) rotate(-.8deg)}
-@media (max-width:900px){
-  body.meteor-break .sidebar{transform:translateX(-105%)}
-}
-
-/* new design assembles with a stagger */
-@keyframes meteorAssemble{
-  from{opacity:0;transform:translateY(22px) scale(.985)}
-  to{opacity:1;transform:none}}
-body.meteor-assemble .sidebar{animation:meteorAssemble .55s cubic-bezier(.2,.8,.25,1) both}
-body.meteor-assemble .main-col{animation:meteorAssemble .55s cubic-bezier(.2,.8,.25,1) .08s both}
-body.meteor-assemble .greeting{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .16s both}
-body.meteor-assemble .suggest-grid{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .24s both}
-body.meteor-assemble .composer-dock{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .32s both}
-body.meteor-assemble .emergency-bar{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .4s both}
 @media (prefers-reduced-motion:reduce){
-  body.meteor-shake .app-shell,body.meteor-assemble .sidebar,body.meteor-assemble .main-col,
-  body.meteor-assemble .greeting,body.meteor-assemble .suggest-grid,
-  body.meteor-assemble .composer-dock,body.meteor-assemble .emergency-bar{animation:none}
-  .sidebar,.main-col,.suggest-grid,.composer-dock,.emergency-bar{transition:none}
+  .theme-toast{transition:none}
 }
 
 /* ===== THEME: Vercel Geist light =====
@@ -1388,11 +1307,6 @@ html[data-theme="geist"] .call-ctl.is-on{background:#FFFCF0;color:#7A4D00}
 html[data-theme="geist"] .call-end{background:#D40000;color:#fff}
 html[data-theme="geist"] .call-ctl-wrap{color:#767676}
 html[data-theme="geist"] .btn-call-start{background:#000;color:#fff}
-html[data-theme="geist"] .ticket{background:#FFF5F5;border:1px solid #F5C6C6;border-radius:8px}
-html[data-theme="geist"] .ticket-label{color:#B80000}
-html[data-theme="geist"] .ticket-number{color:#D40000}
-html[data-theme="geist"] .ticket-sub{color:#A33}
-html[data-theme="geist"] .ticket-ic{color:#D40000}
 html[data-theme="geist"] .scrim{background:rgba(0,0,0,.4)}
 html[data-theme="geist"] .footer{color:#767676}
 html[data-theme="geist"] .side-close{border-color:#EAEAEA;color:#666}
@@ -1461,7 +1375,6 @@ html[data-theme="raycast"] .wave span{background:#FF6363}
 html[data-theme="raycast"] #screen-call[data-call-state="speaking"] .wave span{background:#FF8A5C}
 html[data-theme="raycast"] #guidedBarFill,html[data-theme="raycast"] #fcBarFill{background:#FF6363}
 html[data-theme="raycast"] .review-check input,html[data-theme="raycast"] .guided-check input{accent-color:#FF6363}
-html[data-theme="raycast"] .ticket{background:#2A1214;border-color:rgba(255,99,99,.4);border-radius:12px}
 html[data-theme="raycast"] .theme-toast{background:#1A1B20}
 
 /* ===== THEME: Linear indigo dark =====
@@ -1533,6 +1446,5 @@ html[data-theme="linear"] .review-check input,html[data-theme="linear"] .guided-
 html[data-theme="linear"] .steps li.is-on{background:rgba(94,106,210,.16)}
 html[data-theme="linear"] .step-no{color:#8B93E8}
 html[data-theme="linear"] .guide-steps li::before{background:#1C1F33;border-color:rgba(94,106,210,.4)}
-html[data-theme="linear"] .ticket{background:#2A1416;border-color:rgba(235,87,87,.4);border-radius:10px}
 html[data-theme="linear"] .theme-toast{background:#1A1B1E}
 html[data-theme="geist"] .composer-pill textarea{border:0;box-shadow:none;background:transparent}

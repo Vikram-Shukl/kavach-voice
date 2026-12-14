@@ -8,7 +8,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
-const kole = css.slice(css.indexOf('KOLE JAIN DARK'), css.indexOf('1930 strip IN FLOW'));
+const kole = css.slice(css.indexOf('KOLE JAIN DARK'), css.indexOf('Red 1930 strip REMOVED'));
 
 test('Kole dark tokens: near-black canvas/panels, hairlines, muted grays', () => {
   for (const t of ['--canvas:#1A1A1A', '--panel:#0A0A0A', '--panel-2:#111111',
@@ -31,15 +31,15 @@ test('suggestions are hairline list rows with status pills, composer dark panel'
   assert.ok(kole.includes('.composer-pill{background:var(--panel-2)'));
 });
 
-test('1930 strip is slim dark-red alert row, call screen dark', () => {
-  assert.ok(kole.includes('.ticket{width:100%'));
-  assert.ok(kole.includes('background:#3B1518'));
+test('no red strip anywhere, call screen dark', () => {
+  assert.ok(!css.includes('.ticket{'), 'strip CSS gone');
+  assert.ok(!css.includes('#3B1518'), 'dark-red strip colour gone');
   assert.ok(kole.includes('.orb-core{background:#14532D'));
   assert.ok(kole.includes('.wave span{background:var(--accent-green)}'));
 });
 
-test('755px: strip space reserved, short-height rhythm, sidebar fits', () => {
-  assert.ok(css.includes('.main-col{padding-bottom:92px}'), 'strip reserve');
+test('755px: no strip reserve, short-height rhythm, sidebar fits', () => {
+  assert.ok(css.includes('.main-col{padding-bottom:18px}'), 'final small padding');
   assert.ok(css.includes('@media (max-height:700px) and (min-width:901px)'), 'short tier');
   const fix = css.slice(css.indexOf('layout fix 3'));
   assert.ok(fix.includes('.side-item{min-height:36px}'), 'sidebar rows tightened');
