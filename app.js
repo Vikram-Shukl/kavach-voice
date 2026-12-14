@@ -23,6 +23,22 @@
       callNoMic: 'इस browser में बोलकर बात नहीं हो पा रही (mic नहीं मिला या इजाज़त नहीं मिली)। कोई बात नहीं — नीचे लिखकर बताइए, वही काफी है।',
       callPlanT: 'पहला कदम', callSeeSteps: 'कदम और सुधार देखें →',
       lede: 'मैं कवच की AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।',
+      greet1: 'नमस्ते', greet2: 'कवच से बात कीजिए — क्या हुआ?',
+      navNewCall: 'नई call', navCall: 'Call करें', navFile: 'फ़ाइल चेक',
+      navSafety: 'महिला सुरक्षा', navGuide: 'Website guide', navLink: 'Link / नंबर चेक',
+      navComplaint: 'शिकायत तैयार करें',
+      sugFile: 'फ़ाइल आई है — खोलूँ या नहीं?', sugMoney: 'पैसे कट गए हैं',
+      sugSafety: 'कोई परेशान कर रहा है', sugGuide: 'Website पर शिकायत',
+      composerPlaceholder: 'यहाँ लिखिए…',
+      privacyShort: 'Gemini live पर लिखी बात समझने के लिए सर्वर और Gemini को जाती है; Offline में सब इसी डिवाइस पर। OTP, PIN या पासवर्ड कभी मत लिखिए।',
+      lcKicker: 'Link / नंबर की जाँच', lcTitle: 'यह link या नंबर सुरक्षित है?',
+      lcLede: 'Link, नंबर या UPI ID यहाँ चिपकाइए। कवच बनावट के संकेत देखेगा — कुछ भी बाहर नहीं भेजा जाएगा, link खोला भी नहीं जाएगा।',
+      lcLabel: 'Link / नंबर / UPI ID', lcCheck: 'जाँच करें',
+      lcLimit: 'यह सिर्फ़ बनावट के संकेत हैं, सुरक्षा की गारंटी नहीं। बैंक या सरकारी काम के लिए हमेशा खुद आधिकारिक website/app खोलें, आए हुए link से नहीं।',
+      lcToStory: 'मेरे साथ कुछ हुआ है — बताना है',
+      lcStrong: 'खतरे के मजबूत संकेत — मत खोलिए', lcSome: 'कुछ संकेत मिले — सावधान रहें',
+      lcNone: 'कोई संकेत नहीं मिला — फिर भी गारंटी नहीं',
+      lcEmpty: 'पहले link, नंबर या UPI ID लिखिए।',
       c1t: 'लिखकर बताएँ', c1s: 'अपने शब्दों में, बिना बोले',
       c2t: 'अभी मदद चाहिए', c2s: 'धमकी मिल रही है या पैसे कटे हैं — पहले यह',
       c3t: 'शिकायत तैयार करें', c3s: 'निजी वर्कशीट भरें, जमा आप खुद करेंगे',
@@ -230,6 +246,22 @@
       callNoMic: 'Voice is not available in this browser (no mic, or permission denied). That is fine — type below instead, it works just as well.',
       callPlanT: 'Your first step', callSeeSteps: 'See steps and corrections →',
       lede: 'I am Kavach, an AI assistant. Please leave out OTPs, PINs and passwords. You do not need to know what kind of fraud this is — just tell it in your own words.',
+      greet1: 'Namaste', greet2: 'Talk to Kavach — what happened?',
+      navNewCall: 'New call', navCall: 'Call', navFile: 'File check',
+      navSafety: 'Women safety', navGuide: 'Website guide', navLink: 'Link / number check',
+      navComplaint: 'Prepare complaint',
+      sugFile: 'A file arrived — open it or not?', sugMoney: 'Money was cut',
+      sugSafety: 'Someone is harassing me', sugGuide: 'Complaint on the website',
+      composerPlaceholder: 'Type here…',
+      privacyShort: 'When Gemini is live, your typed account goes to the server and Gemini to be understood; offline, everything stays on this device. Never write an OTP, PIN or password.',
+      lcKicker: 'Link / number check', lcTitle: 'Is this link or number safe?',
+      lcLede: 'Paste the link, number or UPI ID here. Kavach checks structural warning signs — nothing is sent anywhere and the link is never opened.',
+      lcLabel: 'Link / number / UPI ID', lcCheck: 'Check',
+      lcLimit: 'These are only structural signs, not a safety guarantee. For bank or government work, always open the official website/app yourself, never from a received link.',
+      lcToStory: 'Something happened to me — I want to tell',
+      lcStrong: 'Strong danger signs — do not open', lcSome: 'Some warning signs — be careful',
+      lcNone: 'No warning signs found — still no guarantee',
+      lcEmpty: 'First write the link, number or UPI ID.',
       c1t: 'Type what happened', c1s: 'In your own words, without speaking',
       c2t: 'I need help now', c2s: 'Being threatened, or money debited — this first',
       c3t: 'Prepare a complaint', c3s: 'Fill a private worksheet; you submit it yourself',
@@ -516,13 +548,8 @@
       var v = t()[n.getAttribute('data-i18n')];
       if (typeof v === 'string') n.textContent = v;
     });
-    var hero = $('homeTitle');
-    hero.textContent = '';
-    hero.appendChild(document.createTextNode(t().hero1));
-    hero.appendChild(document.createElement('br'));
-    var em = document.createElement('em'); em.textContent = t().hero2; hero.appendChild(em);
     $('storyText').placeholder = t().storyPlaceholder;
-    if ($('homeStory')) $('homeStory').placeholder = t().storyPlaceholder;
+    if ($('homeStory')) $('homeStory').placeholder = t().composerPlaceholder;
     $('familyMsg').textContent = t().familyMsg;
     renderExamples(); setMode(mode);
     updateNarrativeHint(); updateReconcile(); renderTxLabels();
@@ -541,10 +568,10 @@
   $('langEn').addEventListener('click', function () { lang = 'en'; applyLang(); });
 
   /* ---------- screens ---------- */
-  var STEP_OF = { home: 1, call: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4 };
+  var STEP_OF = { home: 1, call: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4, linkcheck: 2 };
   function show(name) {
     document.body.setAttribute('data-screen', name);
-    ['home', 'call', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide'].forEach(function (s) {
+    ['home', 'call', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide', 'linkcheck'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
     var step = STEP_OF[name];
@@ -560,7 +587,7 @@
   document.querySelectorAll('[data-back]').forEach(function (b) {
     b.addEventListener('click', function () { show(b.getAttribute('data-back')); });
   });
-  $('goStory').addEventListener('click', function () { show('story'); });
+  if ($('goStory')) $('goStory').addEventListener('click', function () { show('story'); });
   /* home composer (Gemini-style): type on home, send goes straight to triage */
   function homeSend() {
     var v = $('homeStory').value.trim();
@@ -597,6 +624,77 @@
   $('actionGuide').addEventListener('click', function () { openGuide('action'); });
   $('proformaGuide').addEventListener('click', function () { openGuide('proforma'); });
   $('guideBack').addEventListener('click', function () { show(guideReturn); });
+
+  /* ---------- Gemini shell: sidebar, drawer, suggestions ---------- */
+  function closeDrawer() {
+    $('sidebar').classList.remove('open'); $('scrim').hidden = true;
+    $('hamburger').setAttribute('aria-expanded', 'false');
+  }
+  $('hamburger').addEventListener('click', function () {
+    var open = $('sidebar').classList.toggle('open');
+    $('scrim').hidden = !open;
+    $('hamburger').setAttribute('aria-expanded', String(open));
+  });
+  $('scrim').addEventListener('click', closeDrawer);
+  document.querySelectorAll('.side-item, .new-call').forEach(function (b) {
+    b.addEventListener('click', closeDrawer);
+  });
+  $('navNewCall').addEventListener('click', function () { startCall(); });
+  $('navCall').addEventListener('click', function () { startCall(); });
+  $('sugFile').addEventListener('click', function () { show('filecheck'); });
+  $('sugSafety').addEventListener('click', function () { renderSafety(); show('safety'); });
+  $('sugGuide').addEventListener('click', function () { openGuide('home'); });
+  $('goLinkCheck').addEventListener('click', function () { show('linkcheck'); });
+  $('lcToStory').addEventListener('click', function () { show('story'); });
+
+  /* link/number/UPI structural check — local only, link never opened */
+  function checkLink(raw) {
+    var hi = lang === 'hi', s = raw.trim(), sig = [];
+    function add(level, h, e) { sig.push({ level: level, text: hi ? h : e }); }
+    var digits = s.replace(/\D/g, '');
+    if (/^[\w.+-]+@[a-zA-Z]{2,}$/.test(s) && !/\./.test(s.split('@')[1])) {
+      add('med', 'यह UPI ID जैसी लगती है। पैसे माँगने वाला QR/ID कभी scan करके PIN न डालें — PIN सिर्फ़ पैसे भेजने पर लगता है।',
+          'This looks like a UPI ID. Never enter your PIN to "receive" money — PIN is only for sending.');
+      return sig;
+    }
+    if (/^\+?[\d\s-]{10,15}$/.test(s) && digits.length >= 10) {
+      if (/^(\+91|91|0)?[6-9]\d{9}$/.test(digits)) add('low', 'नंबर का आकार सामान्य भारतीय मोबाइल जैसा है — फिर भी अनजान नंबर पर OTP/PIN कभी न बताएँ।', 'The number shape looks like a normal Indian mobile — still never share OTP/PIN with an unknown caller.');
+      else add('med', 'नंबर का आकार सामान्य भारतीय मोबाइल जैसा नहीं है।', 'The number shape does not look like a normal Indian mobile.');
+      return sig;
+    }
+    var host = s.replace(/^https?:\/\//i, '').split(/[/?#]/)[0].toLowerCase();
+    if (!host || host.indexOf('.') < 0) { add('med', 'यह पूरा link नहीं लग रहा। आधा-अधूरा link मत खोलें।', 'This does not look like a complete link. Do not open partial links.'); return sig; }
+    if (/^\d+\.\d+\.\d+\.\d+/.test(host)) add('high', 'Link में website के नाम की जगह सिर्फ़ नंबर (IP) है — बैंक/सरकार ऐसे link नहीं भेजते।', 'The link uses a raw IP number instead of a website name — banks/government do not send such links.');
+    if (s.indexOf('@') > -1 && s.indexOf('@') < s.indexOf(host)) add('high', 'Link में @ का खेल है — असली website @ के बाद वाली होती है, पहले वाली नहीं।', 'The link hides the real site after an @ sign.');
+    var tld = host.split('.').pop();
+    if (['xyz','top','click','loan','win','buzz','icu','rest','quest'].indexOf(tld) > -1)
+      add('high', 'Link का अंत (.' + tld + ') अक्सर ठगी वाली sites में मिलता है।', 'The link ending (.' + tld + ') is common in scam sites.');
+    var brands = ['sbi','hdfc','icici','axis','paytm','phonepe','gpay','amazon','flipkart','irctc','uidai','aadhaar','incometax','cybercrime','rbi','npci','whatsapp','telegram','instagram','facebook'];
+    var official = ['sbi.co.in','onlinesbi.sbi','hdfcbank.com','icicibank.com','axisbank.com','paytm.com','phonepe.com','amazon.in','flipkart.com','irctc.co.in','uidai.gov.in','incometax.gov.in','cybercrime.gov.in','rbi.org.in','npci.org.in','whatsapp.com','telegram.org','instagram.com','facebook.com'];
+    brands.forEach(function (b) {
+      if (host.indexOf(b) > -1 && official.indexOf(host) < 0 && !official.some(function (o) { return host.endsWith('.' + o); }))
+        add('high', 'नाम में "' + b + '" है पर website आधिकारिक नहीं है — नकली site का सबसे आम संकेत।', 'The name contains "' + b + '" but it is not the official website — the most common fake-site sign.');
+    });
+    if (/(kyc|verify|update|refund|reward|prize|winner|free|urgent|block|suspend|login-secure|claim)/.test(host))
+      add('med', 'Link के नाम में डर/लालच वाले शब्द हैं (KYC, refund, prize जैसे) — ठग यही शब्द इस्तेमाल करते हैं।', 'The link name uses fear/greed words (KYC, refund, prize) — scammers use exactly these.');
+    if (['bit.ly','tinyurl.com','t.co','goo.gl','rb.gy','cutt.ly','shorturl.at'].indexOf(host) > -1)
+      add('med', 'यह छोटा किया हुआ link है — असली website छिपी हुई है।', 'This is a shortened link — the real website is hidden.');
+    if (host.split('.').length > 3) add('med', 'Link में बहुत सारे हिस्से हैं — असली नाम सबसे अंत में होता है, ध्यान से देखें।', 'The link has many parts — the real name is at the very end.');
+    if (/^http:\/\//i.test(s)) add('med', 'Link http से शुरू होता है, https से नहीं — जानकारी सुरक्षित नहीं रहेगी।', 'The link starts with http, not https — information would not be protected.');
+    return sig;
+  }
+  $('lcCheck').addEventListener('click', function () {
+    var v = $('lcInput').value.trim();
+    var box = $('lcResult'), list = $('lcSignals');
+    box.hidden = false; list.textContent = '';
+    if (!v) { $('lcVerdict').textContent = t().lcEmpty; $('lcVerdictCard').className = 'verdict-card v-unknown'; return; }
+    var sig = checkLink(v);
+    var strong = sig.some(function (x) { return x.level === 'high'; });
+    var some = sig.some(function (x) { return x.level === 'med'; });
+    $('lcVerdict').textContent = strong ? t().lcStrong : (some ? t().lcSome : t().lcNone);
+    $('lcVerdictCard').className = 'verdict-card ' + (strong ? 'v-strong' : (some ? 'v-some' : 'v-unknown'));
+    sig.forEach(function (x) { list.appendChild(el('li', 'sig-' + x.level, x.text)); });
+  });
 
 
   /* ---------- examples (fictional) ---------- */

@@ -14,19 +14,39 @@
 <body>
 <a class="skip" href="#main">मुख्य भाग पर जाएँ / Skip to main</a>
 
-<header class="topbar">
-  <div class="brand">
+<div class="app-shell">
+<aside class="sidebar" id="sidebar" aria-label="Kavach menu">
+  <div class="side-brand">
     <svg class="shield" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2 44 9v18c0 13-8.5 22.5-20 27C12.5 49.5 4 40 4 27V9Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27.5 21.5 34 34 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div>
       <p class="brand-name">कवच <span class="brand-en">KAVACH</span></p>
       <p class="brand-sub" id="brandSub">साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है</p>
     </div>
   </div>
-  <p class="mode-badge" id="modeBadge" role="status">Offline मदद</p>
-  <div class="lang-switch" role="group" aria-label="Language / भाषा">
-    <button type="button" id="langHi" class="lang-btn is-on" aria-pressed="true">हिंदी</button>
-    <button type="button" id="langEn" class="lang-btn" aria-pressed="false">English</button>
+  <button type="button" class="new-call" id="navNewCall"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="navNewCall">नई call</span></button>
+  <nav class="side-nav" aria-label="Features">
+    <button type="button" class="side-item" id="navCall"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="navCall">Call करें</span></button>
+    <button type="button" class="side-item" id="goFileCheck"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="navFile">फ़ाइल चेक</span></button>
+    <button type="button" class="side-item" id="goSafety"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="navSafety">महिला सुरक्षा</span></button>
+    <button type="button" class="side-item" id="goGuide"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="navGuide">Website guide</span></button>
+    <button type="button" class="side-item" id="goLinkCheck"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="navLink">Link / नंबर चेक</span></button>
+    <button type="button" class="side-item" id="goWorksheet"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12h5M10 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="navComplaint">शिकायत तैयार करें</span></button>
+  </nav>
+  <div class="side-foot">
+    <p class="mode-badge" id="modeBadge" role="status">Offline मदद</p>
+    <div class="lang-switch" role="group" aria-label="Language / भाषा">
+      <button type="button" id="langHi" class="lang-btn is-on" aria-pressed="true">हिंदी</button>
+      <button type="button" id="langEn" class="lang-btn" aria-pressed="false">English</button>
+    </div>
   </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="main-col">
+<header class="topbar">
+  <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <p class="topbar-brand">कवच <span class="brand-en">KAVACH</span></p>
 </header>
 
 <nav class="steps" aria-label="Progress">
@@ -40,72 +60,19 @@
 
 <main id="main" class="wrap">
 
-  <!-- HOME -->
+  <!-- HOME: Gemini-style greeting + suggestion cards; composer dock below -->
   <section id="screen-home" class="screen is-on" aria-labelledby="homeTitle">
-    <div class="call-hero">
-      <div class="call-orb" aria-hidden="true">
-        <span class="orb-ring"></span><span class="orb-ring orb-ring2"></span>
-        <span class="orb-core">
-          <svg viewBox="0 0 48 56" class="orb-shield"><path d="M24 2 44 9v18c0 13-8.5 22.5-20 27C12.5 49.5 4 40 4 27V9Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27.5 21.5 34 34 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </div>
-      <p class="kicker" data-i18n="kicker">घबराइए मत · एक-एक कदम</p>
-      <h1 id="homeTitle" class="hero" data-i18n="hero">कवच से बात कीजिए</h1>
-      <p class="lede call-sub" data-i18n="callSub">Cyber ठगी में पहला कदम — बोलकर बताइए, क्या हुआ। OTP, PIN या पासवर्ड मत बताइए।</p>
-      <button type="button" class="btn-call-start" id="startCall">
-        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <span data-i18n="callStart">Call शुरू करें</span>
-      </button>
-      <p class="call-honest" data-i18n="callHonest">Browser call demo है — असली phone number जल्द। आवाज़ ब्राउज़र की सेवा से cloud पर जा सकती है।</p>
+    <div class="greeting">
+      <h1 id="homeTitle" class="greet-1" data-i18n="greet1">नमस्ते</h1>
+      <p class="greet-2" data-i18n="greet2">कवच से बात कीजिए — क्या हुआ?</p>
+      <p class="greet-sub" data-i18n="callSub">Cyber ठगी में पहला कदम — बोलकर बताइए, क्या हुआ। OTP, PIN या पासवर्ड मत बताइए।</p>
     </div>
 
-    <details class="composer-wrap">
-      <summary data-i18n="typeInstead">लिखकर बताना है?</summary>
-      <div class="composer">
-        <label class="sr-only" for="homeStory" data-i18n="storyLabel">आपकी बात</label>
-        <textarea id="homeStory" rows="2" autocomplete="off" placeholder="जैसे: मामा के नंबर से शादी का कार्ड आया…"></textarea>
-        <div class="composer-bar">
-          <button type="button" class="composer-mic" id="homeMic" aria-label="बोलकर बताएँ">
-            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <button type="button" class="composer-send" id="homeSend" aria-label="आगे बढ़ें">
-            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-    </details>
-
-    <div class="choices">
-      <button type="button" class="choice choice-main" id="goStory">
-        <span class="choice-no">01</span>
-        <span class="choice-text"><strong data-i18n="c1t">अपनी बात बताएँ</strong><small data-i18n="c1s">लिखकर या बोलकर, अपने शब्दों में</small></span>
-        <span class="choice-arrow" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="choice choice-urgent" id="goEmergency">
-        <span class="choice-no">02</span>
-        <span class="choice-text"><strong data-i18n="c2t">अभी मदद चाहिए</strong><small data-i18n="c2s">धमकी मिल रही है या पैसे कटे हैं — पहले यह</small></span>
-        <span class="choice-arrow" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="choice" id="goWorksheet">
-        <span class="choice-no">03</span>
-        <span class="choice-text"><strong data-i18n="c3t">शिकायत तैयार करें</strong><small data-i18n="c3s">निजी वर्कशीट भरें, जमा आप खुद करेंगे</small></span>
-        <span class="choice-arrow" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="choice" id="goFileCheck">
-        <span class="choice-no">04</span>
-        <span class="choice-text"><strong data-i18n="c4t">फ़ाइल चेक करो</strong><small data-i18n="c4s">अनजान फ़ाइल आई है? खोले बिना यहीं जाँचें</small></span>
-        <span class="choice-arrow" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="choice" id="goSafety">
-        <span class="choice-no">05</span>
-        <span class="choice-text"><strong data-i18n="c5t">गंदे message / परेशान कर रहा है</strong><small data-i18n="c5s">धमकी, गंदी फोटो या बार-बार परेशान करना — पहले सुरक्षा, फिर शिकायत</small></span>
-        <span class="choice-arrow" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="choice" id="goGuide">
-        <span class="choice-no">06</span>
-        <span class="choice-text"><strong data-i18n="c6t">Website पर शिकायत कैसे करें</strong><small data-i18n="c6s">cybercrime.gov.in पर एक-एक कदम, और उसके बाद क्या होगा</small></span>
-        <span class="choice-arrow" aria-hidden="true">→</span>
-      </button>
+    <div class="suggest-grid">
+      <button type="button" class="suggest" id="sugFile"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sugFile">फ़ाइल आई है — खोलूँ या नहीं?</span></button>
+      <button type="button" class="suggest suggest-red" id="goEmergency"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="sugMoney">पैसे कट गए हैं</span></button>
+      <button type="button" class="suggest" id="sugSafety"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="sugSafety">कोई परेशान कर रहा है</span></button>
+      <button type="button" class="suggest" id="sugGuide"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="sugGuide">Website पर शिकायत</span></button>
     </div>
 
     <p class="privacy-note" data-i18n="privacyNote">आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।</p>
@@ -537,6 +504,26 @@
     <button type="button" class="btn btn-link" id="guideBack" data-i18n="back">← वापस</button>
   </section>
 
+  <!-- LINK / NUMBER CHECK: local heuristics, honest limits -->
+  <section id="screen-linkcheck" class="screen" aria-labelledby="lcTitle">
+    <p class="kicker" data-i18n="lcKicker">Link / नंबर की जाँच</p>
+    <h2 id="lcTitle" class="h2" data-i18n="lcTitle">यह link या नंबर सुरक्षित है?</h2>
+    <p class="lede" data-i18n="lcLede">Link, नंबर या UPI ID यहाँ चिपकाइए। कवच बनावट के संकेत देखेगा — कुछ भी बाहर नहीं भेजा जाएगा, link खोला भी नहीं जाएगा।</p>
+    <label class="field-label" for="lcInput" data-i18n="lcLabel">Link / नंबर / UPI ID</label>
+    <input id="lcInput" autocomplete="off" placeholder="जैसे: sbi-kyc-update.xyz या 98XXXXXXXX">
+    <button type="button" class="btn btn-primary btn-big" id="lcCheck" data-i18n="lcCheck">जाँच करें</button>
+    <div id="lcResult" hidden>
+      <div class="verdict-card" id="lcVerdictCard">
+        <p class="verdict-kicker" data-i18n="fcVerdictKicker">जाँच का नतीजा</p>
+        <p class="verdict-text" id="lcVerdict"></p>
+      </div>
+      <ul id="lcSignals" class="signal-list"></ul>
+      <p class="small-note" data-i18n="lcLimit">यह सिर्फ़ बनावट के संकेत हैं, सुरक्षा की गारंटी नहीं। बैंक या सरकारी काम के लिए हमेशा खुद आधिकारिक website/app खोलें, आए हुए link से नहीं।</p>
+      <button type="button" class="btn btn-secondary btn-big" id="lcToStory" data-i18n="lcToStory">मेरे साथ कुछ हुआ है — बताना है</button>
+    </div>
+    <button type="button" class="btn btn-link" data-back="home" data-i18n="back">← वापस</button>
+  </section>
+
   <div class="reset-row">
     <button type="button" class="btn btn-link danger-link" id="resetAll" data-i18n="resetAll">सब मिटाकर फिर शुरू करें</button>
   </div>
@@ -545,6 +532,28 @@
 <footer class="footer">
   <p data-i18n="footer">कवच एक स्वतंत्र AI सहायक है — बैंक, पुलिस या सरकार नहीं। मार्गदर्शन सामान्य जानकारी है, कानूनी सलाह नहीं।</p>
 </footer>
+
+</div><!-- /main-col -->
+</div><!-- /app-shell -->
+
+<!-- Composer dock (home only): Gemini pill + prominent Call -->
+<div class="composer-dock" id="composerDock">
+  <div class="composer-pill">
+    <label class="sr-only" for="homeStory" data-i18n="storyLabel">आपकी बात</label>
+    <textarea id="homeStory" rows="1" autocomplete="off" placeholder="यहाँ लिखिए…"></textarea>
+    <button type="button" class="composer-mic" id="homeMic" aria-label="बोलकर बताएँ">
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="composer-call" id="startCall">
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="callStart">Call शुरू करें</span>
+    </button>
+    <button type="button" class="composer-send" id="homeSend" aria-label="आगे बढ़ें">
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <p class="call-honest dock-honest" data-i18n="callHonest">Browser call demo है — असली phone number जल्द। आवाज़ ब्राउज़र की सेवा से cloud पर जा सकती है।</p>
+  <p class="call-honest dock-honest" data-i18n="privacyShort">Gemini live पर लिखी बात समझने के लिए सर्वर और Gemini को जाती है; Offline में सब इसी डिवाइस पर। OTP, PIN या पासवर्ड कभी मत लिखिए।</p>
+</div>
 
 <!-- Emergency ticket: always visible, works offline, no model needed -->
 <div class="emergency-bar" role="region" aria-label="Emergency help">

@@ -1,5 +1,5 @@
-/* Call-first redesign regression tests (14 Dec 2026): home hero is a
-   calling agent (orb + huge Call button), composer demoted to secondary,
+/* Gemini dashboard shell + call-first regression tests (14 Dec 2026):
+   sidebar + greeting + suggestion cards + composer pill with Call,
    in-call screen with timer/waveform/captions/mute/barge-in/end-call,
    honest browser-call label. Fictional data only. */
 'use strict';
@@ -12,22 +12,38 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
-test('home hero is call-first: orb + huge Call shuru karein button', () => {
-  assert.ok(html.includes('class="call-hero"'));
-  assert.ok(html.includes('class="call-orb"'));
-  assert.ok(html.includes('id="startCall"'));
-  assert.ok(html.includes('Call शुरू करें'));
-  assert.ok(html.includes('कवच से बात कीजिए'));
-  assert.ok(app.includes("$('startCall').addEventListener('click', startCall)"));
+test('Gemini shell: sidebar, nayi call, nav, status + language at bottom', () => {
+  for (const id of ['sidebar', 'navNewCall', 'navCall', 'goFileCheck', 'goSafety',
+    'goGuide', 'goLinkCheck', 'goWorksheet', 'modeBadge', 'langHi', 'langEn', 'hamburger']) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.ok(html.includes('नई call'));
+  assert.ok(css.includes('.sidebar{position:fixed'));
+  assert.ok(css.includes('@media (max-width:900px)'));
+  assert.ok(app.includes("$('navNewCall').addEventListener('click', function () { startCall(); })"));
+  assert.ok(app.includes("$('hamburger').addEventListener"));
 });
 
-test('composer is secondary, collapsed below the call hero', () => {
-  const heroAt = html.indexOf('call-hero');
-  const composerAt = html.indexOf('composer-wrap');
-  const choicesAt = html.indexOf('class="choices"');
-  assert.ok(heroAt > -1 && composerAt > heroAt && choicesAt > composerAt);
-  assert.ok(html.includes('<details class="composer-wrap">'));
+test('home: Namaste greeting + 4 suggestion cards + composer pill with Call', () => {
+  assert.ok(html.includes('नमस्ते'));
+  assert.ok(html.includes('कवच से बात कीजिए — क्या हुआ?'));
+  for (const id of ['sugFile', 'goEmergency', 'sugSafety', 'sugGuide']) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.ok(html.includes('class="composer-dock"'));
+  assert.ok(html.includes('class="composer-call" id="startCall"'));
+  assert.ok(html.includes('Call शुरू करें'));
   assert.ok(html.includes('id="homeStory"')); // typing still works
+  assert.ok(app.includes("$('startCall').addEventListener('click', startCall)"));
+  assert.ok(css.includes('body[data-screen="home"] .composer-dock{display:block}'));
+});
+
+test('link/number check screen wired, local heuristics', () => {
+  for (const id of ['screen-linkcheck', 'lcInput', 'lcCheck', 'lcVerdict', 'lcSignals']) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.ok(app.includes('function checkLink'));
+  assert.ok(app.includes("$('goLinkCheck').addEventListener"));
 });
 
 test('call screen: connecting, timer, waveform, captions, controls', () => {
