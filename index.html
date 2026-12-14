@@ -61,6 +61,16 @@
         <span class="choice-text"><strong data-i18n="c3t">शिकायत तैयार करें</strong><small data-i18n="c3s">निजी वर्कशीट भरें, जमा आप खुद करेंगे</small></span>
         <span class="choice-arrow" aria-hidden="true">→</span>
       </button>
+      <button type="button" class="choice" id="goFileCheck">
+        <span class="choice-no">04</span>
+        <span class="choice-text"><strong data-i18n="c4t">फ़ाइल चेक करो</strong><small data-i18n="c4s">अनजान फ़ाइल आई है? खोले बिना यहीं जाँचें</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="choice" id="goSafety">
+        <span class="choice-no">05</span>
+        <span class="choice-text"><strong data-i18n="c5t">गंदे message / परेशान कर रहा है</strong><small data-i18n="c5s">धमकी, गंदी फोटो या बार-बार परेशान करना — पहले सुरक्षा, फिर शिकायत</small></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
     </div>
 
     <p class="privacy-note" data-i18n="privacyNote">आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।</p>
@@ -237,6 +247,8 @@
               <option value="financial">Financial fraud / वित्तीय धोखाधड़ी</option>
               <option value="account">Account misuse / अकाउंट का दुरुपयोग</option>
               <option value="attempt">Attempt only / सिर्फ़ कोशिश हुई</option>
+              <option value="harassment">Cyber bullying/stalking/sexting</option>
+              <option value="women_children">Women/Children related crime</option>
               <option value="other">Other / अन्य</option>
             </select></label>
           <label><span data-i18n="fBank">बैंक / वॉलेट का नाम</span><input name="bank" autocomplete="off"></label>
@@ -331,6 +343,8 @@
 
     <h3 class="h3" data-i18n="portalStepsT">cybercrime.gov.in पर भरने का पूरा तरीका</h3>
     <ol id="proformaSteps" class="plan-list"></ol>
+    <h3 class="h3" data-i18n="afterPortalT">Portal ke baad kya? / पोर्टल के बाद क्या?</h3>
+    <ul id="proformaAfter" class="check-list"></ul>
     <p class="small-note" id="proformaSuspectNote"></p>
     <a class="btn btn-secondary btn-big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-i18n="handoffBtn">cybercrime.gov.in खोलें ↗</a>
 
@@ -349,6 +363,67 @@
       <p class="mic-status" id="n8nStatus" role="status"></p>
     </div>
     <button type="button" class="btn btn-link" data-back="worksheet" data-i18n="backWorksheet">← वर्कशीट पर वापस</button>
+  </section>
+
+  <!-- LOCAL FILE CHECK: file never leaves this device, never executed -->
+  <section id="screen-filecheck" class="screen" aria-labelledby="fcTitle">
+    <p class="kicker"><span class="mono">04</span> · <span data-i18n="fcKicker">फ़ाइल की जाँच</span></p>
+    <h2 id="fcTitle" class="h2" data-i18n="fcTitle">अनजान फ़ाइल आई है? खोले बिना जाँचें</h2>
+    <p class="warn-box" data-i18n="fcLocalBadge">फ़ाइल आपके फ़ोन/कंप्यूटर पर ही चेक होती है — कहीं भी भेजी नहीं जाती, खोली भी नहीं जाती।</p>
+    <p class="lede" data-i18n="fcLede">फ़ाइल चुनिए। कवच नाम और अंदर की बनावट देखकर खतरे के संकेत बताएगा। पासवर्ड से बंद फ़ाइल के अंदर कोई नहीं देख सकता — ऑनलाइन स्कैनर भी नहीं — इसलिए बंद फ़ाइल का जवाब हमेशा “पता नहीं” होगा, “सुरक्षित” कभी नहीं।</p>
+
+    <div class="drop-zone" id="fcDrop" tabindex="0" role="button" aria-label="File choose karein / Choose a file">
+      <svg viewBox="0 0 24 24" class="ic drop-ic" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5L7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p class="drop-main" data-i18n="fcDropMain">फ़ाइल यहाँ रखें या चुनने के लिए दबाएँ</p>
+      <p class="drop-sub" data-i18n="fcDropSub">25 MB तक · फ़ाइल खोली या चलाई नहीं जाएगी</p>
+      <input type="file" id="fcInput" hidden>
+    </div>
+    <div class="guided-bar" id="fcBar" aria-hidden="true" hidden><div id="fcBarFill"></div></div>
+    <p class="mic-status" id="fcStatus" role="status"></p>
+
+    <div id="fcResult" hidden>
+      <div class="verdict-card" id="fcVerdictCard">
+        <p class="verdict-kicker" data-i18n="fcVerdictKicker">जाँच का नतीजा</p>
+        <p class="verdict-text" id="fcVerdict"></p>
+        <p class="verdict-file mono" id="fcFileLine"></p>
+        <p class="verdict-hash mono" id="fcHashLine"></p>
+      </div>
+      <h3 class="h3" data-i18n="fcSignalsT">मिले संकेत</h3>
+      <ul id="fcSignals" class="signal-list"></ul>
+      <p class="small-note" id="fcNoSignals" hidden data-i18n="fcNoSignals">कोई संकेत नहीं मिला। फिर भी अनजान भेजने वाले की फ़ाइल न खोलें — यह जाँच एंटीवायरस नहीं है और सुरक्षा की गारंटी नहीं देती।</p>
+      <p class="small-note" data-i18n="fcLimitNote">यह जाँच सिर्फ़ बनावट और नाम के संकेत देखती है, फ़ाइल चलाकर नहीं देखती। बंद (पासवर्ड वाली) फ़ाइल के अंदर क्या है, यह कोई स्कैनर नहीं बता सकता।</p>
+
+      <div class="question-box" id="fcInstalledBox">
+        <p class="question-kicker" data-i18n="oneQuestion">एक छोटा सवाल</p>
+        <p class="question-text" data-i18n="fcInstalledQ">क्या आपने यह फ़ाइल खोलकर ऐप डाल (install) लिया था?</p>
+        <div class="segmented" role="group">
+          <button type="button" class="seg-btn" id="fcInstalledYes" data-i18n="v_yes">हाँ</button>
+          <button type="button" class="seg-btn" id="fcInstalledNo" data-i18n="v_no">नहीं</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-big" id="fcToPlan" data-i18n="fcToPlan">अगला कदम बताइए →</button>
+      <button type="button" class="btn btn-secondary btn-big" id="fcToComplaint" data-i18n="fcToComplaint">शिकायत proforma में फ़ाइल का नाम और hash डालें</button>
+      <button type="button" class="btn btn-ghost btn-big" id="fcAgain" data-i18n="fcAgain">एक और फ़ाइल जाँचें</button>
+    </div>
+    <button type="button" class="btn btn-link" data-back="home" data-i18n="back">← वापस</button>
+  </section>
+
+  <!-- WOMEN SAFETY / CYBER BULLYING: safety first, no blame ever -->
+  <section id="screen-safety" class="screen" aria-labelledby="sfTitle">
+    <p class="kicker kicker-red" data-i18n="sfKicker">पहले सुरक्षा · इसमें आपकी कोई गलती नहीं है</p>
+    <h2 id="sfTitle" class="h2" data-i18n="sfTitle">परेशान करने वाले से कैसे निपटें</h2>
+    <div class="em-body" id="sfAdvice"></div>
+    <div class="row-gap">
+      <a class="btn btn-emergency btn-big" href="tel:112"><span data-i18n="sfCall112">तुरंत खतरा है तो 112</span></a>
+      <a class="btn btn-secondary btn-big" href="tel:181"><span data-i18n="sfCall181">महिला हेल्पलाइन 181</span></a>
+    </div>
+    <p class="small-note" data-i18n="sfAnonNote">गुमनाम (anonymous) शिकायत सिर्फ़ कुछ श्रेणियों में होती है — ख़ास तौर पर Women/Children हिस्से में sexual content से जुड़ी रिपोर्ट में, और वह track नहीं होती। Cyber bullying, stalking, sexting या fake profile आमतौर पर Other Cyber Crime में जाता है।</p>
+
+    <h3 class="h3" data-i18n="sfQuestionsT">कुछ सवाल, ताकि शिकायत सही बने</h3>
+    <div id="sfForm"></div>
+    <button type="button" class="btn btn-primary btn-big" id="sfToProforma" data-i18n="sfToProforma">शिकायत proforma बनाइए →</button>
+    <p class="small-note" data-i18n="sfNcwNote">अगर पुलिस सुनवाई न करे तो राष्ट्रीय महिला आयोग (NCW) — ncw.nic.in — पर भी शिकायत कर सकते हैं। जानकारी के लिए: BNS धारा 78 (पीछा करना/stalking), 79 और 351 (धमकी) — यह कानूनी सलाह नहीं है।</p>
+    <button type="button" class="btn btn-link" data-back="home" data-i18n="back">← वापस</button>
   </section>
 
   <div class="reset-row">
@@ -372,6 +447,7 @@
 <div id="printArea" aria-hidden="true"></div>
 
 <script src="core.js"></script>
+<script src="filecheck.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

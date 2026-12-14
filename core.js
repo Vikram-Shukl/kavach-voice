@@ -284,7 +284,7 @@
      Preparation only, stamped NOT SUBMITTED. NCRP checklist checked
      14 Dec 2026; live portal form is final authority. */
   var COMPLAINT_KEYS = ['what_happened','incident_date','incident_time','channel','category',
-    'suspect_number','suspect_name','suspect_url','money_lost','transactions','verified_total',
+    'suspect_number','suspect_name','suspect_url','suspect_file','money_lost','transactions','verified_total',
     'payment_context','evidence','reporter_name','victim_name','relation','contact_mobile',
     'state','district','place','language','consent_n8n'];
   var SECRET_PARTS = ['otp','pin','password','passcode','cvv','aadhaar','aadhar','pan_card',
@@ -305,7 +305,7 @@
       a[k] = payload[k] == null ? '' : String(payload[k]).trim().slice(0, 2000);
     });
     if (['call','whatsapp','sms','email','app','social','website','other',''].indexOf(a.channel) === -1) errors.push('invalid channel');
-    if (['financial','account','attempt','other',''].indexOf(a.category) === -1) errors.push('invalid category');
+    if (['financial','account','attempt','harassment','women_children','other',''].indexOf(a.category) === -1) errors.push('invalid category');
     if (['yes','no','unknown',''].indexOf(a.money_lost) === -1) errors.push('invalid money_lost');
     var txs = payload.transactions || [];
     if (!Array.isArray(txs) || txs.length > 20) { errors.push('invalid transactions'); txs = []; }
@@ -350,6 +350,20 @@
     parts.push(hi ? 'Kripya iski jaanch karke uchit karwai karein' : 'Please investigate this and take appropriate action');
     return parts.filter(Boolean).join('. ') + '.';
   }
+  var AFTER_HI = [
+        'Acknowledgement number FIR nahi hai. Portal ki shikayat aapke rajya/kendra-shasit pradesh ki police ko jaati hai. Acknowledgement PDF/number sambhalkar rakhein aur portal par Track Your Complaint se sthiti dekhein.',
+        'Har case mein thane jaakar soft copy jama karana compulsory nahi hai. Lekin FIR ke liye acknowledgement printout, pehchan patra, saboot (print/phone) aur bank statement lekar najdeeki cyber police station ya sthaniya thane jayein — khaaskar badi rakam, pareshan karne (harassment), ya pehchan wale suspect ke case mein. Bank refund ke liye bhi FIR maangi ja sakti hai.',
+        'Zero FIR kisi bhi thane mein darj ho sakti hai (BNSS dhara 173) — ghatna dusre kshetra ki ho tab bhi. Adhikari ka naam likh lein aur FIR ki copy lein.',
+        'Kuch rajyon mein nishchit rakam se upar e-Zero FIR apne aap banti hai; wahan 3 din ke andar thane jaakar use niyamit FIR karana hota hai. Apne rajya ka niyam portal/thane se confirm karein.',
+        'Yeh samanya jaankari hai, kanooni salah nahi. (Srot: cybercrime.gov.in aur sarvajanik margdarshan, 14 Dec 2026 ko janchा gaya; live portal hi antim adhikar hai.)'
+      ];
+  var AFTER_EN = [
+        'The acknowledgement number is NOT an FIR. A portal complaint goes to your state/UT police. Keep the acknowledgement PDF/number safe and check status with Track Your Complaint on the portal.',
+        'Submitting a soft copy at a police station is not compulsory in every case. But for an FIR, take the acknowledgement printout, ID, evidence (print/phone) and bank statement to the nearest cyber police station or local police station — especially for large amounts, harassment, or a known suspect. A bank may also ask for an FIR for a refund.',
+        'A Zero FIR can be registered at any police station (BNSS section 173), even if the incident happened elsewhere. Note the officer\u2019s name and take a copy of the FIR.',
+        'In some states an e-Zero FIR is auto-created above a threshold amount; there you must visit the police station within 3 days to convert it into a regular FIR. Confirm your state\u2019s rule on the portal/at the station.',
+        'This is general information, not legal advice. (Sources: cybercrime.gov.in and public guidance, checked 14 Dec 2026; the live portal is the final authority.)'
+      ];
   function buildProforma(a, lang) {
     var hi = lang !== 'en';
     var narrative = draftNarrative(a, lang);
@@ -362,7 +376,7 @@
     }
     var fields = [
       f('category','घटना का प्रकार','Incident category',
-        { financial:'Financial fraud', account:'Account misuse', attempt:'Attempt only', other:'Other' }[a.category] || '', 1),
+        { financial:'Financial fraud', account:'Account misuse', attempt:'Attempt only', harassment:'Other Cyber Crime > Online and Social Media Related Crime > Cyber Bullying/Stalking/Sexting', women_children:'Women/Children Related Crime', other:'Other' }[a.category] || '', 1),
       f('channel','कैसे हुआ (माध्यम)','Channel', a.channel, 1),
       f('incident_date','घटना की तारीख़','Incident date', a.incident_date, 2),
       f('incident_time','घटना का समय (IST)','Incident time (IST)', a.incident_time, 2),
@@ -381,6 +395,7 @@
     fields.push(f('suspect_number','संदिग्ध का मोबाइल नंबर','Suspect mobile number', a.suspect_number, 3));
     fields.push(f('suspect_name','संदिग्ध का बताया नाम','Suspect claimed name', a.suspect_name, 3));
     fields.push(f('suspect_url','संदिग्ध वेबसाइट / सोशल मीडिया','Suspect website / social handle', a.suspect_url, 3));
+    if (a.suspect_file) fields.push(f('suspect_file','संदिग्ध फ़ाइल (नाम + SHA-256)','Suspect file (name + SHA-256)', a.suspect_file, 3));
     fields.push(f('reporter_name','शिकायत करने वाले का नाम','Complainant name', a.reporter_name, 2));
     fields.push(f('relation','पीड़ित से रिश्ता','Relation with victim', a.relation, 2));
     fields.push(f('victim_name','पीड़ित का नाम','Victim name', a.victim_name, 2));
@@ -403,28 +418,31 @@
           en: 'Suspect number, email, website or social handle — if known. This is optional.' }
       ],
       portal_steps: hi ? [
-        'ब्राउज़र में खुद लिखकर cybercrime.gov.in खोलें। किसी मैसेज के लिंक से न जाएँ।',
-        'पैसे गए हैं तो पहले 1930 और बैंक को बताएँ, फिर पोर्टल पर आएँ।',
-        'Register / Login करें — नाम और अपना मोबाइल नंबर, OTP आपके फोन पर आएगा। OTP किसी को न बताएँ।',
-        'शिकायत का प्रकार चुनें: वित्तीय धोखाधड़ी के लिए संबंधित विकल्प, अन्य के लिए Report Other Cyber Crime। सिर्फ़ कोशिश हुई हो तो Report Suspect देखें।',
-        'चरण 1-2: घटना की तारीख़-समय, विवरण (proforma से कॉपी करें, 200+ अक्षर), बैंक और लेन-देन की जानकारी भरें।',
-        'अपनी जानकारी भरें और पहचान पत्र पोर्टल पर ही अपलोड करें।',
-        'सबूत अपलोड करें — स्क्रीनशॉट, बैंक स्टेटमेंट, चैट। फाइल सीमा फॉर्म में देखकर मानें।',
-        'संदिग्ध की जानकारी हो तो भरें, न हो तो खाली छोड़ें — यह वैकल्पिक है।',
-        'Preview में सब ध्यान से पढ़ें। गलत हो तो पीछे जाकर सुधारें।',
-        'Submit करें और acknowledgement / शिकायत नंबर स्क्रीनशॉट लेकर संभालकर रखें। यही आपकी रसीद है।'
+        'Paisa gaya hai to pehle 1-2 ghante sabse keemti hain (golden hour): sabse pehle 1930 par call karein, UTR, rakam, samay aur bank ka naam taiyaar rakhein. 1930 par pehle call ki ho to wahi acknowledgement ID se portal par shikayat poori karein — dusri shikayat na banayein.',
+        'Browser mein khud type karke cybercrime.gov.in kholein. Kisi message ke link se kabhi na kholein.',
+        'Register a Complaint chunein. Paisa gaya hai to Financial Fraud; pareshan/bullying ke liye Other Cyber Crime > Online and Social Media Related Crime > Cyber Bullying/Stalking/Sexting ya Fake/Impersonating Profile. Women/Children wala hissa khaas taur par sexual content (CP/RGR) ke liye hai, jahan kuch categories mein anonymous report hota hai (woh track nahi hota).',
+        'I Accept, phir I Understand dabayein. Apna rajya chunein.',
+        'Apna mobile number daalkar Get OTP karein, captcha bharkar Login karein. OTP kisi ko na batayein.',
+        'Incident Details bharein: category, ghatna ki tareekh-samay, jagah/platform, vivaran (proforma se copy karein, 200+ akshar). Paisa gaya ho to har len-den ka 12-ankon ka UTR aur rakam alag-alag bharein.',
+        'Suspect Details: jo pata hai wahi bharein, na pata ho to khaali chhodein — yeh vaikalpik hai.',
+        'Complainant Details bharein aur pehchan patra portal par hi upload karein. Saboot bhi yahin upload karein; file seema form mein dekhkar maanein.',
+        'Preview mein sab dhyaan se padhein. Galat ho to peeche jaakar sudhaarein.',
+        'I Agree karke Confirm & Submit karein.',
+        'Acknowledgement number/PDF sambhalkar rakhein. Yeh FIR nahi hai — sthiti Track Your Complaint se dekhein.'
       ] : [
-        'Type cybercrime.gov.in yourself in the browser. Do not use a link from a message.',
-        'If money was lost, call 1930 and your bank first, then come to the portal.',
-        'Register / Login with your name and mobile number; the OTP comes to your phone. Tell the OTP to no one.',
-        'Choose the complaint type: the financial-fraud option if money was lost, otherwise Report Other Cyber Crime. For an attempt only, see Report Suspect.',
-        'Stages 1-2: fill incident date-time, details (copy from the proforma, 200+ characters), bank and transaction details.',
-        'Fill your details and upload your ID on the portal itself.',
-        'Upload evidence — screenshots, bank statement, chat. Follow the file limit shown in the form.',
-        'Fill suspect details if known; leave blank if not — this is optional.',
+        'If money was lost, the first 1-2 hours matter most (golden hour): call 1930 first, keeping UTR, amount, time and bank name ready. If you already called 1930, complete the complaint on the portal with that same acknowledgement ID — do not create a second complaint.',
+        'Type cybercrime.gov.in yourself in the browser. Never open it from a message link.',
+        'Choose Register a Complaint. Money lost: Financial Fraud. Harassment/bullying: Other Cyber Crime > Online and Social Media Related Crime > Cyber Bullying/Stalking/Sexting or Fake/Impersonating Profile. The Women/Children section is specifically for sexual content (CP/RGR), where some categories allow anonymous reporting (which cannot be tracked).',
+        'Tap I Accept, then I Understand. Choose your state.',
+        'Enter your mobile number, tap Get OTP, fill the captcha and Login. Tell the OTP to no one.',
+        'Fill Incident Details: category, incident date/time, place/platform, description (copy from the proforma, 200+ characters). If money was lost, enter each transaction\u2019s 12-digit UTR and amount separately.',
+        'Suspect Details: fill only what you know; leave blank if unknown — this is optional.',
+        'Fill Complainant Details and upload your ID on the portal itself. Upload evidence here too; follow the file limit shown in the form.',
         'Read the Preview carefully. Go back and fix anything wrong.',
-        'Submit and screenshot the acknowledgement / complaint number. That is your receipt.'
+        'Tick I Agree and Confirm & Submit.',
+        'Keep the acknowledgement number/PDF safe. It is not an FIR — check status with Track Your Complaint.'
       ],
+      after_portal: hi ? AFTER_HI : AFTER_EN,
       portal_url: 'https://cybercrime.gov.in',
       report_suspect_note: hi
         ? 'सिर्फ़ कोशिश हुई और पैसे नहीं गए तो पोर्टल पर Report Suspect रास्ता देखें।'
@@ -441,6 +459,8 @@
     p.checklist.forEach(function (c) { lines.push('- ' + (hi ? c.hi : c.en)); });
     lines.push('', 'Portal par bharne ka tareeka / How to file:');
     p.portal_steps.forEach(function (s, i) { lines.push((i + 1) + '. ' + s); });
+    lines.push('', 'Portal ke baad kya? / After the portal:');
+    (p.after_portal || []).forEach(function (s2) { lines.push('- ' + s2); });
     lines.push('', p.report_suspect_note, p.portal_url, p.stamp);
     return lines.join('\n');
   }

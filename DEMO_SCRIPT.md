@@ -8,7 +8,7 @@ loud. Use only fictional examples. Never call 1930 or submit anything.
 
 **0:00–0:20 — One question.**
 Home screen. “No categories, no account. One question — आराम से बताइए, क्या
-हुआ? — and three big choices. Emergency 1930 is always at the bottom, even
+हुआ? — and big choices including फ़ाइल चेक करो and गंदे message / परेशान कर रहा है. Emergency 1930 is always at the bottom, even
 offline.” Tap **अपनी बात बताएँ**, tap the first fictional example (wedding
 card, app installed, ₹5,000 demanded, not sent). Submit.
 
@@ -36,11 +36,11 @@ no incident, no amount. “It is never auto-sent — the user chooses.”
 **1:40–2:00 — Guided complaint + honest close.**
 Tap **शिकायत तैयार करें**: answer a few one-per-screen questions (skip is
 allowed), land on the proforma in portal order — Copy per field, checklist,
-10-step filing guide. Edit the narrative, watch review invalidate, export
+exact portal filing steps + Portal ke baad kya (acknowledgement is not an FIR, Zero FIR). Edit the narrative, watch review invalidate, export
 TXT stamped **NOT SUBMITTED**. Point at cybercrime.gov.in handoff. If asked
 about n8n: same proforma via consent-only webhook, nothing stored.
 Close honestly: “Gemini understands, deterministic code decides, and the
-badge never lies about which mode you are in. 52/52 tests. This is a browser
+badge never lies about which mode you are in. 73/73 tests. This is a browser
 voice conversation, not a phone call. The same Kavach agent on Dograh Cloud
 passed Test Chat on 13 Dec — recap, correction, first-sentence 1930
 escalation; audible two-way voice verified on my phone on 14 Dec, and
@@ -49,3 +49,11 @@ is attached, and we did not simulate a call.”
 
 If asked “what does this do that a warning message cannot?” — repeat the
 0:40 correction live and let the judge pick the fact to change.
+
+**Optional file-check beat (30s).** Home → **फ़ाइल चेक करो** → choose
+`demo-files/out/shaadi-card.apk`: “Strong danger signs — an Android app
+asking for SMS and Accessibility. The file never left this device; no
+upload, no VirusTotal.” Then `band-file.zip`: “Locked file — inside
+could not be checked. No scanner can see inside an encrypted file, so
+we say unknown, never safe.” Then **गंदे message** (05): safety first,
+112/181, evidence before block, correct category mapping.

@@ -15,8 +15,27 @@ lets them correct it, gives **one safe step at a time**, and helps prepare a
 guided complaint proforma for cybercrime.gov.in. It never submits anything, never calls anyone,
 and is not a bank, police or government service.
 
-**Home screen = one question:** “आराम से बताइए, क्या हुआ?” and three big
-choices — अपनी बात बताएँ · अभी मदद चाहिए (1930) · शिकायत तैयार करें.
+**Home screen = one question:** “आराम से बताइए, क्या हुआ?” and big
+choices — अपनी बात बताएँ · अभी मदद चाहिए (1930) · शिकायत तैयार करें ·
+फ़ाइल चेक करो · गंदे message / परेशान कर रहा है.
+
+## Judge: try the local file checker in 30 seconds
+1. Open the app → **फ़ाइल चेक करो** (04).
+2. Choose `demo-files/out/shaadi-card.apk` (synthetic, safe, not installable).
+   Verdict: **खतरे के मजबूत संकेत** — Android app with SMS + Accessibility
+   permissions. The file never leaves the device; there is no upload and
+   no VirusTotal. Encrypted files cannot be inspected inside by any
+   scanner, so `band-file.zip` honestly returns **बंद फ़ाइल — अंदर चेक
+   नहीं हो पाया**, never "safe". `saaf-card.pdf` returns no signs, with
+   the not-a-guarantee wording. Regenerate fixtures any time:
+   `node demo-files/make-demo-files.js`.
+3. **गंदे message / परेशान कर रहा है** (05): safety first (112 / 181,
+   evidence before block, never pay), then guided questions into a
+   correctly-categorised proforma. The proforma ends with
+   **Portal ke baad kya?** — acknowledgement is not an FIR, when to go
+   to the police station, Zero FIR (BNSS 173). Guidance checked
+   14 Dec 2026 against cybercrime.gov.in and public sources; general
+   information, not legal advice.
 
 ## Run it (no key, no account, works offline after first load)
 
@@ -68,7 +87,7 @@ the demo and check the badge reads **Gemini live**.
 ```bat
 node --test "tests/*.test.js"
 ```
-52 tests: 25 Node tests + 27 Python tests
+73 tests: 44 Node tests + 29 Python tests
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
@@ -79,6 +98,8 @@ node --test "tests/*.test.js"
 | `index.html` | Semantic screens; emergency 1930 ticket always visible, even with JS off |
 | `styles.css` | Warm ivory paper, deep green ink, marigold accent, red only for emergency; ruled grid, numbered index labels |
 | `core.js` | Deterministic Hindi/Hinglish/English triage engine (UMD — same code in browser and Node tests) |
+| `filecheck.js` | Local-only static file checker (UMD): magic bytes, APK permissions, encrypted=unknown; file never uploaded/executed, no VirusTotal |
+| `demo-files/` | Synthetic safe demo files + generator for the file checker (no real malware) |
 | `app.js` | UI flow, full Hindi/English, one action at a time, guided complaint + proforma, worksheet, family review |
 | `complaint.py` | Pure proforma logic: validation (secrets rejected), narrative, NCRP-order fields, checklist, portal steps |
 | `n8n/` | Importable n8n workflow (live on build VM, id `GTlqvyylS8QVp5P0`) + guide; consent-only, no storage by default |

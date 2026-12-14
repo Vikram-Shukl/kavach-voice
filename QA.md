@@ -4,7 +4,7 @@ Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
-## Automated tests — 52/52 pass (25 Node + 27 Python)
+## Automated tests — 73/73 pass (44 Node + 29 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 
@@ -30,6 +30,32 @@ Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 | Three-word checksum | all 36 combos round-trip, no digits/private data | pass |
 | Amounts | Hindi words (दो लाख, पाँच सौ) + digits (₹1,500) | pass |
 | Recap length | ≤2 sentences | pass |
+
+## Local file checker + safety flow — 14 Dec 2026
+
+- `filecheck.js`: pure static analysis on-device; file never uploaded,
+  never executed, **no VirusTotal** (Vikram's call: encrypted malware
+  cannot be inspected inside, so the honest verdict for a locked file is
+  "unknown", never "safe"). Detectors tested with synthetic fixtures
+  only (17 Node tests): fake wedding-card APK (SMS/Accessibility
+  permissions) → strong; double extension, RTL name trick, name/magic
+  mismatch, hidden APK; encrypted zip → unknown; PDF JS/OpenAction;
+  Office macro/external link; script tricks; zip traversal; appended
+  data; clean PDF/text → none with not-a-guarantee wording; SHA-256.
+  Demo fixtures: `demo-files/out/` via `demo-files/make-demo-files.js`.
+  Limit stated in UI: structure/name signs only, not an antivirus.
+- Women safety / cyber bullying flow: safety first (112 / 181, evidence
+  before block, never pay, no blame), guided questions, correct category
+  mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime >
+  Online and Social Media Related Crime; Women/Children = sexual
+  content CP/RGR, some anonymous + untrackable), NCW route, BNS
+  78/79/351 information only. Tests cover category mapping + proforma.
+- Police-station guidance encoded in proforma "Portal ke baad kya?":
+  golden hour, exact portal sequence, acknowledgement ≠ FIR, Track Your
+  Complaint, when/what to take to cyber police station/local thana,
+  Zero FIR any station (BNSS 173), e-Zero FIR states + 3-day visit.
+  Sources: cybercrime.gov.in + public guidance checked 14 Dec 2026;
+  general information, not legal advice.
 
 ## Converse (Gemini brain) tests — 10/10 pass
 
@@ -156,11 +182,11 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 
 | Area | /100 | Deductions |
 |---|---|---|
-| Problem & user fit (simple person, Hindi-first) | 94 | −6 no real-user test yet |
+| Problem & user fit (simple person, Hindi-first) | 95 | −5 no real-user test yet; file checker + safety flow added 14 Dec |
 | Safety & honesty (no simulation, emergency first) | 96 | −4 guidance copy not re-verified against live RBI/PIB pages this session |
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
 | Simplicity of UX | 95 | −5 guided one-question complaint flow added; visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 97 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
+| Technical completeness (tests, allowlist, offline) | 98 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
 | Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
-| **Overall self-score** | **≈96** | Audible two-way Dograh voice verified on Vikram's phone (14 Dec), multilanguage proven, guided complaint proforma + live n8n (VM-local) added. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, Render deploy, demo video and 5-person test pending. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| **Overall self-score** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 73/73 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, Render deploy, demo video and 5-person test pending. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

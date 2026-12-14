@@ -137,7 +137,61 @@
       n8nLocal: 'n8n उपलब्ध नहीं है, इसलिए proforma इसी डिवाइस पर बना है। कोई जानकारी बाहर नहीं गई।',
       n8nConfirm: 'आपके जवाब सर्वर के ज़रिए n8n workflow को जाएँगे। वहाँ कुछ सहेजा नहीं जाएगा। भेजें?',
       backWorksheet: '← वर्कशीट पर वापस',
-      stageLabel: function (n) { return 'चरण ' + n; }
+      stageLabel: function (n) { return 'चरण ' + n; },
+      c4t: 'फ़ाइल चेक करो', c4s: 'अनजान फ़ाइल आई है? खोले बिना यहीं जाँचें',
+      fcKicker: 'फ़ाइल की जाँच', fcTitle: 'अनजान फ़ाइल आई है? खोले बिना जाँचें',
+      fcLocalBadge: 'फ़ाइल आपके फ़ोन/कंप्यूटर पर ही चेक होती है — कहीं भी भेजी नहीं जाती, खोली भी नहीं जाती।',
+      fcLede: 'फ़ाइल चुनिए। कवच नाम और अंदर की बनावट देखकर खतरे के संकेत बताएगा। पासवर्ड से बंद फ़ाइल के अंदर कोई नहीं देख सकता — ऑनलाइन स्कैनर भी नहीं — इसलिए बंद फ़ाइल का जवाब हमेशा “पता नहीं” होगा, “सुरक्षित” कभी नहीं।',
+      fcDropMain: 'फ़ाइल यहाँ रखें या चुनने के लिए दबाएँ',
+      fcDropSub: '25 MB तक · फ़ाइल खोली या चलाई नहीं जाएगी',
+      fcReading: 'फ़ाइल पढ़ रहे हैं… यह इसी डिवाइस पर हो रहा है।',
+      fcTooBig: 'यह फ़ाइल 25 MB से बड़ी है, इसलिए यहाँ जाँच नहीं होगी। उसे खोलें भी मत — भेजने वाले से दूसरे माध्यम से पूछें।',
+      fcError: 'फ़ाइल पढ़ी नहीं जा सकी। कोई बात नहीं — उसे खोलें मत, और अपनी बात बताकर आगे बढ़ें।',
+      fcVerdictKicker: 'जाँच का नतीजा', fcSignalsT: 'मिले संकेत',
+      fcNoSignals: 'कोई संकेत नहीं मिला। फिर भी अनजान भेजने वाले की फ़ाइल न खोलें — यह जाँच एंटीवायरस नहीं है और सुरक्षा की गारंटी नहीं देती।',
+      fcLimitNote: 'यह जाँच सिर्फ़ बनावट और नाम के संकेत देखती है, फ़ाइल चलाकर नहीं देखती। बंद (पासवर्ड वाली) फ़ाइल के अंदर क्या है, यह कोई स्कैनर नहीं बता सकता।',
+      fcInstalledQ: 'क्या आपने यह फ़ाइल खोलकर ऐप डाल (install) लिया था?',
+      fcToPlan: 'अगला कदम बताइए →',
+      fcToComplaint: 'शिकायत proforma में फ़ाइल का नाम और hash डालें',
+      fcAgain: 'एक और फ़ाइल जाँचें',
+      fcHashLabel: 'SHA-256 hash (शिकायत के लिए): ',
+      fcSizeLabel: function (kb) { return kb + ' KB'; },
+      fcEvidenceNote: function (name, hash, verdict) {
+        return 'संदिग्ध फ़ाइल: ' + name + ' | SHA-256: ' + hash + ' | कवच स्थानीय जाँच: ' + verdict;
+      },
+      c5t: 'गंदे message / परेशान कर रहा है',
+      c5s: 'धमकी, गंदी फोटो या बार-बार परेशान करना — पहले सुरक्षा, फिर शिकायत',
+      sfKicker: 'पहले सुरक्षा · इसमें आपकी कोई गलती नहीं है',
+      sfTitle: 'परेशान करने वाले से कैसे निपटें',
+      sfAdvice: [
+        'जवाब मत दीजिए। बहस या माफ़ी से परेशान करने वाला नहीं रुकता।',
+        'पहले सबूत संभालिए: बिना crop किए screenshot लें जिसमें message, username/profile link और date/time साफ़ दिखे। गायब होने वाले content की screen recording करें। Chat delete मत कीजिए।',
+        'सबूत के बाद उसी platform पर report और block कीजिए।',
+        'फोटो leak करने की धमकी पर भी पैसा बिल्कुल मत दीजिए — पैसा देने से धमकी बंद नहीं होती, बढ़ती है। पैसा माँगा या गया हो तो 1930 पर भी बताएँ।',
+        'तुरंत खतरा लगे तो 112, महिला हेल्पलाइन 181।'
+      ],
+      sfCall112: 'तुरंत खतरा है तो 112', sfCall181: 'महिला हेल्पलाइन 181',
+      sfAnonNote: 'गुमनाम (anonymous) शिकायत सिर्फ़ कुछ श्रेणियों में होती है — ख़ास तौर पर Women/Children हिस्से में sexual content से जुड़ी रिपोर्ट में, और वह track नहीं होती। Cyber bullying, stalking, sexting या fake profile आमतौर पर Other Cyber Crime में जाता है।',
+      sfQuestionsT: 'कुछ सवाल, ताकि शिकायत सही बने',
+      sfToProforma: 'शिकायत proforma बनाइए →',
+      sfNcwNote: 'अगर पुलिस सुनवाई न करे तो राष्ट्रीय महिला आयोग (NCW) — ncw.nic.in — पर भी शिकायत कर सकते हैं। जानकारी के लिए: BNS धारा 78 (पीछा करना/stalking), 79 और 351 (धमकी) — यह कानूनी सलाह नहीं है।',
+      afterPortalT: 'पोर्टल के बाद क्या?',
+      sfQ: {
+        platform: 'कहाँ परेशान कर रहा है?',
+        since: 'कब से हो रहा है?',
+        what: 'क्या भेजा / क्या किया? (जो लागू हो चुनें)',
+        fake: 'क्या यह fake profile लगता है?',
+        leak: 'क्या फोटो/वीडियो leak करने की धमकी दी?',
+        money: 'क्या पैसे माँगे या गए?'
+      },
+      sfOpt: {
+        whatsapp: 'WhatsApp', instagram: 'Instagram', facebook: 'Facebook',
+        telegram: 'Telegram', call_sms: 'Call / SMS', other: 'अन्य',
+        today: 'आज से', days: 'कुछ दिनों से', weeks: 'हफ़्तों से', months: 'महीनों से',
+        gande_msg: 'गंदे message', photo_video: 'गंदी photo/video', dhamki: 'धमकी',
+        baar_baar: 'बार-बार message/call', fake_profile: 'मेरे नाम की fake profile'
+      },
+      sfSummary: function (parts) { return 'मुझे ऑनलाइन परेशान किया जा रहा है। ' + parts.join(' '); }
     },
     en: {
       brandSub: 'Cyber first aid · Not a government service',
@@ -269,7 +323,61 @@
       n8nLocal: 'n8n is not available, so the proforma was made on this device. Nothing was sent out.',
       n8nConfirm: 'Your answers will go through the server to the n8n workflow. Nothing is stored there. Send?',
       backWorksheet: '← Back to worksheet',
-      stageLabel: function (n) { return 'Stage ' + n; }
+      stageLabel: function (n) { return 'Stage ' + n; },
+      c4t: 'Check a file', c4s: 'Got an unknown file? Check it here without opening',
+      fcKicker: 'File check', fcTitle: 'Got an unknown file? Check without opening',
+      fcLocalBadge: 'The file is checked on your phone/computer only — it is not sent anywhere, and not opened.',
+      fcLede: 'Choose the file. Kavach looks at its name and inner structure and reports danger signs. Nobody can see inside a password-locked file — online scanners cannot either — so a locked file always gets “unknown”, never “safe”.',
+      fcDropMain: 'Drop the file here, or tap to choose',
+      fcDropSub: 'Up to 25 MB · the file will not be opened or run',
+      fcReading: 'Reading the file… this happens on this device only.',
+      fcTooBig: 'This file is over 25 MB, so it will not be checked here. Do not open it either — verify the sender another way.',
+      fcError: 'The file could not be read. That is okay — do not open it, and tell what happened instead.',
+      fcVerdictKicker: 'Check result', fcSignalsT: 'Signs found',
+      fcNoSignals: 'No signs found. Still, do not open a file from an unknown sender — this check is not an antivirus and gives no guarantee of safety.',
+      fcLimitNote: 'This check reads structure and name signs only; it never runs the file. What is inside a locked (password) file, no scanner can tell.',
+      fcInstalledQ: 'Did you open this file and install the app?',
+      fcToPlan: 'Tell me the next step →',
+      fcToComplaint: 'Put file name and hash in the complaint proforma',
+      fcAgain: 'Check another file',
+      fcHashLabel: 'SHA-256 hash (for the complaint): ',
+      fcSizeLabel: function (kb) { return kb + ' KB'; },
+      fcEvidenceNote: function (name, hash, verdict) {
+        return 'Suspect file: ' + name + ' | SHA-256: ' + hash + ' | Kavach local check: ' + verdict;
+      },
+      c5t: 'Abusive messages / being harassed',
+      c5s: 'Threats, obscene photos or repeated harassment — safety first, then complaint',
+      sfKicker: 'Safety first · None of this is your fault',
+      sfTitle: 'Dealing with someone harassing you',
+      sfAdvice: [
+        'Do not reply. Arguments or apologies do not stop a harasser.',
+        'Save evidence first: uncropped screenshots showing the message, username/profile link and date/time. Screen-record disappearing content. Do not delete the chat.',
+        'After saving evidence, report and block on that platform.',
+        'Even under a photo-leak threat, never pay — paying makes threats grow, not stop. If money was demanded or lost, also call 1930.',
+        'Immediate danger: 112. Women helpline: 181.'
+      ],
+      sfCall112: 'Immediate danger: call 112', sfCall181: 'Women helpline 181',
+      sfAnonNote: 'Anonymous reporting exists only in some categories — mainly sexual-content reports in the Women/Children section, and those cannot be tracked. Cyber bullying, stalking, sexting or fake profiles usually go under Other Cyber Crime.',
+      sfQuestionsT: 'A few questions so the complaint is right',
+      sfToProforma: 'Make my complaint proforma →',
+      sfNcwNote: 'If the police do not listen, you can also complain to the National Commission for Women (NCW) at ncw.nic.in. For information: BNS section 78 (stalking), 79 and 351 (threats) — this is not legal advice.',
+      afterPortalT: 'After the portal, what next?',
+      sfQ: {
+        platform: 'Where is the harassment happening?',
+        since: 'Since when?',
+        what: 'What was sent / done? (choose all that apply)',
+        fake: 'Does it look like a fake profile?',
+        leak: 'Was there a threat to leak photos/videos?',
+        money: 'Was money demanded or lost?'
+      },
+      sfOpt: {
+        whatsapp: 'WhatsApp', instagram: 'Instagram', facebook: 'Facebook',
+        telegram: 'Telegram', call_sms: 'Call / SMS', other: 'Other',
+        today: 'Since today', days: 'For a few days', weeks: 'For weeks', months: 'For months',
+        gande_msg: 'Abusive messages', photo_video: 'Obscene photo/video', dhamki: 'Threats',
+        baar_baar: 'Repeated messages/calls', fake_profile: 'Fake profile in my name'
+      },
+      sfSummary: function (parts) { return 'I am being harassed online. ' + parts.join(' '); }
     }
   };
 
@@ -374,6 +482,8 @@
     renderExamples(); setMode(mode);
     updateNarrativeHint(); updateReconcile(); renderTxLabels();
     if (state) renderRecap(false);
+    if (typeof fcResult !== 'undefined' && fcResult && $('screen-filecheck').classList.contains('is-on')) renderFileCheck();
+    if ($('screen-safety').classList.contains('is-on')) renderSafety();
     if (plan.length) renderAction();
     if (guidedQueue.length && $('screen-guided').classList.contains('is-on')) renderGuided();
     if (currentProforma && $('screen-proforma').classList.contains('is-on') && guidedAnswers) {
@@ -385,9 +495,9 @@
   $('langEn').addEventListener('click', function () { lang = 'en'; applyLang(); });
 
   /* ---------- screens ---------- */
-  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4 };
+  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1 };
   function show(name) {
-    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma'].forEach(function (s) {
+    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
     var step = STEP_OF[name];
@@ -406,6 +516,8 @@
   $('goStory').addEventListener('click', function () { show('story'); });
   $('goEmergency').addEventListener('click', function () { openEmergency(null, 'home'); });
   $('goWorksheet').addEventListener('click', function () { startGuided(); });
+  $('goFileCheck').addEventListener('click', function () { show('filecheck'); });
+  $('goSafety').addEventListener('click', function () { renderSafety(); show('safety'); });
   $('afterWorksheet').addEventListener('click', function () { prefillWorksheet(); startGuided(); });
   $('afterFamily').addEventListener('click', function () { show('family'); });
   $('afterAgain').addEventListener('click', resetAll);
@@ -1122,6 +1234,8 @@
     p.checklist.forEach(function (c) { cl.appendChild(el('li', null, lang === 'hi' ? c.hi : c.en)); });
     var st = $('proformaSteps'); st.textContent = '';
     p.portal_steps.forEach(function (s) { st.appendChild(el('li', null, s)); });
+    var af = $('proformaAfter'); af.textContent = '';
+    (p.after_portal || []).forEach(function (x) { af.appendChild(el('li', null, x)); });
     $('proformaSuspectNote').textContent = p.report_suspect_note;
     $('proformaReview').checked = false;
     $('n8nStatus').textContent = '';
@@ -1192,6 +1306,187 @@
     }).catch(function () { $('n8nStatus').textContent = t().n8nLocal; });
   });
 
+  /* ---------- local file check: file never leaves this device ---------- */
+  var FC = window.KavachFileCheck;
+  var fcResult = null, fcHash = '', fcInstalled = null;
+  function renderFileCheck() {
+    if (!fcResult) return;
+    var r = fcResult;
+    $('fcResult').hidden = false;
+    $('fcVerdictCard').className = 'verdict-card v-' + r.verdict;
+    $('fcVerdict').textContent = r.verdict_text[lang];
+    $('fcFileLine').textContent = r.name + ' · ' +
+      t().fcSizeLabel(Math.max(1, Math.round(r.size / 1024))) +
+      ' · ' + r.detected.toUpperCase();
+    $('fcHashLine').textContent = fcHash ? t().fcHashLabel + fcHash : '';
+    var list = $('fcSignals'); list.textContent = '';
+    r.signals.forEach(function (s) {
+      list.appendChild(el('li', 'sig-' + s.level, s[lang]));
+    });
+    $('fcNoSignals').hidden = r.signals.length > 0;
+    $('fcInstalledYes').classList.toggle('is-on', fcInstalled === true);
+    $('fcInstalledNo').classList.toggle('is-on', fcInstalled === false);
+  }
+  function checkFile(file) {
+    if (!file || !FC) return;
+    fcResult = null; fcHash = ''; fcInstalled = null;
+    $('fcResult').hidden = true;
+    if (file.size > FC.MAX_BYTES) { $('fcStatus').textContent = t().fcTooBig; return; }
+    $('fcStatus').textContent = t().fcReading;
+    $('fcBar').hidden = false; $('fcBarFill').style.width = '0%';
+    var chunks = [], offset = 0, SLICE = 1024 * 1024;
+    function next() {
+      if (offset >= file.size) { finish(); return; }
+      file.slice(offset, offset + SLICE).arrayBuffer().then(function (buf) {
+        chunks.push(new Uint8Array(buf));
+        offset += SLICE;
+        $('fcBarFill').style.width =
+          Math.min(100, Math.round(offset / Math.max(1, file.size) * 100)) + '%';
+        next();
+      }).catch(function () {
+        $('fcBar').hidden = true; $('fcStatus').textContent = t().fcError;
+      });
+    }
+    function finish() {
+      var bytes = new Uint8Array(file.size), pos = 0;
+      chunks.forEach(function (c) { bytes.set(c, pos); pos += c.length; });
+      fcResult = FC.analyzeFile({ name: file.name, size: file.size, bytes: bytes });
+      FC.sha256Hex(bytes).then(function (h) {
+        fcHash = h; $('fcBar').hidden = true; $('fcStatus').textContent = '';
+        renderFileCheck();
+      });
+    }
+    if (file.size === 0) { chunks = []; finish(); } else next();
+  }
+  var fcDrop = $('fcDrop'), fcInput = $('fcInput');
+  fcDrop.addEventListener('click', function () { fcInput.click(); });
+  fcDrop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fcInput.click(); }
+  });
+  fcInput.addEventListener('change', function () {
+    if (fcInput.files && fcInput.files[0]) checkFile(fcInput.files[0]);
+    fcInput.value = '';
+  });
+  ['dragover', 'dragenter'].forEach(function (ev) {
+    fcDrop.addEventListener(ev, function (e) {
+      e.preventDefault(); fcDrop.classList.add('is-over');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    fcDrop.addEventListener(ev, function (e) {
+      e.preventDefault(); fcDrop.classList.remove('is-over');
+    });
+  });
+  fcDrop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) checkFile(f);
+  });
+  $('fcInstalledYes').addEventListener('click', function () {
+    fcInstalled = true; renderFileCheck();
+  });
+  $('fcInstalledNo').addEventListener('click', function () {
+    fcInstalled = false; renderFileCheck();
+  });
+  $('fcAgain').addEventListener('click', function () {
+    fcResult = null; fcHash = ''; fcInstalled = null;
+    $('fcResult').hidden = true; $('fcStatus').textContent = '';
+    sfAnswers = { what: [] };
+    fcInput.click();
+  });
+  /* File result joins the plan: received + do-not-install, or isolation
+     if the person already installed it. Correction chips stay final. */
+  $('fcToPlan').addEventListener('click', function () {
+    if (!state) state = C.extract('');
+    if (fcInstalled === true) state.file_action = 'installed';
+    else if (state.file_action === 'unknown') state.file_action = 'received';
+    approved = false;
+    plan = C.actionsFor(state); planIndex = 0; planStatus = {};
+    renderAction(); show('action');
+  });
+  $('fcToComplaint').addEventListener('click', function () {
+    if (!fcResult) return;
+    var note = t().fcEvidenceNote(fcResult.name, fcHash || '—',
+      fcResult.verdict_text[lang]);
+    form.elements.evidence.value = note;
+    if (!guidedAnswers) guidedAnswers = { transactions: [], evidence: [], language: lang };
+    guidedAnswers.suspect_file = fcResult.name + ' | SHA-256: ' + (fcHash || '—');
+    if ((guidedAnswers.evidence || []).indexOf('other') === -1)
+      guidedAnswers.evidence = (guidedAnswers.evidence || []).concat(['other']);
+    guidedAnswers.language = lang;
+    var v = C.validateComplaint(guidedAnswers);
+    renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, lang));
+    show('proforma');
+  });
+
+
+  /* ---------- women safety / cyber bullying: safety first, no blame ---------- */
+  var sfAnswers = { what: [] };
+  var SF_Q = [
+    { key: 'platform', type: 'single', options: ['whatsapp','instagram','facebook','telegram','call_sms','other'] },
+    { key: 'since', type: 'single', options: ['today','days','weeks','months'] },
+    { key: 'what', type: 'multi', options: ['gande_msg','photo_video','dhamki','baar_baar','fake_profile'] },
+    { key: 'fake', type: 'yesno' },
+    { key: 'leak', type: 'yesno' },
+    { key: 'money', type: 'yesno' }
+  ];
+  function renderSafety() {
+    var adv = $('sfAdvice'); adv.textContent = '';
+    t().sfAdvice.forEach(function (line) { adv.appendChild(el('p', null, line)); });
+    var box = $('sfForm'); box.textContent = '';
+    SF_Q.forEach(function (q) {
+      var group = el('div', 'chip-group');
+      group.appendChild(el('p', null, t().sfQ[q.key]));
+      var seg = el('div', 'segmented'); seg.setAttribute('role', 'group');
+      var opts = q.type === 'yesno' ? [['yes', t().v_yes], ['no', t().v_no]]
+        : q.options.map(function (o) { return [o, t().sfOpt[o]]; });
+      opts.forEach(function (opt) {
+        var on = q.type === 'multi'
+          ? sfAnswers.what.indexOf(opt[0]) !== -1
+          : sfAnswers[q.key] === opt[0];
+        var b = el('button', 'seg-btn' + (on ? ' is-on' : ''), opt[1]);
+        b.type = 'button'; b.setAttribute('aria-pressed', String(on));
+        b.addEventListener('click', function () {
+          if (q.type === 'multi') {
+            var i = sfAnswers.what.indexOf(opt[0]);
+            if (i === -1) sfAnswers.what.push(opt[0]); else sfAnswers.what.splice(i, 1);
+          } else sfAnswers[q.key] = opt[0];
+          renderSafety();
+        });
+        seg.appendChild(b);
+      });
+      group.appendChild(seg);
+      box.appendChild(group);
+    });
+  }
+  $('sfToProforma').addEventListener('click', function () {
+    var hi = lang === 'hi', parts = [];
+    if (sfAnswers.platform) parts.push((hi ? 'Yeh ' : 'This is happening on ') +
+      t().sfOpt[sfAnswers.platform] + (hi ? ' par ho raha hai.' : '.'));
+    if (sfAnswers.since) parts.push((hi ? 'Samay: ' : 'Duration: ') + t().sfOpt[sfAnswers.since] + '.');
+    if (sfAnswers.what.length) parts.push((hi ? 'Kiya gaya: ' : 'What was done: ') +
+      sfAnswers.what.map(function (w) { return t().sfOpt[w]; }).join(', ') + '.');
+    if (sfAnswers.fake === 'yes') parts.push(hi ? 'Profile nakli lagta hai.' : 'The profile appears fake.');
+    if (sfAnswers.leak === 'yes') parts.push(hi
+      ? 'Photo/video leak karne ki dhamki di gayi hai. Maine koi paisa nahi diya.'
+      : 'There was a threat to leak photos/videos. I have not paid any money.');
+    parts.push(hi
+      ? 'Maine chat delete nahi ki hai aur saboot surakshit rakhe hain. Kripya jaanch karke uchit karwai karein.'
+      : 'I have not deleted the chat and have kept the evidence safe. Please investigate and take appropriate action.');
+    var sexual = sfAnswers.what.indexOf('photo_video') !== -1 || sfAnswers.leak === 'yes';
+    guidedAnswers = guidedAnswers || { transactions: [], evidence: [], language: lang };
+    guidedAnswers.what_happened = t().sfSummary(parts);
+    guidedAnswers.category = sexual ? 'women_children' : 'harassment';
+    guidedAnswers.channel = sfAnswers.platform === 'whatsapp' ? 'whatsapp'
+      : sfAnswers.platform === 'call_sms' ? 'sms' : 'social';
+    guidedAnswers.money_lost = sfAnswers.money === 'yes' ? 'unknown' : 'no';
+    if ((guidedAnswers.evidence || []).indexOf('screenshot') === -1)
+      guidedAnswers.evidence = (guidedAnswers.evidence || []).concat(['screenshot', 'chat']);
+    guidedAnswers.language = lang;
+    var v = C.validateComplaint(guidedAnswers);
+    renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, lang));
+    show('proforma');
+  });
+
   /* ---------- clear / reset wipes all state ---------- */
   function resetAll() {
     if (!window.confirm(t().resetConfirm)) return;
@@ -1199,6 +1494,8 @@
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     state = null; approved = false; plan = []; planIndex = 0; planStatus = {}; questionsLeft = [];
     guidedAnswers = null; guidedQueue = []; guidedIndex = 0; currentProforma = null;
+    fcResult = null; fcHash = ''; fcInstalled = null;
+    $('fcResult').hidden = true; $('fcStatus').textContent = '';
     $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
     $('storyText').value = ''; $('micStatus').textContent = ''; $('familyStatus').textContent = '';
     form.reset();

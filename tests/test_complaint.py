@@ -31,7 +31,7 @@ class TestComplaint(unittest.TestCase):
         self.assertLess(keys.index("incident_date"), keys.index("suspect_number"))
         total = [f for f in p["fields"] if f["key"] == "total"][0]
         self.assertEqual(total["value"], "500")
-        self.assertEqual(len(p["portal_steps"]), 10)
+        self.assertEqual(len(p["portal_steps"]), 11)
         self.assertTrue(any("5 MB" in c["en"] for c in p["checklist"]))
         self.assertTrue(any("10 MB" in c["en"] for c in p["checklist"]))
 
@@ -98,3 +98,29 @@ class TestComplaint(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHarassmentAndAfterPortal(unittest.TestCase):
+    def test_harassment_mapping_and_after_portal(self):
+        a, errors = complaint.validate_answers({
+            "category": "harassment", "channel": "social",
+            "what_happened": "Mujhe online pareshan kiya ja raha hai",
+            "money_lost": "no", "evidence": ["screenshot", "chat"],
+            "language": "hi"})
+        self.assertEqual(errors, [])
+        p = complaint.build_proforma(a, "hi")
+        self.assertIn("Cyber Bullying/Stalking/Sexting", p["fields"][0]["value"])
+        self.assertEqual(len(p["after_portal"]), 5)
+        self.assertIn("FIR nahi hai", " ".join(p["after_portal"]))
+        self.assertIn("golden hour", " ".join(p["portal_steps"]))
+        self.assertIn("Portal ke baad kya", complaint.proforma_text(p, "hi"))
+
+    def test_suspect_file_field(self):
+        a, errors = complaint.validate_answers({
+            "category": "women_children",
+            "suspect_file": "shaadi-card.apk | SHA-256: abc123",
+            "language": "en"})
+        self.assertEqual(errors, [])
+        p = complaint.build_proforma(a, "en")
+        sf = [f for f in p["fields"] if f["key"] == "suspect_file"]
+        self.assertTrue(sf and "shaadi-card.apk" in sf[0]["value"])

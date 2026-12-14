@@ -187,6 +187,31 @@ legend{font-family:var(--serif);font-size:27px;padding-right:16px}
 .copy-btn{flex:none;min-height:56px}
 .check-list li{margin:10px 0;font-size:19px}
 
+/* local file check */
+.drop-zone{border:3px dashed var(--marigold);background:var(--card);cursor:pointer;
+  padding:clamp(28px,6vw,48px) 24px;text-align:center;margin:24px 0 8px;border-radius:6px}
+.drop-zone:hover,.drop-zone:focus-visible,.drop-zone.is-over{background:#FBF0D3;border-color:var(--ink)}
+.drop-ic{width:44px;height:44px;color:var(--marigold)}
+.drop-main{font-family:var(--serif);font-size:clamp(25px,4.5vw,34px);margin:12px 0 4px}
+.drop-sub{margin:0;color:var(--ink-soft);font-size:17px}
+#fcBarFill{height:100%;width:0;background:var(--marigold);transition:width .2s ease}
+.verdict-card{border:3px solid var(--ink);background:var(--card);padding:clamp(22px,4vw,36px);margin-top:26px}
+.verdict-card.v-strong{border-color:var(--red);background:#FBEEE9}
+.verdict-card.v-some{border-color:var(--marigold);background:#FBF0D3}
+.verdict-card.v-unknown{border-color:var(--marigold);background:var(--paper2)}
+.verdict-card.v-none{border-color:var(--ink)}
+.verdict-kicker{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--marigold);font-weight:600;margin:0 0 10px}
+.verdict-text{font-family:var(--serif);font-size:clamp(30px,6vw,46px);line-height:1.25;margin:0}
+.v-strong .verdict-text{color:var(--red-dark)}
+.verdict-file,.verdict-hash{font-size:15.5px;color:var(--ink-soft);margin:14px 0 0;overflow-wrap:anywhere}
+.signal-list{list-style:none;margin:0;padding:0}
+.signal-list li{border-bottom:1px solid var(--line-soft);padding:16px 4px 16px 34px;position:relative;font-size:20px}
+.signal-list li::before{content:"";position:absolute;left:4px;top:26px;width:14px;height:14px;border-radius:50%}
+.signal-list li.sig-high::before{background:var(--red)}
+.signal-list li.sig-med::before{background:var(--marigold-bright)}
+.signal-list li.sig-low::before{background:var(--line-soft)}
+
 .footer{max-width:880px;margin:0 auto;padding:26px clamp(16px,4vw,40px) 10px;
   border-top:1px solid var(--line-soft);font-size:15.5px;color:var(--ink-soft)}
 
