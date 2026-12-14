@@ -10,7 +10,7 @@ Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.ht
 > idle: first open can take ~50s, so open the link a minute before demo.
 >
 > **Judge in 30 seconds:** open the app — it is a **calling agent, not a
-> chatbot**: one big **Call शुरू करें** button. Tap it for the browser call
+> chatbot**: the green **Call शुरू करें** button beside the composer. Tap it for the browser call
 > (connecting, timer, waveform, live captions, mute, रोकें barge-in, red
 > End Call), or use **लिखकर बताएँ** and the first fictional example. ₹5,000 demanded is *not* prefilled as lost.
 > Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and watch the plan change. The badge
@@ -22,15 +22,17 @@ lets them correct it, gives **one safe step at a time**, and helps prepare a
 guided complaint proforma for cybercrime.gov.in. It never submits anything, never calls anyone,
 and is not a bank, police or government service.
 
-**Call-first home:** a pulsing Kavach orb, “कवच से बात कीजिए” and one huge
-**Call शुरू करें** button open a real call screen (connecting state, timer,
-waveform, live captions, mute, रोकें barge-in, red End Call) running the
-browser voice loop with the Gemini brain. Honest small print: browser call
-demo, real phone number coming soon — no PSTN claim. Typing is secondary
-(collapsed “लिखकर बताना है?”), then clean rows: लिखकर बताएँ · अभी मदद चाहिए
-(1930) · शिकायत तैयार करें · फ़ाइल चेक करो · गंदे message / परेशान कर रहा
-है · Website पर शिकायत. End-to-end: Dograh voice agent + browser call +
-Gemini understanding + guided complaint proforma.
+**Home (Gemini-clean dashboard):** left sidebar (नई call, Call करें, फ़ाइल चेक,
+महिला सुरक्षा, Website guide, Link / नंबर चेक, शिकायत तैयार करें, mode badge,
+हिंदी/English), a big “नमस्ते — कवच से बात कीजिए, क्या हुआ?” greeting, four
+suggestion cards (फ़ाइल आई है — खोलूँ या नहीं? · पैसे कट गए हैं · कोई परेशान
+कर रहा है · Website पर शिकायत), and a bottom composer pill with mic, send and
+a prominent green **Call शुरू करें** button. Call opens the call screen
+(connecting state, timer, waveform, live captions, mute, रोकें barge-in, red
+End Call) running the browser voice loop with the Gemini brain. Honest small
+print: browser call demo, real phone number coming soon — no PSTN claim.
+End-to-end: Dograh voice agent + browser call + Gemini understanding +
+guided complaint proforma.
 
 ## Judge: try the local file checker in 30 seconds
 1. Open the app → **फ़ाइल चेक करो** (04).

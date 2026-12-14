@@ -6,7 +6,7 @@
 **Deadline:** 17 Dec 2026, 11:59 PM IST · Top-10 live pitch 20 Dec 2026
 
 **One-liner:** Kavach is an end-to-end calling agent for cyber fraud: a
-frightened person taps **Call शुरू करें**, tells their story by voice in
+frightened person taps the green **Call शुरू करें** beside the composer, tells their story by voice in
 Hindi, Hinglish or English, hears it reflected back for correction, and gets
 one safe step at a time — starting with 1930 when money or coercion is
 involved — ending in a guided complaint proforma.
@@ -17,15 +17,17 @@ involved — ending in a guided complaint proforma.
   `gemini_configured: true`, mode `gemini_live`, model `gemini-2.5-flash`).
   Render free plan sleeps when idle, so the first open can take ~50s —
   open the link a minute before demo.
-- GitHub repo (public, verified 14 Dec 2026 at commit `0fa7931`):
+- GitHub repo (public, verified 14 Dec 2026 at commit `566451b`):
   https://github.com/Vikram-Shukl/kavach-voice
 - Pitch deck: `/deck.html` on the live app (printable, speaker notes included)
 
 ## Description (paste-ready)
 
 Most cyber-fraud help starts by asking the victim to pick a category, or
-drops them into a chatbot. Kavach is call-first: one huge **Call शुरू करें**
-button under a pulsing Kavach orb opens a call screen — connecting state,
+drops them into a chatbot. Kavach opens on a clean dashboard (sidebar,
+“नमस्ते — कवच से बात कीजिए, क्या हुआ?”, four suggestion cards) with a
+prominent green **Call शुरू करें** button beside the composer; Call opens
+the call screen — connecting state,
 timer, waveform, live captions, mute, रोकें barge-in, red End Call — and
 Kavach asks “आराम से बताइए, क्या हुआ?” and listens. The same agent runs on
 Dograh for phone-style voice; the web demo is honestly labelled a browser
@@ -45,7 +47,7 @@ website guide in Hindi/English (preparation + 11 registration steps + 8 after-st
 and hands off to cybercrime.gov.in, where the user files it themselves.
 An n8n workflow can generate the same proforma, only on explicit consent. If Gemini or the network is unavailable, a deterministic
 Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 93 automated tests pass; all demo data
+“Offline मदद” instead of “Gemini live”. 94 automated tests pass; all demo data
 is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## What is live vs prepared (honest labels)
@@ -73,9 +75,11 @@ cold start ~50s after idle), Hindi default, badge “Gemini live” visible.
 Fictional data only.
 Never dial 1930, never submit anything.
 
-1. **0:00 Home.** Say: “No category, no account. One question — आराम से
-   बताइए, क्या हुआ? The badge shows whether Gemini is actually live.”
-   Tap **अपनी बात बताएँ**.
+1. **0:00 Home.** Say: “No category, no account. नमस्ते — कवच से बात
+   कीजिए, क्या हुआ? The sidebar badge shows whether Gemini is live.”
+   Show the four suggestion cards, tap the green **Call शुरू करें** for
+   the call screen (connecting, timer, waveform), end it, then type the
+   story in the composer for a reliable take.
 2. **0:10 Story.** Tap the first fictional example (wedding card, app
    installed, ₹5,000 demanded, not sent). Tap **आगे बढ़ें**.
 3. **0:25 Recap.** Say: “₹5,000 was demanded, not sent — so no loss is
@@ -150,7 +154,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-93 automated tests cover the PRD cases, negations, paraphrases, corrections
+94 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the

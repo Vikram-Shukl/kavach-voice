@@ -8,10 +8,12 @@ fails — say which one it is, out loud. Use only fictional examples. Never call
 60–90s video version: `docs/SUBMISSION.md`.
 
 **0:00–0:20 — One question.**
-Home screen. “No categories, no account. One question — आराम से बताइए, क्या
-हुआ? — and big choices including फ़ाइल चेक करो and गंदे message / परेशान कर रहा है. Emergency 1930 is always at the bottom, even
-offline.” Tap **अपनी बात बताएँ**, tap the first fictional example (wedding
-card, app installed, ₹5,000 demanded, not sent). Submit.
+Home screen: sidebar, “नमस्ते — कवच से बात कीजिए, क्या हुआ?”, four
+suggestion cards. “No categories, no account. One question, and a green
+Call button — this is a calling agent, not a chatbot.” Tap **Call शुरू करें**
+to show the call screen (connecting, timer, waveform, captions), end it,
+then type in the composer: tap the first fictional example (wedding card,
+app installed, ₹5,000 demanded, not sent). Submit.
 
 **0:20–0:40 — Reflect + correct.**
 Recap appears in two sentences. Point at the money line: “₹5,000 was
