@@ -919,35 +919,74 @@
      embed snippet in index.html loaded. Never faked: any failure falls
      back to the browser voice loop with an honest line on screen. */
   var dograhMode = false, dograhConnected = false, dograhWired = false,
-      dograhTimerId = null;
+      dograhTimerId = null, dograhStatus = 'not loaded', dograhError = '';
   function dograhWidget() {
     var w = window.DograhWidget;
     return (w && typeof w.start === 'function' && typeof w.end === 'function')
       ? w : null;
   }
+  function dograhDiag() {
+    var d = $('callDiag'); if (!d) return;
+    d.textContent = 'Dograh widget: ' + (dograhWidget() ? 'loaded' : 'not loaded') +
+      ' \u00b7 status: ' + dograhStatus +
+      (dograhError ? ' \u00b7 error: ' + dograhError : '');
+  }
   function wireDograh(w) {
     if (dograhWired) return; dograhWired = true;
+    if (w.onCallStart) w.onCallStart(function () {
+      dograhStatus = 'connecting'; dograhDiag();
+    });
+    if (w.onStatusChange) w.onStatusChange(function (status, text) {
+      dograhStatus = status + (text ? ' (' + text + ')' : ''); dograhDiag();
+      if (status === 'failed' && callActive && dograhMode && !dograhConnected) {
+        dograhFallback(text || 'connection failed');
+      }
+    });
     if (w.onCallConnected) w.onCallConnected(function () {
+      dograhStatus = 'connected'; dograhDiag();
       if (!callActive || !dograhMode) return;
       dograhConnected = true;
       if (dograhTimerId) { clearTimeout(dograhTimerId); dograhTimerId = null; }
       setCapKavach(t().callDograh);
       setCallState('listening');
     });
-    if (w.onError) w.onError(function () {
-      if (callActive && dograhMode && !dograhConnected) dograhFallback();
+    if (w.onError) w.onError(function (err) {
+      dograhError = (err && err.message) ? err.message : String(err || 'unknown error');
+      dograhStatus = 'error'; dograhDiag();
+      if (callActive && dograhMode && !dograhConnected) dograhFallback(dograhError);
+    });
+    if (w.onCallDisconnected) w.onCallDisconnected(function () {
+      dograhStatus = 'disconnected'; dograhDiag();
     });
     if (w.onCallEnd) w.onCallEnd(function () {
+      dograhStatus = 'ended'; dograhDiag();
       if (!callActive || !dograhMode) return;
-      if (!dograhConnected) { dograhFallback(); return; }
+      if (!dograhConnected) { dograhFallback(dograhError || 'call ended before connecting'); return; }
       endCall('home'); /* agent side ended the call */
     });
   }
-  function dograhFallback() {
-    if (!callActive) return;
+  /* Widget loads async: register callbacks once it exists (docs timing
+     rule: window load listener; poll as belt and braces). */
+  function registerDograh() {
+    var w = dograhWidget();
+    if (w) { dograhStatus = 'idle'; wireDograh(w); dograhDiag(); return; }
+    var tries = 0;
+    var iv = setInterval(function () {
+      var ww = dograhWidget();
+      if (ww) { clearInterval(iv); dograhStatus = 'idle'; wireDograh(ww); dograhDiag(); }
+      else if (++tries > 40) { clearInterval(iv); dograhStatus = 'not loaded (script blocked or offline)'; dograhDiag(); }
+    }, 250);
+  }
+  if (document.readyState === 'complete') registerDograh();
+  else window.addEventListener('load', registerDograh);
+  function dograhFallback(reason) {
+    if (!callActive || !dograhMode) return;
     dograhMode = false; dograhConnected = false;
     if (dograhTimerId) { clearTimeout(dograhTimerId); dograhTimerId = null; }
-    var f = $('callFallback'); f.hidden = false; f.textContent = t().callWidgetFail;
+    var f = $('callFallback'); f.hidden = false;
+    f.textContent = t().callWidgetFail +
+      (reason ? ' Dograh: ' + reason : '');
+    dograhDiag();
     startBrowserCall();
   }
   function startBrowserCall() {
@@ -972,20 +1011,25 @@
     callTimerId = setInterval(function () {
       callSecs++; $('callTimer').textContent = fmtTimer(callSecs);
     }, 1000);
+    dograhError = ''; dograhDiag();
     var w = dograhWidget();
     if (w) {
-      /* start() must run inside the click handler for mic permission */
+      /* start() synchronously inside the click handler: no await or
+         setTimeout before it, or the browser refuses mic access. */
       dograhMode = true; wireDograh(w);
-      try { w.start(); } catch (e) { dograhFallback(); return; }
+      try { w.start(); }
+      catch (e) { dograhFallback(e && e.message ? e.message : String(e)); return; }
       if (dograhTimerId) clearTimeout(dograhTimerId);
       dograhTimerId = setTimeout(function () {
         if (callActive && dograhMode && !dograhConnected) {
           try { w.end(); } catch (e) {}
-          dograhFallback();
+          dograhFallback('no connection after 15s (status: ' + dograhStatus + ')');
         }
       }, 15000);
       return;
     }
+    var f2 = $('callFallback'); f2.hidden = false;
+    f2.textContent = t().callWidgetFail + ' Dograh: widget not loaded.';
     if (callConnectId) clearTimeout(callConnectId);
     callConnectId = setTimeout(function () {
       if (!callActive) return;

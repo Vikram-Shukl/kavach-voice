@@ -1558,3 +1558,5 @@ html[data-theme="geist"] .composer-pill textarea{border:0;box-shadow:none;backgr
   color:var(--text-secondary,#9AA0AE);text-decoration:none;padding:6px 2px}
 .dograh-row:hover{text-decoration:underline}
 #screen-call.is-on{animation:none}
+
+.call-diag{font-size:11px;opacity:.55;text-align:center;margin:8px auto 0;max-width:560px;word-break:break-word}

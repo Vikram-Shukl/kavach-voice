@@ -29,9 +29,11 @@ test('call screen is Gemini Live style: orb, captions, one pill', () => {
 });
 
 test('Dograh headless embed integrated with honest fallback', () => {
-  assert.ok(html.includes('https://app.dograh.com/embed/dograh-widget.js?token='));
-  assert.ok(html.includes('apiEndpoint=https://api.dograh.com'));
-  assert.ok(html.includes('environment=production'));
+  /* verbatim generated bootstrap: widget reads data-dograh-* attrs */
+  assert.ok(html.includes('dograh-widget.js?token='), 'widget reads token from src');
+  assert.ok(html.includes('data-dograh-trigger-id'));
+  assert.ok(html.includes('data-dograh-api-endpoint", "https://api.dograh.com"'));
+  assert.ok(html.includes('data-dograh-environment", "production"'));
   assert.ok(app.includes('window.DograhWidget'));
   assert.ok(app.includes('w.start()'), 'start from click handler path');
   assert.ok(app.includes('w.end()'));
@@ -48,4 +50,22 @@ test('no Gemini voice; browser fallback picks best Hindi voice', () => {
   assert.ok(app.includes('function bestVoice'));
   assert.ok(app.includes('voiceschanged'));
   assert.ok(app.includes('u.rate = 0.95'));
+});
+
+test('Dograh callbacks, error surfacing, diagnostics (docs timing rule)', () => {
+  for (const cb of ['onCallStart', 'onCallConnected', 'onCallDisconnected',
+    'onCallEnd', 'onStatusChange', 'onError']) {
+    assert.ok(app.includes(cb), cb);
+  }
+  assert.ok(app.includes("window.addEventListener('load', registerDograh)"));
+  assert.ok(app.includes("' Dograh: ' + reason"), 'actual error surfaced');
+  assert.ok(app.includes('widget not loaded'), 'not-loaded reason surfaced');
+  assert.ok(html.includes('id="callDiag"'), 'diagnostics line');
+  assert.ok(app.includes('function dograhDiag()'));
+  /* start() synchronous in click path: no await before it */
+  const start = app.slice(app.indexOf('function startCall()'));
+  const code = start.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(code.indexOf('w.start()') < code.indexOf('setTimeout'),
+    'start before any setTimeout');
+  assert.ok(!/await[^;]*w\.start/.test(app));
 });
