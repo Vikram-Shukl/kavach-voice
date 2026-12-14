@@ -78,10 +78,24 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   correct recap + “Kya maine sahi samjha? Kuch badalna hai?” Correction
   “bank mein 500 kate” → immediate first-sentence escalation to 1930 + bank
   from a trusted phone, with why + how to check.
-- **Dograh Test Audio NOT verified:** opened free, stuck on “Establishing
-  Connection” >30s, mic muted — no live voice conversation was heard.
-  Vikram to retry with mic permission in his own Chrome. No phone number
-  attached; this is not a real inbound line.
+- **Dograh Test Audio, first attempt NOT verified (13 Dec):** opened free,
+  stuck on “Establishing Connection” >30s, mic muted — no live voice
+  conversation was heard. No phone number attached; not a real inbound line.
+- **Dograh Test Audio in Vikram's Chrome (14 Dec 2026): spoken input
+  VERIFIED, audible output NOT verified.** The transcript proves STT heard
+  him (“Hello”, “Actually mere bank se paise cut gaye hain” recognised),
+  agent replies were generated (reasoning delay ~420–530ms), session ended
+  with 6 messages — but Vikram heard **no agent audio**. Output-side issue;
+  TTS audibility remains unproven, so no “heard live conversation” claim.
+- **Prompt flaw found + fixed (14 Dec 2026):** on “paise cut gaye” the agent
+  asked an OTP question before giving 1930 guidance. Fix: a HARD RULE was
+  prepended and appended to the Dograh Start Node prompt — money cut /
+  debited / lost in any language ⇒ first sentence exactly “Turant apne
+  trusted phone se 1930 par call kariye aur apne bank se contact kariye.”,
+  no question or sorry before it. Re-verified in Test Chat: first sentence
+  was exactly that line, then one follow-up question. Same HARD RULE now in
+  `Incident_Agent_Prompt.txt` (top) and `dograh/workflow.json` guardrails.
+  Draft saved, unpublished, no spend/telephony.
 - `node --check app.js core.js`: syntax OK.
 - XSS: no `innerHTML`/`eval`/`document.write` anywhere; user and model text
   rendered with `textContent` only.
@@ -94,8 +108,9 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
 - Browser speech recognition/TTS loop built but not exercised with a real
   mic in this session (needs Chrome + mic + network); labelled may-be-cloud,
   not a phone call; text path is the guaranteed route.
-- Dograh Test Audio / live voice conversation: not verified yet (connection
-  stuck, mic muted in the automated session). Agent is a v2 Draft, not
+- Dograh audible TTS: not verified yet — 14 Dec Test Audio proved spoken
+  input (STT) and generated replies, but Vikram heard no agent audio.
+  Agent is a draft, not
   published, on Dograh's default LLM stack — Gemini BYOK key not entered
   (Vikram pastes it himself in Dograh if he chooses). No phone number,
   telephony or payment; not a real inbound line.
@@ -115,6 +130,6 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
 | Simplicity of UX | 93 | −7 worksheet still long (optional, last); visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 96 | −4 Dograh Test Chat verified but Test Audio/live voice unverified, agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
+| Technical completeness (tests, allowlist, offline) | 96 | −4 Dograh Test Chat + spoken input (STT) verified but audible TTS unheard, agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
 | Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
-| **Overall self-score** | **≈95** | Dograh Test Chat verified (agent live in Dograh Cloud, correction → 1930 escalation proven in text) moved it up from ≈94. Remaining deduction that matters most: Test Audio / real voice conversation still unverified. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| **Overall self-score** | **≈95** | Dograh Test Chat verified (agent live in Dograh Cloud, correction → 1930 escalation proven in text) moved it up from ≈94. 14 Dec voice test proved spoken input but not audible output, so the score stays ≈95. Remaining deduction that matters most: a heard two-way voice conversation is still unverified. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

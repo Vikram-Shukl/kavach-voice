@@ -46,7 +46,8 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Converse validation/scrubbing | Live, 10 tests |
 | Worksheet, family review, deck, demo script | Built |
 | Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free 500 credits (0 used, no payment), Hindi voice “Arushi - Hinglish Speaker”, Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
-| Dograh Test Audio / phone line | **Pending / not attached**: Test Audio opened free but stuck “Establishing Connection”, mic muted — live voice conversation not yet verified (Vikram retries with mic permission in his Chrome). No phone number or telephony; not a real inbound line. |
+| Dograh Test Audio (14 Dec 2026) | **Spoken input verified, audible output pending**: in Vikram's Chrome the transcript shows STT recognised his Hindi/Hinglish (“mere bank se paise cut gaye hain”) and replies were generated (~420–530ms reasoning), but he heard no agent audio — TTS audibility unproven. Prompt flaw found (OTP question before 1930) fixed with a HARD RULE (first sentence exactly the 1930+bank line), re-verified in Test Chat. |
+| Dograh phone line | **Not attached**: no phone number or telephony, agent unpublished draft, no spend; not a real inbound line. |
 | 5-person comprehension test | Not done yet — biggest remaining evidence gap |
 
 ## Demo video script (60–90 seconds, exact clicks/lines)
@@ -76,8 +77,9 @@ Never dial 1930, never submit anything.
 Optional Dograh beat (only if time): open the Kavach agent in Dograh Cloud
 and run Test Chat with the wedding-card story, then the “bank mein 500
 kate” correction — show the first-sentence 1930 escalation. Label it
-exactly: “Dograh Test Chat, verified 13 Dec; Test Audio pending; no phone
-number attached.” Do not present it as a live call.
+exactly: “Dograh Test Chat verified 13 Dec; spoken input verified 14 Dec;
+audible agent voice still pending; no phone number attached.” Do not
+present it as a heard live call.
 
 Voice variant (if mic cooperates): on the story screen tap **बात करके बताएँ**,
 let the greeting play, speak the example, and let the recap read aloud.
@@ -96,8 +98,11 @@ Not a phone call, and we label it so. Two verified pieces: (1) a browser
 voice conversation (recognition + speech synthesis) with a Gemini brain and
 deterministic guardrails; (2) a Dograh Cloud agent “Kavach” whose Test Chat
 was verified on 13 Dec 2026 — correct recap, correction question, and a
-first-sentence 1930 + bank escalation when a debit was added. Test Audio
-(live voice in Dograh) is still pending a mic test, the agent is an
+first-sentence 1930 + bank escalation when a debit was added. On 14 Dec,
+Test Audio in Vikram's Chrome verified spoken input (STT recognised his
+Hindi/Hinglish, replies generated) but he heard no agent audio, so audible
+TTS is still unproven; a prompt flaw found that day (OTP question before
+1930) was fixed with a HARD RULE and re-verified in Test Chat. The agent is an
 unpublished draft on Dograh's default LLM stack, and no phone number is
 attached. A real phone line needs telephony credentials, India carrier KYC,
 consent and retention controls; we did not simulate one.
@@ -134,7 +139,7 @@ That is not a detection-accuracy claim. The honest next evidence is the
 action within 30 seconds?
 
 **“What happens after the hackathon?”**
-Comprehension test and Dograh Test Audio (mic test) first, then a
+Comprehension test and a Dograh audible-TTS retest (speaker/output check) first, then a
 consented phone line with a dedicated test number (India number needs
 carrier KYC), retention review, and guidance re-verified against current
 RBI/PIB/NCRP pages before any public launch.
