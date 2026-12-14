@@ -18,7 +18,11 @@
       typeInstead: 'लिखकर बताना है?', callMute: 'Mute', callEnd: 'Call खत्म करें',
       callType: 'लिखकर बताएँ', capKavach: 'कवच', capYou: 'आप',
       callConnecting: 'कवच से जुड़ रहे हैं…', callListening: 'सुन रहा है — बोलिए',
-      callSpeaking: 'बोल रहा है', callMuted: 'Mute है — mic बंद है',
+      callSpeaking: 'बोल रहा है', callMuted: 'Mute है — mic बंद है', callThinking: 'सोच रहा है…',
+      dograhRow: 'Voice agent (Dograh) — login लगेगा',
+      callDograh: 'Anika जुड़ गई है — बोलिए, क्या हुआ?',
+      callWidgetFail: 'Dograh voice नहीं जुड़ पाई, इसलिए browser की आवाज़ से बात हो रही है।',
+      callMuteNA: 'Dograh call में mute का button नहीं है। बात रोकनी हो तो call खत्म कीजिए।',
       callEnded: 'Call खत्म हो गई',
       callNoMic: 'यहाँ mic नहीं मिल रहा। नीचे लिखकर बताइए, वही काफी है।',
       callPlanT: 'पहला कदम', callSeeSteps: 'कदम देखें',
@@ -243,7 +247,11 @@
       typeInstead: 'Prefer to type?', callMute: 'Mute', callEnd: 'End call',
       callType: 'Type instead', capKavach: 'Kavach', capYou: 'You',
       callConnecting: 'Connecting to Kavach…', callListening: 'Listening — go ahead',
-      callSpeaking: 'Speaking', callMuted: 'Muted — mic is off',
+      callSpeaking: 'Speaking', callMuted: 'Muted — mic is off', callThinking: 'Thinking…',
+      dograhRow: 'Voice agent (Dograh) — login needed',
+      callDograh: 'Anika is connected — go ahead, what happened?',
+      callWidgetFail: 'Dograh voice could not connect, so this call is using the browser voice.',
+      callMuteNA: 'There is no mute button in a Dograh call. End the call to stop.',
       callEnded: 'Call ended',
       callNoMic: 'The mic is not available here. Type below instead — it works the same.',
       callPlanT: 'Your first step', callSeeSteps: 'See the steps',
@@ -839,22 +847,61 @@
     recog.onend = function () { listening = false; if ($('micStatus').textContent === t().micListening) $('micStatus').textContent = ''; };
     try { recog.start(); } catch (e) { $('micStatus').textContent = t().micError; }
   });
+  /* Best available browser voice: natural/neural Hindi first, never the
+     first robotic default. Voice choice is pending vikram's pick
+     (Dograh Anika is the call voice; this is only the fallback). */
+  var cachedVoices = [];
+  function refreshVoices() {
+    if (window.speechSynthesis) cachedVoices = speechSynthesis.getVoices() || [];
+  }
+  if (window.speechSynthesis) {
+    refreshVoices();
+    if (speechSynthesis.addEventListener) {
+      speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+    }
+  }
+  function bestVoice(locale) {
+    if (!cachedVoices.length) refreshVoices();
+    var want = locale.toLowerCase(), base = want.split('-')[0];
+    var best = null, bestScore = -1;
+    cachedVoices.forEach(function (v) {
+      var vl = (v.lang || '').toLowerCase().replace('_', '-');
+      var name = (v.name || '').toLowerCase();
+      var score = 0;
+      if (vl === want) score += 40; else if (vl.split('-')[0] === base) score += 25;
+      else return;
+      if (/natural|neural|online/.test(name)) score += 30;
+      if (/google/.test(name)) score += 20;
+      if (/veena|lekha|heera|kalpana|swara|ananya|female/.test(name)) score += 12;
+      if (/microsoft/.test(name)) score += 6;
+      if (v.localService === false) score += 4;
+      if (score > bestScore) { bestScore = score; best = v; }
+    });
+    return best;
+  }
   function speak(text, onDone) {
     if (callActive) { setCapKavach(text); setCallState('speaking'); }
     if (!window.speechSynthesis) { if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = I18N.locale(lang); u.rate = 0.95;
+    u.lang = I18N.locale(lang); u.rate = 0.95; u.pitch = 1.0;
+    var voice = bestVoice(u.lang);
+    if (voice) u.voice = voice;
     u.onend = u.onerror = function () { if (onDone) onDone(); };
     speechSynthesis.speak(u);
   }
+
+  /* Call stage lives on <body>: full-screen Gemini Live surface, never
+     trapped inside the main panel or under the sidebar. */
+  document.body.appendChild($('screen-call'));
 
   /* ---------- CALL screen: end-to-end calling agent (browser voice) ---------- */
   function setCallState(s) {
     var scr = $('screen-call'); if (!scr) return;
     scr.setAttribute('data-call-state', s);
     var label = { connecting: t().callConnecting, listening: t().callListening,
-      speaking: t().callSpeaking, muted: t().callMuted, ended: t().callEnded }[s];
+      speaking: t().callSpeaking, muted: t().callMuted, ended: t().callEnded,
+      thinking: t().callThinking }[s];
     if (label) $('callStatus').textContent = label;
   }
   function setCapKavach(text) { $('capKavach').textContent = text; }
@@ -867,9 +914,52 @@
     var m = Math.floor(s / 60), r = s % 60;
     return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
   }
+  /* Dograh headless widget: Anika voice over WebRTC, Gemini brain once
+     vikram adds the Gemini key inside Dograh. Present only when the
+     embed snippet in index.html loaded. Never faked: any failure falls
+     back to the browser voice loop with an honest line on screen. */
+  var dograhMode = false, dograhConnected = false, dograhWired = false,
+      dograhTimerId = null;
+  function dograhWidget() {
+    var w = window.DograhWidget;
+    return (w && typeof w.start === 'function' && typeof w.end === 'function')
+      ? w : null;
+  }
+  function wireDograh(w) {
+    if (dograhWired) return; dograhWired = true;
+    if (w.onCallConnected) w.onCallConnected(function () {
+      if (!callActive || !dograhMode) return;
+      dograhConnected = true;
+      if (dograhTimerId) { clearTimeout(dograhTimerId); dograhTimerId = null; }
+      setCapKavach(t().callDograh);
+      setCallState('listening');
+    });
+    if (w.onError) w.onError(function () {
+      if (callActive && dograhMode && !dograhConnected) dograhFallback();
+    });
+    if (w.onCallEnd) w.onCallEnd(function () {
+      if (!callActive || !dograhMode) return;
+      if (!dograhConnected) { dograhFallback(); return; }
+      endCall('home'); /* agent side ended the call */
+    });
+  }
+  function dograhFallback() {
+    if (!callActive) return;
+    dograhMode = false; dograhConnected = false;
+    if (dograhTimerId) { clearTimeout(dograhTimerId); dograhTimerId = null; }
+    var f = $('callFallback'); f.hidden = false; f.textContent = t().callWidgetFail;
+    startBrowserCall();
+  }
+  function startBrowserCall() {
+    if (!SR) { callFallback(t().callNoMic); return; }
+    speak(t().voiceGreeting, function () {
+      if (callActive && !callMuted && !dograhMode) listenOnce(voiceSaid);
+    });
+  }
   function startCall() {
     callActive = true; callMuted = false; voiceMode = true;
     voiceFails = 0; voiceAskedMore = false; callSecs = 0;
+    dograhMode = false; dograhConnected = false;
     $('callTimer').textContent = '00:00';
     $('callFallback').hidden = true; $('callPlan').hidden = true;
     $('capYouWrap').hidden = true; $('capYou').textContent = '';
@@ -882,16 +972,33 @@
     callTimerId = setInterval(function () {
       callSecs++; $('callTimer').textContent = fmtTimer(callSecs);
     }, 1000);
+    var w = dograhWidget();
+    if (w) {
+      /* start() must run inside the click handler for mic permission */
+      dograhMode = true; wireDograh(w);
+      try { w.start(); } catch (e) { dograhFallback(); return; }
+      if (dograhTimerId) clearTimeout(dograhTimerId);
+      dograhTimerId = setTimeout(function () {
+        if (callActive && dograhMode && !dograhConnected) {
+          try { w.end(); } catch (e) {}
+          dograhFallback();
+        }
+      }, 15000);
+      return;
+    }
     if (callConnectId) clearTimeout(callConnectId);
     callConnectId = setTimeout(function () {
       if (!callActive) return;
-      if (!SR) { callFallback(t().callNoMic); return; }
-      speak(t().voiceGreeting, function () {
-        if (callActive && !callMuted) listenOnce(voiceSaid);
-      });
+      startBrowserCall();
     }, 900);
   }
   function endCall(goTo) {
+    if (dograhMode) {
+      var w = dograhWidget();
+      dograhMode = false; dograhConnected = false;
+      if (dograhTimerId) { clearTimeout(dograhTimerId); dograhTimerId = null; }
+      if (w) { try { w.end(); } catch (e) {} }
+    }
     callActive = false; callMuted = false;
     if (callTimerId) { clearInterval(callTimerId); callTimerId = null; }
     if (callConnectId) { clearTimeout(callConnectId); callConnectId = null; }
@@ -914,11 +1021,15 @@
   $('callEnd').addEventListener('click', function () { endCall('home'); });
   $('callType').addEventListener('click', function () { endCall('story'); $('storyText').focus(); });
   $('callBarge').addEventListener('click', function () {
-    if (!callActive) return;
+    if (!callActive || dograhMode) return;
     if (window.speechSynthesis) speechSynthesis.cancel(); /* barge-in */
     if (SR && !callMuted) listenOnce(voiceSaid);
   });
   $('callMute').addEventListener('click', function () {
+    if (dograhMode) {
+      var f = $('callFallback'); f.hidden = false; f.textContent = t().callMuteNA;
+      return;
+    }
     callMuted = !callMuted;
     $('callMute').classList.toggle('is-on', callMuted);
     $('callMute').setAttribute('aria-pressed', String(callMuted));
@@ -986,6 +1097,7 @@
     }
     var myRevision = revision;
     $('micStatus').textContent = t().thinking;
+    if (callActive) setCallState('thinking');
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch('/api/converse', {

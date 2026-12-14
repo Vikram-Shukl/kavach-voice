@@ -1448,3 +1448,113 @@ html[data-theme="linear"] .step-no{color:#8B93E8}
 html[data-theme="linear"] .guide-steps li::before{background:#1C1F33;border-color:rgba(94,106,210,.4)}
 html[data-theme="linear"] .theme-toast{background:#1A1B1E}
 html[data-theme="geist"] .composer-pill textarea{border:0;box-shadow:none;background:transparent}
+
+/* ===== GEMINI LIVE CALL (14 Dec night, vikram: calling screen Gemini type) =====
+   Full-screen dark stage in every theme. Luminous blue-purple-pink cloud
+   orb (Gemini gradient), state-driven motion, large centred captions,
+   one bottom pill: waveform + mute + end. No cards, no panels. */
+#screen-call{position:fixed;inset:0;z-index:200;opacity:1;background:#0B0B10;color:#F2F3F5;
+  overflow-y:auto}
+#screen-call:not(.is-on){display:none}
+#screen-call .call-stage{min-height:100dvh;display:flex;flex-direction:column;
+  align-items:center;padding:28px 20px 22px;box-sizing:border-box;text-align:center}
+#screen-call .call-top{display:flex;flex-direction:column;align-items:center;gap:2px}
+#screen-call .call-name{font-family:var(--font-sans);font-size:15px;font-weight:600;
+  letter-spacing:.02em;color:#C9CDD6;margin:0}
+#screen-call .call-status{font-size:13px;font-weight:500;color:#9AA0AE;margin:0;min-height:1.5em}
+#screen-call .call-timer{font-size:12px;color:#6E7482;margin:0}
+#screen-call .gem-orb-wrap{appearance:none;border:0;background:none;cursor:pointer;
+  padding:0;margin:auto 0 8px;-webkit-tap-highlight-color:transparent}
+#screen-call .gem-orb{position:relative;display:block;
+  width:min(300px,62vw);height:min(300px,62vw)}
+#screen-call .gem-blob{position:absolute;border-radius:50%;filter:blur(38px);
+  mix-blend-mode:screen;will-change:transform,opacity}
+#screen-call .gem-blob-a{inset:6% 18% 30% 4%;
+  background:radial-gradient(circle at 40% 40%,#8AB4F8,#4285F4 62%,transparent 72%);
+  animation:gemDriftA 7s ease-in-out infinite alternate}
+#screen-call .gem-blob-b{inset:22% 2% 8% 30%;
+  background:radial-gradient(circle at 55% 45%,#C58AF9,#9B72CB 60%,transparent 72%);
+  animation:gemDriftB 8.5s ease-in-out infinite alternate}
+#screen-call .gem-blob-c{inset:38% 24% 2% 18%;
+  background:radial-gradient(circle at 50% 55%,#F9A8C9,#D96570 62%,transparent 74%);
+  animation:gemDriftC 6.2s ease-in-out infinite alternate}
+#screen-call .gem-core{position:absolute;inset:31%;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),
+    rgba(190,205,255,.55) 42%,rgba(120,130,220,.12) 72%,transparent 78%);
+  filter:blur(6px);animation:gemBreathe 3.6s ease-in-out infinite}
+@keyframes gemDriftA{from{transform:translate(0,0) scale(1)}to{transform:translate(16px,10px) scale(1.12)}}
+@keyframes gemDriftB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-14px,-8px) scale(.96)}}
+@keyframes gemDriftC{from{transform:translate(0,6px) scale(.97)}to{transform:translate(8px,-10px) scale(1.1)}}
+@keyframes gemBreathe{0%,100%{transform:scale(.92);opacity:.82}50%{transform:scale(1.06);opacity:1}}
+/* listening: orb opens up, brighter */
+#screen-call[data-call-state="listening"] .gem-orb{transform:scale(1.07);transition:transform .6s ease}
+#screen-call[data-call-state="listening"] .gem-core{animation-duration:2.2s}
+/* speaking: resonant pulse */
+#screen-call[data-call-state="speaking"] .gem-orb{animation:gemSpeak 1.15s ease-in-out infinite}
+@keyframes gemSpeak{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+#screen-call[data-call-state="speaking"] .gem-blob{filter:blur(32px) brightness(1.18)}
+/* thinking: slow shimmer rotation */
+#screen-call[data-call-state="thinking"] .gem-orb,
+#screen-call[data-call-state="connecting"] .gem-orb{animation:gemSpin 9s linear infinite}
+@keyframes gemSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#screen-call[data-call-state="muted"] .gem-orb{filter:saturate(.35) brightness(.75)}
+#screen-call .captions{max-width:680px;width:100%;margin:6px auto 0}
+#screen-call .cap{background:none;border:0;border-radius:0;padding:0;margin:0;text-align:center;
+  font-size:clamp(20px,3.4vw,27px);line-height:1.45;font-weight:500;color:#F2F3F5}
+#screen-call .cap-you{margin-top:12px;font-size:clamp(15px,2.4vw,18px);color:#9AA0AE}
+#screen-call .call-plan{max-width:620px;margin:20px auto 0;text-align:center;
+  background:none;border:0;padding:0}
+#screen-call .call-plan h3{font-size:19px;margin:0 0 6px;color:#fff}
+#screen-call .call-plan p{font-size:16px;line-height:1.6;color:#C9CDD6;margin:0 0 14px}
+#screen-call .call-fallback{max-width:560px;margin:18px auto 0;background:rgba(249,171,0,.12);
+  border:1px solid rgba(249,171,0,.35);color:#F9D976;border-radius:14px;
+  padding:12px 16px;font-size:15px;line-height:1.6}
+#screen-call .call-dock{margin-top:auto;display:flex;flex-direction:column;
+  align-items:center;gap:12px;padding-top:26px;width:100%}
+#screen-call .call-pill{display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:10px 12px 10px 22px;backdrop-filter:blur(14px)}
+#screen-call .wave{display:flex;align-items:center;gap:3.5px;height:34px;margin:0}
+#screen-call .wave span{width:3.5px;height:8px;border-radius:99px;background:#C9CDD6;opacity:.9}
+#screen-call[data-call-state="listening"] .wave span,
+#screen-call[data-call-state="speaking"] .wave span{animation:gemWave .9s ease-in-out infinite}
+#screen-call[data-call-state="speaking"] .wave span{background:#A8C7FA}
+#screen-call .wave span:nth-child(2){animation-delay:.09s}
+#screen-call .wave span:nth-child(3){animation-delay:.18s}
+#screen-call .wave span:nth-child(4){animation-delay:.27s}
+#screen-call .wave span:nth-child(5){animation-delay:.36s}
+#screen-call .wave span:nth-child(6){animation-delay:.45s}
+#screen-call .wave span:nth-child(7){animation-delay:.36s}
+#screen-call .wave span:nth-child(8){animation-delay:.27s}
+#screen-call .wave span:nth-child(9){animation-delay:.18s}
+#screen-call .wave span:nth-child(10){animation-delay:.09s}
+@keyframes gemWave{0%,100%{height:8px}50%{height:30px}}
+#screen-call[data-call-state="muted"] .wave span{background:#5F6368;height:6px}
+#screen-call .call-ctl{appearance:none;border:0;cursor:pointer;border-radius:50%;
+  width:54px;height:54px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.12);color:#F2F3F5;box-shadow:none}
+#screen-call .call-ctl:hover{background:rgba(255,255,255,.2)}
+#screen-call .call-ctl .ic{width:23px;height:23px}
+#screen-call .call-ctl.is-on{background:#F9AB00;color:#202124}
+#screen-call .call-end{width:62px;height:54px;border-radius:999px;
+  background:#D93025;color:#fff;box-shadow:none}
+#screen-call .call-end:hover{background:#B3261E}
+#screen-call .call-end .ic{transform:none}
+#screen-call .call-type{appearance:none;border:0;background:none;cursor:pointer;
+  color:#A8C7FA;font-size:15px;font-weight:500;padding:6px 10px}
+#screen-call .call-type:hover{text-decoration:underline}
+#screen-call .call-honest{margin:0;font-size:12.5px;line-height:1.55;color:#80868B;max-width:38em}
+@media (max-width:560px){
+  #screen-call .call-stage{padding:20px 16px 18px}
+  #screen-call .gem-orb{width:min(240px,66vw);height:min(240px,66vw)}
+  #screen-call .wave span:nth-child(n+9){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #screen-call .gem-blob,#screen-call .gem-core,#screen-call .gem-orb,
+  #screen-call .wave span{animation:none!important}
+}
+/* Dograh honesty row in sidebar footer */
+.dograh-row{display:flex;align-items:center;gap:8px;font-size:12.5px;
+  color:var(--text-secondary,#9AA0AE);text-decoration:none;padding:6px 2px}
+.dograh-row:hover{text-decoration:underline}
+#screen-call.is-on{animation:none}

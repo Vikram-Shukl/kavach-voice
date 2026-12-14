@@ -45,7 +45,7 @@ about n8n: same proforma via consent-only webhook on the build VM,
 nothing stored; n8n is not reachable from Render, so the deployed app
 generates locally and labels it.
 Close honestly: “Gemini understands, deterministic code decides, and the
-badge never lies about which mode you are in. 117 tests. This is a browser
+badge never lies about which mode you are in. 126 tests. This is a browser
 voice conversation, not a phone call. The same Kavach agent on Dograh Cloud
 passed Test Chat on 13 Dec — recap, correction, first-sentence 1930
 escalation; audible two-way voice verified on my phone on 14 Dec, and

@@ -52,7 +52,8 @@ test('call screen: connecting, timer, waveform, captions, controls', () => {
     'capKavach', 'capYou', 'callMute', 'callEnd', 'callBarge', 'callType', 'callPlan']) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
-  assert.ok(html.includes('कवच से जुड़ रहे हैं'));
+  assert.ok(html.includes('Connecting to Kavach'));
+  assert.ok(app.includes('कवच से जुड़ रहे हैं'), 'Hindi connecting label in dict');
   assert.ok(css.includes('.call-end'));
   assert.ok(css.includes('background:var(--red)'));
   assert.ok(app.includes("setCallState('connecting')"));
@@ -61,7 +62,8 @@ test('call screen: connecting, timer, waveform, captions, controls', () => {
 });
 
 test('honest label: browser call, never a PSTN claim', () => {
-  assert.ok(html.includes('browser में चलती है, phone line पर नहीं'));
+  assert.ok(html.includes('This call runs in your browser, not on a phone line'));
+  assert.ok(app.includes('browser में चलती है, phone line पर नहीं'), 'Hindi honest label in dict');
   assert.ok(app.includes('This call runs in your browser, not on a phone line'));
   assert.ok(!html.includes('phone number par call karein'));
 });

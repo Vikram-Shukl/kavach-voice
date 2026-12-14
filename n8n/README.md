@@ -48,3 +48,23 @@ cybercrime.gov.in themselves. Kavach never submits, never asks OTP/CAPTCHA/ID.
 n8n here is VM-local. On the deployed (Render) Kavach, `N8N_WEBHOOK_URL` is
 unset unless a reachable n8n is configured, so the button honestly reports
 local generation. The proforma logic is identical either way (same code).
+
+## KB-grounded complaint + follow-up workflow (documented, not live yet)
+
+`kavach-kb-followup.json` — Webhook `POST /webhook/kavach-kb-complaint`
+→ validate (secret fields rejected) → keyword-retrieve verified KB
+chunks from `../kb/*.md` (embedded in the Code node) → respond
+`{ok, source:"n8n-kb", stored:false, stamp:"NOT SUBMITTED", kb_sources,
+kb_guidance, followup_reminder, followup_after_days:3}`. The reminder
+covers acknowledgement ≠ FIR, Track Your Complaint, the e-Zero 3-day
+rule and Zero FIR (BNSS 173). Google Sheets and Gmail nodes are present
+but **disabled and unconnected**; enabling them needs explicit user
+consent and the owner's own credentials. Execution-data saving is off.
+
+**Honest status (14 Dec 2026):** this workflow file is documented and
+import-ready; it is **not** imported/activated on the VM n8n yet. The
+live workflow today is `Kavach Complaint Proforma` above. Import:
+n8n → Workflows → Import from file → `kavach-kb-followup.json` →
+activate. The same KB grounds the Gemini brain in `/api/converse`
+(`kb.py` retrieval, `kb_sources` cited in the response) and the offline
+fallback, so answers come from verified content either way.

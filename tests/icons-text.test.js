@@ -19,7 +19,7 @@ test('icons: verbatim Lucide set, licence noted, no hand-drawn paths left', () =
     'heart-handshake', 'life-buoy', 'book-open', 'globe', 'link-2',
     'file-text', 'languages', 'chevrons-up-down', 'plus', 'menu', 'x',
     'check', 'download', 'arrow-left', 'arrow-right',
-    'volume-2', 'square', 'upload', 'share-2', 'printer', 'credit-card',
+    'volume-2', 'upload' /* square stop icon retired: orb tap is barge-in now */, 'share-2', 'printer', 'credit-card',
     'external-link']) {
     assert.ok(html.includes('lucide-' + name), 'icon: ' + name);
   }

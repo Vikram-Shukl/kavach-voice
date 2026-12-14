@@ -109,7 +109,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-117 tests: 85 Node tests + 32 Python tests
+126 tests: 88 Node tests + 38 Python tests
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
@@ -126,7 +126,9 @@ node --test "tests/*.test.js"
 | `complaint.py` | Pure proforma logic: validation (secrets rejected), narrative, NCRP-order fields, checklist, portal steps |
 | `n8n/` | Importable n8n workflow (live on build VM, id `GTlqvyylS8QVp5P0`) + guide; consent-only, no storage by default |
 | `server.py` | FastAPI: `/health`, `/api/converse`, allowlisted tools, static allowlist |
-| `converse.py` | Pure Gemini-brain logic: payload, validation, secret scrubbing, offline labelling |
+| `converse.py` | Pure Gemini-brain logic: payload, validation, secret scrubbing, offline labelling; answers grounded in `kb/` |
+| `kb/` + `kb.py` | Curated verified knowledge base (1930/bank, filing steps, after-steps/Zero FIR, women safety 112/181, file/link guidance) + keyword retrieval; `/api/converse` cites `kb_sources`, offline fallback uses KB directly |
+| Dograh embed | Headless widget in `index.html` (Anika voice, own Gemini Live-style call UI); runs the published agent, honest browser-voice fallback on failure. See `dograh/README.md` |
 | `deck.html` | 8-slide pitch deck, printable, speaker notes |
 | `docs/SUBMISSION.md` | Track, description, demo script, judge Q&A |
 | `Incident_Agent_Prompt.txt` | Runtime voice-agent instructions only (for a future live voice route) |

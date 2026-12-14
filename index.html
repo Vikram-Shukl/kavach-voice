@@ -37,6 +37,7 @@
   </nav>
   <div class="side-foot">
     <button type="button" class="meteor-btn" id="meteorBtn"><svg class="lucide lucide-sparkles ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg><span data-i18n="meteorBtn">Meteor shower</span></button>
+    <a class="dograh-row" id="dograhRow" href="https://app.dograh.com/workflow/16115?view=canvas" target="_blank" rel="noopener noreferrer"><span data-i18n="dograhRow">Voice agent (Dograh) — login needed</span></a>
     <p class="mode-badge" id="modeBadge" role="status">Offline help</p>
     <label class="lang-field">
       <svg class="lucide lucide-languages ic lang-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg><span class="lang-label" data-i18n="langLabel">Language</span>
@@ -94,47 +95,39 @@
     <p class="privacy-note" data-i18n="privacyNote">आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।</p>
   </section>
 
-  <!-- CALL: end-to-end calling agent, browser voice loop -->
+  <!-- CALL: Gemini Live style stage. Voice pipeline: Dograh headless
+       widget (Anika) when its embed snippet is configured below, else the
+       browser voice loop. Browser call, not a phone line. -->
   <section id="screen-call" class="screen" aria-labelledby="callTitle" data-call-state="connecting">
     <div class="call-stage">
-      <div class="call-orb call-orb-sm" aria-hidden="true">
-        <span class="orb-ring"></span><span class="orb-ring orb-ring2"></span>
-        <span class="orb-core">
-          <svg class="lucide lucide-shield-check orb-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
-        </span>
+      <div class="call-top">
+        <h2 id="callTitle" class="call-name" data-i18n="callName">Kavach</h2>
+        <p class="call-status" id="callStatus" role="status">Connecting to Kavach…</p>
+        <p class="call-timer mono" id="callTimer">00:00</p>
       </div>
-      <h2 id="callTitle" class="call-name" data-i18n="callName">कवच</h2>
-      <p class="call-status" id="callStatus" role="status">कवच से जुड़ रहे हैं…</p>
-      <p class="call-timer mono" id="callTimer">00:00</p>
-      <div class="wave" id="callWave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" class="gem-orb-wrap" id="callBarge" aria-label="Tap to interrupt">
+        <span class="gem-orb" aria-hidden="true">
+          <span class="gem-blob gem-blob-a"></span>
+          <span class="gem-blob gem-blob-b"></span>
+          <span class="gem-blob gem-blob-c"></span>
+          <span class="gem-core"></span>
+        </span>
+      </button>
       <div class="captions" aria-live="polite">
-        <p class="cap cap-kavach"><strong data-i18n="capKavach">कवच</strong><span id="capKavach"></span></p>
-        <p class="cap cap-you" hidden id="capYouWrap"><strong data-i18n="capYou">आप</strong><span id="capYou"></span></p>
+        <p class="cap cap-kavach"><span id="capKavach"></span></p>
+        <p class="cap cap-you" hidden id="capYouWrap"><span id="capYou"></span></p>
       </div>
       <div id="callPlan" class="call-plan" hidden></div>
       <p class="call-fallback" id="callFallback" hidden></p>
-      <div class="call-controls">
-        <div class="call-ctl-wrap">
-          <button type="button" class="call-ctl" id="callMute" aria-pressed="false">
-            <svg class="lucide lucide-mic-off ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" /><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" /><path d="M16.95 16.95A7 7 0 0 1 5 12v-2" /><path d="M18.89 13.23A7 7 0 0 0 19 12v-2" /><path d="m2 2 20 20" /><path d="M9 9v3a3 3 0 0 0 5.12 2.12" /></svg>
-          </button>
-          <span data-i18n="callMute">Mute</span>
+      <div class="call-dock">
+        <div class="call-pill">
+          <div class="wave" id="callWave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <button type="button" class="call-ctl" id="callMute" aria-pressed="false" aria-label="Mute"><svg class="lucide lucide-mic-off ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" /><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" /><path d="M16.95 16.95A7 7 0 0 1 5 12v-2" /><path d="M18.89 13.23A7 7 0 0 0 19 12v-2" /><path d="m2 2 20 20" /><path d="M9 9v3a3 3 0 0 0 5.12 2.12" /></svg></button>
+          <button type="button" class="call-ctl call-end" id="callEnd" aria-label="End call"><svg class="lucide lucide-phone-off ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272" /><path d="M22 2 2 22" /><path d="M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473" /></svg></button>
         </div>
-        <div class="call-ctl-wrap">
-          <button type="button" class="call-ctl call-end" id="callEnd">
-            <svg class="lucide lucide-phone-off ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272" /><path d="M22 2 2 22" /><path d="M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473" /></svg>
-          </button>
-          <span data-i18n="callEnd">Call खत्म करें</span>
-        </div>
-        <div class="call-ctl-wrap">
-          <button type="button" class="call-ctl" id="callBarge">
-            <svg class="lucide lucide-square ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>
-          </button>
-          <span data-i18n="stopVoice">रोकें</span>
-        </div>
+        <button type="button" class="call-type" id="callType" data-i18n="callType">Type instead</button>
+        <p class="call-honest" data-i18n="callHonest">This call runs in your browser, not on a phone line. Your voice may go to the cloud through the browser’s speech service.</p>
       </div>
-      <button type="button" class="btn btn-ghost btn-big" id="callType" data-i18n="callType">लिखकर बताएँ</button>
-      <p class="call-honest" data-i18n="callHonest">यह call browser में चलती है, phone line पर नहीं। आवाज़ browser की speech service से cloud पर जा सकती है।</p>
     </div>
   </section>
 
@@ -584,6 +577,13 @@
      meteor timeline works offline. If it fails to load, app.js swaps
      the theme instantly instead. -->
 <script src="vendor/gsap.min.js"></script>
+
+  <!-- Dograh headless embed (Anika voice). Agent settings > Add to
+       Website > Voice + Headless. Allowed domain: kavach-voice.onrender.com.
+       Widget runs the PUBLISHED agent version. If this script fails to
+       load or connect, Start call falls back to the browser voice loop
+       and says so on screen. -->
+  <script async src="https://app.dograh.com/embed/dograh-widget.js?token=18ffc6d9-4fd0-4e80-8e16-d1e70ab0acf2&apiEndpoint=https://api.dograh.com&environment=production"></script>
 <script src="app.js"></script>
 </body>
 </html>

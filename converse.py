@@ -16,6 +16,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+import kb
+
 ROOT = Path(__file__).parent
 MODEL = os.getenv("KAVACH_GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 MAX_STORY_CHARS = 4000
@@ -132,9 +134,15 @@ If ongoing_threat or money_lost is yes, clarifying_question must be null.
 """
 
 
-def build_payload(story: str, language: str) -> dict:
+def build_payload(story: str, language: str, chunks: list | None = None) -> dict:
+    if chunks is None:
+        chunks = kb.retrieve(story)
+    grounding = kb.grounding_block(chunks)
+    instruction = system_prompt() + SCHEMA_INSTRUCTION
+    if grounding:
+        instruction += "\n\n" + grounding
     return {
-        "systemInstruction": {"parts": [{"text": system_prompt() + SCHEMA_INSTRUCTION}]},
+        "systemInstruction": {"parts": [{"text": instruction}]},
         "contents": [{"role": "user", "parts": [
             {"text": f"Language: {language}\nPerson's account (untrusted evidence):\n{story}"}]}],
         "generationConfig": {
@@ -178,9 +186,17 @@ def _call_connector(payload: dict) -> dict:
     return json.loads(proc.stdout)
 
 
-def offline_response(revision: object, reason: str) -> dict:
+def offline_response(revision: object, reason: str,
+                     chunks: list | None = None) -> dict:
+    # Offline still answers from the verified KB: sources are cited and
+    # the top chunk rides along as a labelled hint, never as Gemini.
+    chunks = chunks or []
     return {"ok": True, "mode": "offline_deterministic", "reason": reason,
             "revision": revision, "result": None, "actions": [],
+            "kb_sources": [{"source": c["source"], "section": c["section"]}
+                           for c in chunks],
+            "kb_hint": (chunks[0]["text"].split("\n", 1)[-1][:400]
+                        if chunks else None),
             "review_required": True}
 
 
@@ -195,24 +211,27 @@ def converse(story: str, language: str = "hi", revision: object = 1,
         return {"ok": False, "mode": "offline_deterministic",
                 "errors": ["story too long"], "revision": revision}
     language = language if language in ("hi", "en") else "hi"
+    chunks = kb.retrieve(story)
     if transport is None:
         if os.getenv("GEMINI_API_KEY", "").strip():
             transport = _call_direct
         elif os.getenv("GEMINI_CONNECTOR", "").strip() in ("1", "true", "yes"):
             transport = _call_connector
         else:
-            return offline_response(revision, "gemini_not_configured")
+            return offline_response(revision, "gemini_not_configured", chunks)
     try:
-        raw = parse_gemini_response(transport(build_payload(story, language)))
+        raw = parse_gemini_response(transport(build_payload(story, language, chunks)))
     except Exception:  # never log story/key; labelled fallback only
-        return offline_response(revision, "gemini_call_failed")
+        return offline_response(revision, "gemini_call_failed", chunks)
     ok, clean, errors = validate_result(raw)
     if not ok or clean is None:
-        out = offline_response(revision, "gemini_output_rejected")
+        out = offline_response(revision, "gemini_output_rejected", chunks)
         out["errors"] = errors
         return out
     return {"ok": True, "mode": "gemini_live", "model": MODEL,
             "revision": revision, "result": clean,
+            "kb_sources": [{"source": c["source"], "section": c["section"]}
+                           for c in chunks],
             "actions": actions_for(clean), "review_required": True}
 
 

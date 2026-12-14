@@ -42,7 +42,13 @@
       lcTitle: 'Ye link kholna theek hai?', wsTitle: 'Shikayat form',
       done: 'Kar liya', cantDo: 'Ye nahi ho pa raha', back: 'Wapas',
       modeOffline: 'Offline madad', langLabel: 'Bhasha', meteorBtn: 'Meteor shower', callEnd: 'Call khatm karein',
-      callType: 'Likhkar bataein', storySubmit: 'Aage badhein'
+      callType: 'Likhkar bataein', storySubmit: 'Aage badhein',
+      callThinking: 'Soch raha hai…', callListening: 'Sun raha hai — boliye',
+      callSpeaking: 'Bol raha hai',
+      dograhRow: 'Voice agent (Dograh) — login lagega',
+      callDograh: 'Anika jud gayi hai — boliye, kya hua?',
+      callWidgetFail: 'Dograh voice nahi jud payi, isliye browser ki awaaz se baat ho rahi hai.',
+      callMuteNA: 'Dograh call mein mute ka button nahi hai. Baat rokni ho to call khatm kijiye.'
     },
     mr: {
       brandSub: 'सायबर प्रथम मदत · सरकारी सेवा नाही',

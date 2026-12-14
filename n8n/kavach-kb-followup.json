@@ -1,0 +1,137 @@
+{
+ "name": "Kavach KB Complaint + Follow-up",
+ "nodes": [
+  {
+   "parameters": {
+    "content": "## Kavach KB-grounded complaint + follow-up reminder\nWebhook POST /webhook/kavach-kb-complaint -> validate (secrets rejected) -> keyword-retrieve verified KB chunks (kb/*.md embedded) -> respond {kb_sources, kb_guidance, followup_reminder} stamped NOT SUBMITTED.\n\n- DOCUMENTED, not live on the VM yet: import + activate to use. The live workflow today is Kavach Complaint Proforma (kavach-complaint.json).\n- Sheets/Gmail nodes below are DISABLED and unconnected; enabling needs explicit user consent + owner credentials.\n- User files on cybercrime.gov.in themselves. Kavach never submits.",
+    "height": 300,
+    "width": 560
+   },
+   "id": "kb-sticky",
+   "name": "Sticky Note - How this works",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    220,
+    60
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "options": {},
+    "path": "kavach-kb-complaint",
+    "responseMode": "responseNode"
+   },
+   "id": "kb-webhook",
+   "name": "Webhook - Kavach KB Complaint",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Kavach KB-grounded complaint + follow-up reminder.\n// Validates (secret fields rejected), retrieves verified KB chunks by\n// keyword, returns proforma summary + kb_sources + reminder text.\n// NO storage. Sheets/Gmail nodes are DISABLED until owner consent.\nvar KB = [{\"source\": \"kb/01-money-1930-bank.md\", \"section\": \"First step when money is cut or lost\", \"text\": \"Keywords: paise kate, paisa gaya, money debited, amount deducted, bank, 1930, fraud transaction, UPI fraud, खाते से पैसे\\n- From another trusted phone, call **1930** now (India's national cyber helpline) and also tell your bank. Paperwork later — this call first.\\n- The first 1-2 hours matter most (golden hour). The sooner the bank knows, the better the chance of stopping the money.\\n- Take the bank's number from the back of your bank card or the bank's official website — never from the suspicious message.\\n- No one can guarantee a refund, but reporting early helps. Kavach never claims money was frozen or the bank was contacted.\"}, {\"source\": \"kb/01-money-1930-bank.md\", \"section\": \"What to tell the bank\", \"text\": \"Keywords: bank ko kya bolun, reference number, UTR, transaction id, complaint bank\\n- Say money was debited without your permission / by fraud, give the amount, time and 12-digit UTR or transaction ID if you have it.\\n- Ask the bank to register a complaint and note the reference number they give.\\n- If the app is not opening, dial the number printed on the back of your bank card from another phone; if that fails, go to the nearest bank branch and call 1930 from there.\"}, {\"source\": \"kb/01-money-1930-bank.md\", \"section\": \"Threats and coercion\", \"text\": \"Keywords: dhamki, arrest, police call, digital arrest, screen share, pressure, coercion\\n- End the threatening call now. If your screen is being shared, stop it. Do not send money under pressure.\\n- Real police or banks never demand money on a call and never ask for OTP, PIN or password.\\n- Money demanded is not money lost. Only say money is lost if it actually left the account.\"}, {\"source\": \"kb/02-filing-cybercrime.md\", \"section\": \"Before you start\", \"text\": \"Keywords: complaint kaise karein, register complaint, taiyari, documents, ID, evidence, saboot\\n- Keep your mobile phone with you — the number in hand, because the OTP comes to it.\\n- Keep a clear photo of your ID ready. It is uploaded only on the official portal, never in Kavach.\\n- Keep evidence ready: screenshots, chat, SMS, bank statement or receipts.\\n- If money was lost, note each transaction's 12-digit UTR, amount, time and bank name. Call 1930 and your bank first (golden hour), then register.\"}, {\"source\": \"kb/02-filing-cybercrime.md\", \"section\": \"Registration steps\", \"text\": \"Keywords: cybercrime.gov.in, register a complaint, financial fraud, other cyber crime, women children, OTP login, captcha, incident details, suspect details, preview submit\\n1. Type cybercrime.gov.in yourself in the browser. Never open it from a link someone sent; check the name letter by letter — look-alike fake websites exist.\\n2. Tap \\\"Register a Complaint\\\".\\n3. Choose the right option: money lost = \\\"Financial Fraud\\\"; abusive messages, stalking, fake profile or hacking = \\\"Other Cyber Crime\\\"; sexual content involving women/children = the \\\"Women/Children\\\" section.\\n4. Read the terms, tap \\\"I Accept\\\", then \\\"I Understand\\\".\\n5. Choose state, write name and mobile, tap \\\"Get OTP\\\", enter the SMS OTP and captcha, tap \\\"Login\\\". OTP is entered only on this official website — never tell it to any person.\\n6. Fill \\\"Incident Details\\\": category, date and time, place/platform, what happened in your own words. Upload evidence here.\\n7. If money was lost, enter each transaction's 12-digit UTR, amount and bank separately.\\n8. \\\"Suspect Details\\\" is optional: number, name or profile link if known, else leave blank. Never invent anything.\\n9. Fill your details and upload ID photo — only on this official portal.\\n10. Read \\\"Preview\\\" carefully, fix mistakes, tick \\\"I Agree\\\", tap \\\"Confirm & Submit\\\".\\n11. Note the acknowledgement number and take a screenshot. That is your complaint number.\\n- Kavach only prepares a NOT SUBMITTED proforma. Final submit, OTP, captcha and ID upload are done by the person on the official portal only.\"}, {\"source\": \"kb/03-after-complaint-zero-fir.md\", \"section\": \"After filing on the portal\", \"text\": \"Keywords: complaint ke baad, acknowledgement, track complaint, status, FIR nahi, soft copy\\n- The complaint is sent to the police of your state/UT.\\n- Track it on cybercrime.gov.in under \\\"Track Your Complaint\\\" with mobile number + acknowledgement number.\\n- The acknowledgement number is NOT an FIR — it only proves the complaint was received.\\n- Soft copy at a police station is not compulsory in every case. Go for an FIR when the amount is large, harassment is involved, the suspect is identifiable, the bank asks for an FIR, or the portal complaint is not acted on. Take acknowledgement printout, ID, evidence and bank statement.\\n- If 1930 was called first, complete the portal complaint with that same acknowledgement ID — do not create a second complaint.\"}, {\"source\": \"kb/03-after-complaint-zero-fir.md\", \"section\": \"Zero FIR\", \"text\": \"Keywords: zero FIR, thana, police station, BNSS 173, e-zero, dusra ilaka\\n- A Zero FIR can be registered at any police station (BNSS section 173), even if the incident happened in another area.\\n- Note the officer's name and always take a copy of the FIR.\\n- In some states an e-Zero FIR is auto-created above a threshold amount; then visit the police station within 3 days to convert it into a regular FIR. Confirm your state's rule on the portal or at the station.\"}, {\"source\": \"kb/04-women-safety.md\", \"section\": \"Someone is troubling, threatening or stalking\", \"text\": \"Keywords: pareshan, gande message, dirty messages, stalking, peecha, fake profile, photo leak, blackmail, harassment, mahila suraksha\\n- It is not your fault. Do not reply and do not pay — paying makes threats grow, not stop.\\n- Save proof first: uncropped screenshots showing the message, username/profile link and date/time; screen-record disappearing content; do not delete chats.\\n- Then report and block on the platform.\\n- Immediate danger: call **112**. Women helpline: **181**.\\n- If money was demanded or paid, also call **1930**.\"}, {\"source\": \"kb/04-women-safety.md\", \"section\": \"Which portal category\", \"text\": \"Keywords: category, other cyber crime, women children section, bullying, sexting, NCW\\n- Cyber bullying, stalking, sexting threats and fake profiles generally go under Other Cyber Crime > Online and Social Media Related Crime on cybercrime.gov.in.\\n- The Women/Children section is mainly for sexual content involving women/children; some anonymous reporting there cannot be tracked.\\n- If police do not act, the National Commission for Women (NCW) route exists. BNS sections 78/79/351 may be mentioned as information only, not legal advice.\"}, {\"source\": \"kb/05-file-check.md\", \"section\": \"A file came on WhatsApp — open it or not\", \"text\": \"Keywords: file aayi, wedding card, shaadi card, apk, pdf, zip, download, install, virus\\n- Do not open or install an unknown file, especially an APK sent on WhatsApp, even from a known number — that number may be hacked. Verify the sender another way first.\\n- Received, opened and installed are different. Risk grows mainly after installing.\\n- If installed: turn on airplane mode / disconnect from the internet, do not enter OTP/PIN/password anywhere, uninstall the app, and tell your bank if money or banking apps are involved.\\n- Kavach's file checker runs only on the device: the file is never uploaded and never executed. No VirusTotal.\"}, {\"source\": \"kb/05-file-check.md\", \"section\": \"Encrypted or password-protected files\", \"text\": \"Keywords: encrypted, password protected, band file, zip password\\n- An encrypted file cannot be checked inside. The honest verdict is \\\"band file — andar check nahi ho paya\\\" (closed file, inside could not be checked), never \\\"safe\\\".\\n- \\\"No signs found\\\" is also never a safety guarantee.\"}, {\"source\": \"kb/06-link-check.md\", \"section\": \"A link or message looks suspicious\", \"text\": \"Keywords: link, KYC, refund link, fake website, short link, UPI, QR code, OTP manga\\n- Do not open links from unknown senders, and never enter OTP, PIN or password on a page a link opened.\\n- Type official addresses yourself (for example cybercrime.gov.in or your bank's site) and check the name letter by letter; fake look-alike domains are common.\\n- Warning signs: brand name misspelled in the domain, strange endings, IP-address links, \\\"@\\\" tricks, link shorteners, urgent KYC/refund/account-block wording.\\n- Receiving money never needs your PIN. A QR code or UPI request asking for PIN means money will leave your account.\\n- Kavach's link checker uses local heuristics only and never opens the link. A clean result is not a safety guarantee.\"}];\nvar input = $input.first().json || {};\nvar body = input.body && typeof input.body === 'object' ? input.body : input;\nvar SECRET = /otp|pin|cvv|password|passcode|aadhaar|account_?number/i;\nfor (var k in body) {\n  if (SECRET.test(k)) return [{ json: { ok: false, error: 'secret field rejected: ' + k } }];\n}\nvar query = String(body.story || body.category || '').toLowerCase();\nvar words = query.split(/[^a-z0-9\\u0900-\\u097F]+/).filter(function (w) { return w.length > 2; });\nvar scored = KB.map(function (c, i) {\n  var hay = (c.section + ' ' + c.text).toLowerCase();\n  var score = words.filter(function (w) { return hay.indexOf(w) >= 0; }).length;\n  return { score: score, i: i, c: c };\n}).filter(function (x) { return x.score > 0; })\n  .sort(function (a, b) { return b.score - a.score || a.i - b.i; })\n  .slice(0, 3);\nvar sources = scored.map(function (x) { return { source: x.c.source, section: x.c.section }; });\nvar reminder = 'Reminder: acknowledgement number FIR nahi hai. cybercrime.gov.in par Track Your Complaint mein status dekhein. e-Zero FIR bani ho to 3 din ke andar thane jayein. Zero FIR kisi bhi thane mein ho sakti hai (BNSS 173).';\nreturn [{ json: {\n  ok: true, source: 'n8n-kb', stored: false,\n  stamp: 'NOT SUBMITTED / जमा नहीं हुई',\n  category: body.category || null,\n  kb_sources: sources,\n  kb_guidance: scored.map(function (x) { return x.c.text; }),\n  followup_reminder: reminder,\n  followup_after_days: 3\n} }];\n"
+   },
+   "id": "kb-code",
+   "name": "Code - Validate + KB retrieve + reminder",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    480,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}",
+    "options": {
+     "responseCode": 200
+    }
+   },
+   "id": "kb-respond",
+   "name": "Respond - KB guidance",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "",
+     "mode": "list"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "",
+     "mode": "list"
+    },
+    "columns": {}
+   },
+   "id": "kb-sheets",
+   "name": "Google Sheets - DISABLED (consent + credentials needed)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    480,
+    640
+   ],
+   "disabled": true
+  },
+  {
+   "parameters": {
+    "sendTo": "",
+    "subject": "Kavach follow-up reminder",
+    "message": ""
+   },
+   "id": "kb-gmail",
+   "name": "Gmail reminder - DISABLED (consent + credentials needed)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    720,
+    640
+   ],
+   "disabled": true
+  }
+ ],
+ "connections": {
+  "Webhook - Kavach KB Complaint": {
+   "main": [
+    [
+     {
+      "node": "Code - Validate + KB retrieve + reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Code - Validate + KB retrieve + reminder": {
+   "main": [
+    [
+     {
+      "node": "Respond - KB guidance",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "saveDataSuccessExecution": "none",
+  "saveDataErrorExecution": "none",
+  "saveManualExecutions": false
+ },
+ "pinData": {}
+}

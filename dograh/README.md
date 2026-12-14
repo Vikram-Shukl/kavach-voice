@@ -178,3 +178,22 @@ and do not expose the receiver without the token set.
 
 Never equate an API key, a workflow diagram, a badge or a passing unit
 test with a verified real call.
+
+## Website embed — headless widget (14 Dec 2026 evening)
+
+Dograh's **Headless (Bring Your Own UI)** embed is integrated in
+`../index.html`: script `https://app.dograh.com/embed/dograh-widget.js`
+with the agent's embed token, `apiEndpoint=https://api.dograh.com`,
+`environment=production`, allowed domain `kavach-voice.onrender.com`.
+Start call calls `window.DograhWidget.start()` from the click handler
+(Anika voice over WebRTC, Gemini Live-style call screen is ours), End
+calls `.end()`. The widget has **no mute API**, so the mute button says
+so honestly in Dograh mode instead of faking it. If the widget fails to
+load or connect within 15s, the call falls back to the browser voice
+loop with an on-screen line saying so — Anika's voice is never faked.
+
+**Honest status:** the widget runs the **published** agent version, so
+it activates only once the agent is published in Dograh (parent/vikram
+publishing). The brain is Dograh's default LLM until vikram adds his
+Gemini key inside Dograh (BYOK); then it is Gemini brain + Anika voice.
+Docs: https://docs.dograh.com/voice-agent/add-to-website
