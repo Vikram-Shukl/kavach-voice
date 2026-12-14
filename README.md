@@ -9,8 +9,10 @@ Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.ht
 > `gemini_live`, model `gemini-2.5-flash`). Render free plan sleeps when
 > idle: first open can take ~50s, so open the link a minute before demo.
 >
-> **Judge in 30 seconds:** open the app, tap **अपनी बात बताएँ**, tap the first
-> fictional example, submit. ₹5,000 demanded is *not* prefilled as lost.
+> **Judge in 30 seconds:** open the app — it is a **calling agent, not a
+> chatbot**: one big **Call शुरू करें** button. Tap it for the browser call
+> (connecting, timer, waveform, live captions, mute, रोकें barge-in, red
+> End Call), or use **लिखकर बताएँ** and the first fictional example. ₹5,000 demanded is *not* prefilled as lost.
 > Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and watch the plan change. The badge
 > always shows the real mode: **Gemini live** or **Offline मदद**.
 
@@ -20,9 +22,15 @@ lets them correct it, gives **one safe step at a time**, and helps prepare a
 guided complaint proforma for cybercrime.gov.in. It never submits anything, never calls anyone,
 and is not a bank, police or government service.
 
-**Home screen = one question:** “आराम से बताइए, क्या हुआ?” and big
-choices — अपनी बात बताएँ · अभी मदद चाहिए (1930) · शिकायत तैयार करें ·
-फ़ाइल चेक करो · गंदे message / परेशान कर रहा है.
+**Call-first home:** a pulsing Kavach orb, “कवच से बात कीजिए” and one huge
+**Call शुरू करें** button open a real call screen (connecting state, timer,
+waveform, live captions, mute, रोकें barge-in, red End Call) running the
+browser voice loop with the Gemini brain. Honest small print: browser call
+demo, real phone number coming soon — no PSTN claim. Typing is secondary
+(collapsed “लिखकर बताना है?”), then clean rows: लिखकर बताएँ · अभी मदद चाहिए
+(1930) · शिकायत तैयार करें · फ़ाइल चेक करो · गंदे message / परेशान कर रहा
+है · Website पर शिकायत. End-to-end: Dograh voice agent + browser call +
+Gemini understanding + guided complaint proforma.
 
 ## Judge: try the local file checker in 30 seconds
 1. Open the app → **फ़ाइल चेक करो** (04).
@@ -99,7 +107,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-86 tests: 54 Node tests + 32 Python tests
+92 tests: 60 Node tests + 32 Python tests
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 

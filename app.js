@@ -11,9 +11,19 @@
       brandSub: 'साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है',
       step1: 'बताएँ', step2: 'जाँचें', step3: 'एक कदम', step4: 'शिकायत',
       kicker: 'घबराइए मत · एक-एक कदम',
-      hero1: 'आराम से बताइए,', hero2: 'क्या हुआ?',
+      hero1: 'कवच से', hero2: 'बात कीजिए',
+      callSub: 'Cyber ठगी में पहला कदम — बोलकर बताइए, क्या हुआ। OTP, PIN या पासवर्ड मत बताइए।',
+      callStart: 'Call शुरू करें', callName: 'कवच',
+      callHonest: 'Browser call demo है — असली phone number जल्द। आवाज़ ब्राउज़र की सेवा से cloud पर जा सकती है।',
+      typeInstead: 'लिखकर बताना है?', callMute: 'Mute', callEnd: 'Call खत्म करें',
+      callType: 'लिखकर बताएँ', capKavach: 'कवच', capYou: 'आप',
+      callConnecting: 'कवच से जुड़ रहे हैं…', callListening: 'सुन रहा है — बोलिए',
+      callSpeaking: 'बोल रहा है', callMuted: 'Mute है — mic बंद है',
+      callEnded: 'Call खत्म हो गई',
+      callNoMic: 'इस browser में बोलकर बात नहीं हो पा रही (mic नहीं मिला या इजाज़त नहीं मिली)। कोई बात नहीं — नीचे लिखकर बताइए, वही काफी है।',
+      callPlanT: 'पहला कदम', callSeeSteps: 'कदम और सुधार देखें →',
       lede: 'मैं कवच की AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।',
-      c1t: 'अपनी बात बताएँ', c1s: 'लिखकर या बोलकर, अपने शब्दों में',
+      c1t: 'लिखकर बताएँ', c1s: 'अपने शब्दों में, बिना बोले',
       c2t: 'अभी मदद चाहिए', c2s: 'धमकी मिल रही है या पैसे कटे हैं — पहले यह',
       c3t: 'शिकायत तैयार करें', c3s: 'निजी वर्कशीट भरें, जमा आप खुद करेंगे',
       privacyNote: 'कोई खाता नहीं। ऊपर का बैज बताता है कि Gemini live है या Offline मदद। Gemini live होने पर आपकी लिखी बात समझने के लिए सर्वर और Gemini को जाती है; Offline में सब इसी डिवाइस पर होता है। OTP, PIN या पासवर्ड कभी मत लिखिए।',
@@ -208,9 +218,19 @@
       brandSub: 'Cyber first aid · Not a government service',
       step1: 'Tell', step2: 'Check', step3: 'One step', step4: 'Complaint',
       kicker: 'Do not panic · One step at a time',
-      hero1: 'Take your time.', hero2: 'What happened?',
+      hero1: 'Talk to', hero2: 'Kavach',
+      callSub: 'Your first step in cyber fraud — just say what happened. Please leave out OTPs, PINs and passwords.',
+      callStart: 'Start call', callName: 'Kavach',
+      callHonest: 'Browser call demo — a real phone number is coming soon. Audio may go to the cloud through your browser\u2019s service.',
+      typeInstead: 'Prefer to type?', callMute: 'Mute', callEnd: 'End call',
+      callType: 'Type instead', capKavach: 'Kavach', capYou: 'You',
+      callConnecting: 'Connecting to Kavach…', callListening: 'Listening — go ahead',
+      callSpeaking: 'Speaking', callMuted: 'Muted — mic is off',
+      callEnded: 'Call ended',
+      callNoMic: 'Voice is not available in this browser (no mic, or permission denied). That is fine — type below instead, it works just as well.',
+      callPlanT: 'Your first step', callSeeSteps: 'See steps and corrections →',
       lede: 'I am Kavach, an AI assistant. Please leave out OTPs, PINs and passwords. You do not need to know what kind of fraud this is — just tell it in your own words.',
-      c1t: 'Tell what happened', c1s: 'Type or speak, in your own words',
+      c1t: 'Type what happened', c1s: 'In your own words, without speaking',
       c2t: 'I need help now', c2s: 'Being threatened, or money debited — this first',
       c3t: 'Prepare a complaint', c3s: 'Fill a private worksheet; you submit it yourself',
       privacyNote: 'No account. The badge above shows whether Gemini is live or you are on Offline help. When Gemini is live, your typed account goes to the server and Gemini so it can be understood; offline, everything stays on this device. Never write an OTP, PIN or password.',
@@ -460,6 +480,7 @@
   var mode = 'offline_deterministic'; /* badge shows the REAL mode, always */
   var geminiRecap = null, geminiQuestion = null, geminiHint = '';
   var revision = 0, voiceMode = false, voiceFails = 0, voiceAskedMore = false;
+  var callActive = false, callMuted = false, callTimerId = null, callSecs = 0, callConnectId = null;
 
   function setMode(m) {
     mode = m === 'gemini_live' ? 'gemini_live' : 'offline_deterministic';
@@ -485,7 +506,7 @@
   function applyLang() {
     if (typeof resetArmed !== 'undefined' && resetArmed) disarmReset();
     document.documentElement.lang = lang;
-    document.title = lang === 'hi' ? 'कवच Kavach — आराम से बताइए, क्या हुआ?' : 'Kavach — Take your time. What happened?';
+    document.title = lang === 'hi' ? 'कवच Kavach — Kavach se baat kijiye · Calling agent' : 'Kavach — Talk to Kavach · Calling agent';
     $('brandSub').textContent = t().brandSub;
     $('langHi').classList.toggle('is-on', lang === 'hi');
     $('langEn').classList.toggle('is-on', lang === 'en');
@@ -520,10 +541,10 @@
   $('langEn').addEventListener('click', function () { lang = 'en'; applyLang(); });
 
   /* ---------- screens ---------- */
-  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4 };
+  var STEP_OF = { home: 1, call: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4 };
   function show(name) {
     document.body.setAttribute('data-screen', name);
-    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide'].forEach(function (s) {
+    ['home', 'call', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
     var step = STEP_OF[name];
@@ -551,12 +572,7 @@
   $('homeStory').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); homeSend(); }
   });
-  $('homeMic').addEventListener('click', function () {
-    show('story');
-    if (!$('voiceBtn').hidden) $('voiceBtn').click();
-    else if (!$('micBtn').hidden) $('micBtn').click();
-    else $('storyText').focus();
-  });
+  $('homeMic').addEventListener('click', function () { startCall(); });
   $('goEmergency').addEventListener('click', function () { openEmergency(null, 'home'); });
   $('goWorksheet').addEventListener('click', function () { startGuided(); });
   $('goFileCheck').addEventListener('click', function () { show('filecheck'); });
@@ -613,18 +629,24 @@
     if (window.speechSynthesis) speechSynthesis.cancel(); /* barge-in */
     recog = new SR();
     recog.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-    recog.interimResults = false;
+    recog.interimResults = true;
     var got = false;
-    recog.onstart = function () { listening = true; $('micStatus').textContent = t().micListening; };
+    recog.onstart = function () {
+      listening = true; $('micStatus').textContent = t().micListening;
+      if (callActive && !callMuted) setCallState('listening');
+    };
     recog.onresult = function (e) {
+      var last = e.results[e.results.length - 1];
+      if (callActive) setCapYou(last[0].transcript);
+      if (!last.isFinal) return;
       got = true; voiceFails = 0;
       $('micStatus').textContent = '';
-      onSaid(e.results[0][0].transcript);
+      onSaid(last[0].transcript);
     };
     recog.onerror = function () { voiceFail(); };
     recog.onend = function () {
       listening = false;
-      if (!got && voiceMode) voiceFail(); /* silence is never treated as "no" */
+      if (!got && voiceMode && !callMuted) voiceFail(); /* silence is never treated as "no" */
     };
     try { recog.start(); } catch (e) { voiceFail(); }
   }
@@ -637,6 +659,9 @@
       speak(t().voiceMore, function () {
         if (voiceMode) listenOnce(voiceSaid);
       });
+    } else if (callActive) {
+      $('micStatus').textContent = t().voiceFail;
+      callFallback(t().callNoMic);
     } else {
       $('micStatus').textContent = t().voiceFail; /* offer text/buttons */
       stopVoice(); $('storyText').focus();
@@ -669,13 +694,93 @@
     try { recog.start(); } catch (e) { $('micStatus').textContent = t().micError; }
   });
   function speak(text, onDone) {
+    if (callActive) { setCapKavach(text); setCallState('speaking'); }
     if (!window.speechSynthesis) { if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'; u.rate = 0.95;
-    if (onDone) { u.onend = onDone; u.onerror = onDone; }
+    u.onend = u.onerror = function () { if (onDone) onDone(); };
     speechSynthesis.speak(u);
   }
+
+  /* ---------- CALL screen: end-to-end calling agent (browser voice) ---------- */
+  function setCallState(s) {
+    var scr = $('screen-call'); if (!scr) return;
+    scr.setAttribute('data-call-state', s);
+    var label = { connecting: t().callConnecting, listening: t().callListening,
+      speaking: t().callSpeaking, muted: t().callMuted, ended: t().callEnded }[s];
+    if (label) $('callStatus').textContent = label;
+  }
+  function setCapKavach(text) { $('capKavach').textContent = text; }
+  function setCapYou(text) { $('capYouWrap').hidden = false; $('capYou').textContent = text; }
+  function callFallback(msg) {
+    var f = $('callFallback'); f.hidden = false; f.textContent = msg;
+    setCallState('muted');
+  }
+  function fmtTimer(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function startCall() {
+    callActive = true; callMuted = false; voiceMode = true;
+    voiceFails = 0; voiceAskedMore = false; callSecs = 0;
+    $('callTimer').textContent = '00:00';
+    $('callFallback').hidden = true; $('callPlan').hidden = true;
+    $('capYouWrap').hidden = true; $('capYou').textContent = '';
+    $('callMute').classList.remove('is-on');
+    $('callMute').setAttribute('aria-pressed', 'false');
+    setCapKavach(t().voiceGreeting);
+    setCallState('connecting');
+    show('call');
+    if (callTimerId) clearInterval(callTimerId);
+    callTimerId = setInterval(function () {
+      callSecs++; $('callTimer').textContent = fmtTimer(callSecs);
+    }, 1000);
+    if (callConnectId) clearTimeout(callConnectId);
+    callConnectId = setTimeout(function () {
+      if (!callActive) return;
+      if (!SR) { callFallback(t().callNoMic); return; }
+      speak(t().voiceGreeting, function () {
+        if (callActive && !callMuted) listenOnce(voiceSaid);
+      });
+    }, 900);
+  }
+  function endCall(goTo) {
+    callActive = false; callMuted = false;
+    if (callTimerId) { clearInterval(callTimerId); callTimerId = null; }
+    if (callConnectId) { clearTimeout(callConnectId); callConnectId = null; }
+    stopVoice();
+    setCallState('ended');
+    show(goTo || 'home');
+  }
+  function renderCallPlan() {
+    var box = $('callPlan'); box.textContent = ''; box.hidden = false;
+    var acts = C.actionsFor(state);
+    var first = acts.length ? ACTIONS[acts[0]][lang] : null;
+    box.appendChild(el('h3', null, t().callPlanT + (first ? ': ' + first.t : '')));
+    if (first) box.appendChild(el('p', null, t().why + ': ' + first.w));
+    var b = el('button', 'btn btn-primary btn-big', t().callSeeSteps);
+    b.type = 'button';
+    b.addEventListener('click', function () { endCall('recap'); renderRecap(false); });
+    box.appendChild(b);
+  }
+  $('startCall').addEventListener('click', startCall);
+  $('callEnd').addEventListener('click', function () { endCall('home'); });
+  $('callType').addEventListener('click', function () { endCall('story'); $('storyText').focus(); });
+  $('callBarge').addEventListener('click', function () {
+    if (!callActive) return;
+    if (window.speechSynthesis) speechSynthesis.cancel(); /* barge-in */
+    if (SR && !callMuted) listenOnce(voiceSaid);
+  });
+  $('callMute').addEventListener('click', function () {
+    callMuted = !callMuted;
+    $('callMute').classList.toggle('is-on', callMuted);
+    $('callMute').setAttribute('aria-pressed', String(callMuted));
+    if (callMuted) {
+      if (recog && listening) { try { recog.stop(); } catch (e) {} }
+      setCallState('muted');
+    } else if (callActive && SR) listenOnce(voiceSaid);
+  });
   $('readRecap').addEventListener('click', function () { speak($('recapText').textContent); });
   $('readAction').addEventListener('click', function () {
     var a = ACTIONS[plan[planIndex]][lang];
@@ -685,8 +790,25 @@
   /* ---------- story -> triage ---------- */
   function finishStory() {
     questionsLeft = C.clarifyingQuestions(state);
-    if (C.isEmergency(state)) { openEmergency(state, 'recap'); return; }
-    renderRecap(true); show('recap');
+    if (C.isEmergency(state)) {
+      if (callActive) {
+        renderRecap(true); renderCallPlan();
+        var emLine = state.money_lost === 'yes' ? t().emMoney
+          : state.ongoing_threat === 'yes' ? t().emCoercion : t().emGeneral;
+        speak(emLine);
+        return;
+      }
+      openEmergency(state, 'recap'); return;
+    }
+    renderRecap(true);
+    if (callActive) {
+      renderCallPlan();
+      var sayCall = $('recapText').textContent;
+      if (!$('questionBox').hidden) sayCall += ' ' + $('questionText').textContent;
+      speak(sayCall);
+      return;
+    }
+    show('recap');
     if (voiceMode) {
       var say = $('recapText').textContent;
       if (!$('questionBox').hidden) say += ' ' + $('questionText').textContent;
@@ -1595,6 +1717,7 @@
       return;
     }
     disarmReset();
+    if (callActive) endCall('home');
     stopVoice(); revision++;
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     state = null; approved = false; plan = []; planIndex = 0; planStatus = {}; questionsLeft = [];

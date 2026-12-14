@@ -5,10 +5,11 @@
 **Builder:** Vikram Kumar Shukla (solo)
 **Deadline:** 17 Dec 2026, 11:59 PM IST · Top-10 live pitch 20 Dec 2026
 
-**One-liner:** Kavach lets a frightened person tell their cyber-fraud story in
-Hindi, Hinglish or English — by voice or text — reflects it back for correction,
-and gives one safe step at a time, starting with 1930 when money or coercion
-is involved.
+**One-liner:** Kavach is an end-to-end calling agent for cyber fraud: a
+frightened person taps **Call शुरू करें**, tells their story by voice in
+Hindi, Hinglish or English, hears it reflected back for correction, and gets
+one safe step at a time — starting with 1930 when money or coercion is
+involved — ending in a guided complaint proforma.
 
 **Links:**
 - Live app: **https://kavach-voice.onrender.com** — deployed and verified
@@ -22,9 +23,14 @@ is involved.
 
 ## Description (paste-ready)
 
-Most cyber-fraud help starts by asking the victim to pick a category. Kavach
-starts with one question — “आराम से बताइए, क्या हुआ?” — and listens. The person
-speaks or types in Hindi, Hinglish or English; no account, no upload, no OTP
+Most cyber-fraud help starts by asking the victim to pick a category, or
+drops them into a chatbot. Kavach is call-first: one huge **Call शुरू करें**
+button under a pulsing Kavach orb opens a call screen — connecting state,
+timer, waveform, live captions, mute, रोकें barge-in, red End Call — and
+Kavach asks “आराम से बताइए, क्या हुआ?” and listens. The same agent runs on
+Dograh for phone-style voice; the web demo is honestly labelled a browser
+call (real phone number coming soon, no PSTN claim). The person speaks (or
+types, secondary) in Hindi, Hinglish or English; no account, no upload, no OTP
 ever requested. Gemini 2.5 Flash understands the account and proposes a
 two-sentence recap plus structured case fields (file received/opened/installed,
 account misuse, money lost, ongoing threat, credential exposure). Deterministic
@@ -39,7 +45,7 @@ website guide in Hindi/English (preparation + 11 registration steps + 8 after-st
 and hands off to cybercrime.gov.in, where the user files it themselves.
 An n8n workflow can generate the same proforma, only on explicit consent. If Gemini or the network is unavailable, a deterministic
 Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 86 automated tests pass; all demo data
+“Offline मदद” instead of “Gemini live”. 92 automated tests pass; all demo data
 is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## What is live vs prepared (honest labels)
@@ -144,7 +150,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-86 automated tests cover the PRD cases, negations, paraphrases, corrections
+92 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the
