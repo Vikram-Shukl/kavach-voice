@@ -515,3 +515,32 @@ body:not([data-screen="home"]) .main-col{padding-bottom:152px}
   .suggest-grid{margin-top:22px}
   .suggest{min-height:104px;gap:10px}
 }
+
+/* ===== Short-viewport fix (14 Dec, live 1920x755 overlap) =====
+   The fixed composer dock (pill + two small-print lines) sits above the
+   emergency strip; at short heights the greeting + suggestion cards ran
+   underneath it. Compress the home column at short heights, reserve
+   enough bottom padding to scroll fully clear of the dock, and let the
+   sidebar scroll with its footer pinned. */
+.sidebar{overflow-y:auto;scrollbar-width:thin}
+.side-foot{position:sticky;bottom:0;background:var(--surface);
+  padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+.dock-honest{max-width:54em}
+body[data-screen="home"] .main-col{padding-bottom:312px}
+@media (max-height:840px) and (min-width:901px){
+  .wrap{padding-top:10px}
+  .greeting{padding-top:16px}
+  .greet-1{font-size:46px}
+  .greet-2{font-size:34px}
+  .greet-sub{margin-top:12px;font-size:16.5px}
+  .suggest-grid{margin-top:26px}
+  .suggest{min-height:118px;padding:16px;gap:12px}
+  .side-brand{padding-bottom:10px}
+  .new-call{min-height:52px;margin-bottom:12px;padding:10px 22px}
+  .side-item{min-height:48px;padding:9px 18px}
+  .side-foot{padding-top:12px;gap:10px}
+}
+@media (max-width:900px){
+  body[data-screen="home"] .main-col{padding-bottom:336px}
+  .suggest{min-height:96px}
+}

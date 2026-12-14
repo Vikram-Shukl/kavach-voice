@@ -41,3 +41,11 @@ test('Hinglish install ho gayi is installed, not received', () => {
   assert.equal(s.file_action, 'installed');
   assert.ok(C.actionsFor(s).includes('isolate_device'));
 });
+
+test('short viewport: dock cannot overlap suggestion cards', () => {
+  assert.ok(css.includes('@media (max-height:840px)'), 'short-height compression exists');
+  assert.ok(css.includes('body[data-screen="home"] .main-col{padding-bottom:312px}'),
+    'main column reserves dock clearance');
+  assert.ok(css.includes('.sidebar{overflow-y:auto'), 'sidebar scrolls at short heights');
+  assert.ok(css.includes('.side-foot{position:sticky'), 'sidebar footer pinned visible');
+});
