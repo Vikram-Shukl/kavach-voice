@@ -43,7 +43,7 @@
   <section id="screen-home" class="screen is-on" aria-labelledby="homeTitle">
     <p class="kicker" data-i18n="kicker">घबराइए मत · एक-एक कदम</p>
     <h1 id="homeTitle" class="hero" data-i18n="hero">आराम से बताइए,<br><em>क्या हुआ?</em></h1>
-    <p class="lede" data-i18n="lede">मैं कवच का AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।</p>
+    <p class="lede" data-i18n="lede">मैं कवच की AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।</p>
 
     <div class="choices">
       <button type="button" class="choice choice-main" id="goStory">
@@ -208,6 +208,11 @@
     <h2 id="wsTitle" class="h2" data-i18n="wsTitle">शिकायत की तैयारी वाली शीट</h2>
     <p class="lede" data-i18n="wsLede">यह आपकी निजी तैयारी है — शिकायत नहीं। कुछ भी अपने आप जमा नहीं होगा। जो पक्का नहीं, वह खाली छोड़ दें।</p>
     <p class="warn-box" data-i18n="wsWarn">इसमें OTP, PIN, पासवर्ड या पूरा खाता नंबर कभी न लिखें।</p>
+    <div class="row-gap">
+      <button type="button" class="btn btn-primary btn-big" id="wsGuided" data-i18n="wsGuided">सवाल-जवाब से भरें</button>
+      <button type="button" class="btn btn-secondary btn-big" id="wsProforma" data-i18n="wsProforma">Proforma देखें</button>
+    </div>
+    <p class="small-note" data-i18n="wsGuidedNote">सवाल-जवाब में कवच एक-एक सवाल पूछेगा और अंत में पोर्टल के क्रम में तैयार proforma देगा।</p>
 
     <form id="wsForm" novalidate>
       <fieldset>
@@ -288,6 +293,62 @@
       </div>
     </form>
     <button type="button" class="btn btn-link" data-back="after" data-i18n="back">← वापस</button>
+  </section>
+
+  <!-- GUIDED COMPLAINT: one question per screen -->
+  <section id="screen-guided" class="screen" aria-labelledby="guidedTitle">
+    <p class="kicker"><span class="mono">04</span> · <span data-i18n="guidedKicker">शिकायत के सवाल</span> · <span id="guidedProgress"></span></p>
+    <div class="guided-bar" aria-hidden="true"><div id="guidedBarFill"></div></div>
+    <h2 id="guidedTitle" class="h2"></h2>
+    <p class="lede" id="guidedHint"></p>
+    <div id="guidedInput"></div>
+    <p class="mic-status" id="guidedStatus" role="status"></p>
+    <button type="button" class="btn btn-primary btn-big" id="guidedNext" data-i18n="guidedNext">आगे →</button>
+    <div class="row-gap">
+      <button type="button" class="btn btn-secondary btn-big" id="guidedSkip" data-i18n="guidedSkip">पता नहीं / छोड़ें</button>
+      <button type="button" class="btn btn-link" id="guidedBack" data-i18n="guidedBack">← पिछला सवाल</button>
+    </div>
+    <p class="small-note" data-i18n="guidedPrivacy">OTP, PIN, पासवर्ड या पहचान पत्र यहाँ कभी नहीं माँगा जाएगा। जवाब इसी डिवाइस पर रहते हैं, जब तक आप खुद n8n वाला बटन न दबाएँ।</p>
+  </section>
+
+  <!-- PROFORMA: field-by-field, copy-ready, NOT SUBMITTED -->
+  <section id="screen-proforma" class="screen" aria-labelledby="proformaTitle">
+    <p class="kicker"><span class="mono">04</span> · <span data-i18n="proformaKicker">तैयार proforma</span></p>
+    <h2 id="proformaTitle" class="h2" data-i18n="proformaTitle">पोर्टल के क्रम में आपका proforma</h2>
+    <p class="warn-box" id="proformaStamp">NOT SUBMITTED / जमा नहीं हुई</p>
+    <p class="lede" data-i18n="proformaLede">हर खाना पोर्टल के उसी क्रम में है। Copy दबाकर पोर्टल के उसी खाने में paste करें। खाली खाना मतलब जानकारी नहीं है — कुछ बनाया नहीं गया है।</p>
+    <p class="small-note" id="proformaSource"></p>
+    <div id="proformaFields"></div>
+
+    <h3 class="h3" data-i18n="narrativeEditT">विवरण बदलना है?</h3>
+    <label class="full"><span data-i18n="fNarrative">शिकायत का विवरण (अपने शब्दों में)</span>
+      <textarea id="proformaNarrative" rows="6"></textarea></label>
+    <p class="small-note" id="proformaNarrativeHint"></p>
+    <button type="button" class="btn btn-secondary" id="proformaNarrativeApply" data-i18n="narrativeApply">बदला विवरण proforma में डालें</button>
+
+    <h3 class="h3" data-i18n="checklistT">दस्तावेज़ और सबूत की सूची</h3>
+    <ul id="proformaChecklist" class="check-list"></ul>
+
+    <h3 class="h3" data-i18n="portalStepsT">cybercrime.gov.in पर भरने का पूरा तरीका</h3>
+    <ol id="proformaSteps" class="plan-list"></ol>
+    <p class="small-note" id="proformaSuspectNote"></p>
+    <a class="btn btn-secondary btn-big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-i18n="handoffBtn">cybercrime.gov.in खोलें ↗</a>
+
+    <label class="review-check">
+      <input type="checkbox" id="proformaReview">
+      <span data-i18n="wsReview">मैंने सब जाँच लिया है। यह सिर्फ़ तैयारी है, शिकायत जमा नहीं हुई है।</span>
+    </label>
+    <div class="row-gap">
+      <button type="button" class="btn btn-primary btn-big" id="proformaDownload" data-i18n="proformaDownload">Proforma डाउनलोड करें (TXT)</button>
+      <button type="button" class="btn btn-secondary btn-big" id="proformaPrint" data-i18n="wsPrint">प्रिंट / PDF बनाएँ</button>
+    </div>
+    <div class="handoff">
+      <h3 class="h3" data-i18n="n8nT">n8n से proforma बनाना है?</h3>
+      <p data-i18n="n8nS">यह वैकल्पिक है। बटन दबाने पर ही आपके जवाब सर्वर के ज़रिए n8n workflow को जाएँगे, वहाँ कुछ सहेजा नहीं जाएगा। न दबाएँ तो सब इसी डिवाइस पर रहेगा।</p>
+      <button type="button" class="btn btn-secondary btn-big" id="n8nBtn" data-i18n="n8nBtn">n8n से proforma बनाओ</button>
+      <p class="mic-status" id="n8nStatus" role="status"></p>
+    </div>
+    <button type="button" class="btn btn-link" data-back="worksheet" data-i18n="backWorksheet">← वर्कशीट पर वापस</button>
   </section>
 
   <div class="reset-row">

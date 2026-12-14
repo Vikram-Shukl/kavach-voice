@@ -12,7 +12,7 @@ Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.ht
 Hindi-first cyber first aid for India. A worried person tells what happened in
 their own words — Hindi, Hinglish or English — and Kavach reflects it back,
 lets them correct it, gives **one safe step at a time**, and helps prepare a
-private complaint worksheet. It never submits anything, never calls anyone,
+guided complaint proforma for cybercrime.gov.in. It never submits anything, never calls anyone,
 and is not a bank, police or government service.
 
 **Home screen = one question:** “आराम से बताइए, क्या हुआ?” and three big
@@ -46,6 +46,9 @@ python server.py
   instruction; structured JSON validated against a strict allowlist, secrets
   scrubbed, rate/size limited, story never logged. No key / failure →
   labelled `offline_deterministic` and the frontend uses `core.js`.
+- `POST /api/complaint-proforma` guided answers → NCRP-order proforma
+  (local by default; forwards to `N8N_WEBHOOK_URL` only with explicit
+  user consent `consent_n8n: true`, labelled source, local fallback).
 - `POST /api/propose_case` accepts **exactly** `file_action`,
   `account_misuse`, `money_lost`; extra fields rejected;
   `review_required: true` always. `prepare_alert` only opens a review.
@@ -65,8 +68,8 @@ the demo and check the badge reads **Gemini live**.
 ```bat
 node --test "tests/*.test.js"
 ```
-41 tests: 21 Node triage/correction tests + 20 Python tests
-(10 converse-validation + 10 Dograh webhook;
+52 tests: 25 Node tests + 27 Python tests
+(converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
 ## How it works
@@ -76,7 +79,9 @@ node --test "tests/*.test.js"
 | `index.html` | Semantic screens; emergency 1930 ticket always visible, even with JS off |
 | `styles.css` | Warm ivory paper, deep green ink, marigold accent, red only for emergency; ruled grid, numbered index labels |
 | `core.js` | Deterministic Hindi/Hinglish/English triage engine (UMD — same code in browser and Node tests) |
-| `app.js` | UI flow, full Hindi/English, one action at a time, worksheet, family review |
+| `app.js` | UI flow, full Hindi/English, one action at a time, guided complaint + proforma, worksheet, family review |
+| `complaint.py` | Pure proforma logic: validation (secrets rejected), narrative, NCRP-order fields, checklist, portal steps |
+| `n8n/` | Importable n8n workflow (live on build VM, id `GTlqvyylS8QVp5P0`) + guide; consent-only, no storage by default |
 | `server.py` | FastAPI: `/health`, `/api/converse`, allowlisted tools, static allowlist |
 | `converse.py` | Pure Gemini-brain logic: payload, validation, secret scrubbing, offline labelling |
 | `deck.html` | 8-slide pitch deck, printable, speaker notes |
@@ -109,12 +114,18 @@ malicious instruction inside a story is inert.
   connector with fictional stories (correct recap + enums, ~3s). On Render it
   activates when Vikram pastes `GEMINI_API_KEY`; until then the badge reads
   **Offline मदद** and nothing pretends otherwise.
-- **Dograh Cloud agent:** created 13 Dec 2026, Hindi voice “Arushi”,
-  **Test Chat verified** (wedding-card recap + correction question;
-  “bank mein 500 kate” → first-sentence 1930 + bank escalation).
-  **Test Audio not yet verified** (mic test pending), agent is an
-  unpublished draft on Dograh's default LLM stack (Gemini BYOK key not
-  entered), and no phone number is attached. See `dograh/README.md`.
+- **Dograh Cloud agent:** created 13 Dec 2026, voice now **Anika**
+  (Hindi female, feminine grammar). **Test Chat verified**; **audible
+  two-way Test Audio verified on Vikram's phone browser 14 Dec**
+  (desktop Chrome produced no audible TTS). Multilanguage verified:
+  English recap, Hinglish 1930 escalation. Agent is an unpublished draft
+  on Dograh's default LLM stack (Gemini BYOK key not entered), credits
+  471 left, no phone number attached. See `dograh/README.md`.
+- **Guided complaint + n8n:** one-question flow → portal-order proforma
+  (Copy per field, checklist, 10-step filing guide, NOT SUBMITTED).
+  n8n workflow live on the build VM (VM-local; consent-only forwarding,
+  execution-data saving off, optional Sheets/Gmail nodes disabled).
+  See `n8n/README.md`.
 - **Not wired:** real phone line / Gemini Live audio, local Vosk,
   ClamAV, Firestore/FCM pairing. No number bought, no call simulated.
 - Local Vosk speech, ClamAV file scan, Firestore/FCM family pairing — the

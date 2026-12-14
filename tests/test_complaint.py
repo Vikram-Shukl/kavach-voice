@@ -1,0 +1,100 @@
+"""Guided complaint proforma: validation, narrative, n8n JSON structure."""
+import json
+import unittest
+from pathlib import Path
+
+import complaint
+
+ROOT = Path(__file__).parent.parent
+FICTIONAL = {
+    "what_happened": "Shaadi card file aaya, app dal liya, paise maange gaye",
+    "incident_date": "2026-12-13", "incident_time": "10:30",
+    "channel": "whatsapp", "category": "financial",
+    "suspect_number": "9000000000", "money_lost": "yes",
+    "transactions": [{"bank": "Test Bank", "method": "UPI",
+                      "ref": "123456789012", "date": "2026-12-13",
+                      "amount": "500"}],
+    "evidence": ["screenshot", "sms"], "reporter_name": "Test User",
+    "relation": "self", "contact_mobile": "9000000001",
+    "state": "Rajasthan", "district": "Udaipur", "language": "hi",
+}
+
+
+class TestComplaint(unittest.TestCase):
+    def test_valid_answers_build_proforma(self):
+        a, errors = complaint.validate_answers(FICTIONAL)
+        self.assertEqual(errors, [])
+        p = complaint.build_proforma(a, "hi")
+        self.assertIn("NOT SUBMITTED", p["stamp"])
+        self.assertTrue(p["narrative_ok"], p["narrative_chars"])
+        keys = [f["key"] for f in p["fields"]]
+        self.assertLess(keys.index("incident_date"), keys.index("suspect_number"))
+        total = [f for f in p["fields"] if f["key"] == "total"][0]
+        self.assertEqual(total["value"], "500")
+        self.assertEqual(len(p["portal_steps"]), 10)
+        self.assertTrue(any("5 MB" in c["en"] for c in p["checklist"]))
+        self.assertTrue(any("10 MB" in c["en"] for c in p["checklist"]))
+
+    def test_secrets_rejected(self):
+        for key in ("otp", "pin", "password", "aadhaar_number",
+                    "account_number", "cvv"):
+            a, errors = complaint.validate_answers({key: "123456"})
+            self.assertIsNone(a, key)
+            self.assertTrue(any("secret field rejected" in e for e in errors), key)
+        a, errors = complaint.validate_answers(
+            {"transactions": [{"bank": "X", "otp": "1"}]})
+        self.assertIsNone(a)
+
+    def test_extra_and_invalid_rejected(self):
+        a, errors = complaint.validate_answers({"shoe_size": "9"})
+        self.assertIsNone(a)
+        a, errors = complaint.validate_answers({"channel": "pigeon"})
+        self.assertIsNone(a)
+
+    def test_empty_stays_empty_nothing_invented(self):
+        a, errors = complaint.validate_answers({"money_lost": "no"})
+        self.assertEqual(errors, [])
+        p = complaint.build_proforma(a, "en")
+        vals = {f["key"]: f["value"] for f in p["fields"]}
+        self.assertEqual(vals["suspect_number"], "")
+        self.assertEqual(vals["reporter_name"], "")
+        self.assertIn("No money was lost", p["narrative"])
+
+    def test_narrative_portal_safe_and_mismatch(self):
+        payload = dict(FICTIONAL, what_happened="Test # $ @ ^ * ` ' ~ | ! chars",
+                       verified_total="700")
+        a, errors = complaint.validate_answers(payload)
+        self.assertEqual(errors, [])
+        p = complaint.build_proforma(a, "hi")
+        for ch in "#$@^*`'~|!":
+            self.assertNotIn(ch, p["narrative_portal_safe"])
+        self.assertTrue(p["total_mismatch"])
+
+    def test_proforma_text_stamped(self):
+        a, _ = complaint.validate_answers(FICTIONAL)
+        text = complaint.proforma_text(complaint.build_proforma(a, "hi"), "hi")
+        self.assertIn("NOT SUBMITTED", text)
+        self.assertIn("cybercrime.gov.in", text)
+        self.assertIn("Report Suspect", text)
+
+    def test_n8n_workflow_structure(self):
+        wf = json.loads((ROOT / "n8n" / "kavach-complaint.json").read_text())
+        names = [n["name"] for n in wf["nodes"]]
+        self.assertIn("Webhook - Kavach Complaint", names)
+        self.assertIn("Code - Validate and Build Proforma", names)
+        self.assertIn("Respond to Webhook", names)
+        hook = [n for n in wf["nodes"] if n["name"].startswith("Webhook")][0]
+        self.assertEqual(hook["parameters"]["path"], "kavach-complaint")
+        self.assertEqual(hook["parameters"]["httpMethod"], "POST")
+        for n in wf["nodes"]:
+            if "DISABLED" in n["name"]:
+                self.assertTrue(n.get("disabled"), n["name"])
+        self.assertEqual(wf["settings"]["saveDataSuccessExecution"], "none")
+        self.assertEqual(wf["settings"]["saveDataErrorExecution"], "none")
+        code = [n for n in wf["nodes"] if n["name"].startswith("Code")][0]
+        self.assertIn("validateComplaint", code["parameters"]["jsCode"])
+        self.assertIn("buildProforma", code["parameters"]["jsCode"])
+
+
+if __name__ == "__main__":
+    unittest.main()

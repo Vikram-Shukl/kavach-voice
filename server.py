@@ -12,12 +12,15 @@ local VM from GEMINI_CONNECTOR=1 (Secure Vault surrogate helper). Nothing
 here submits a complaint, calls a bank, or logs story text.
 Run: pip install -r requirements.txt && python server.py
 """
+import json
 import os
+import urllib.request
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 
+import complaint
 import converse
 
 ROOT = Path(__file__).parent
@@ -36,7 +39,8 @@ def health() -> dict:
     configured = converse.gemini_configured()
     return {"ok": True, "gemini_configured": configured,
             "mode": "gemini_live" if configured else "offline_deterministic",
-            "model": converse.MODEL if configured else None}
+            "model": converse.MODEL if configured else None,
+            "n8n_configured": bool(os.getenv("N8N_WEBHOOK_URL"))}
 
 
 @app.post("/api/converse")
@@ -93,6 +97,43 @@ async def propose_case(request: Request) -> JSONResponse:
               "credential_exposure": "unknown"}
     return JSONResponse({"ok": True, "actions": converse.actions_for(result),
                          "review_required": True})
+
+
+@app.post("/api/complaint-proforma")
+async def complaint_proforma(request: Request) -> JSONResponse:
+    """Guided answers -> NCRP-order proforma. Local by default; forwards to
+    n8n only when N8N_WEBHOOK_URL is set AND the user explicitly consented
+    (consent_n8n=true from the labelled UI button). Nothing is stored."""
+    if int(request.headers.get("content-length") or 0) > 32768:
+        return JSONResponse({"ok": False, "errors": ["payload too large"]},
+                            status_code=413)
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"ok": False, "errors": ["invalid JSON"]},
+                            status_code=400)
+    answers, errors = complaint.validate_answers(payload)
+    if errors:
+        return JSONResponse({"ok": False, "errors": errors}, status_code=422)
+    lang = answers.get("language") or "hi"
+    local = complaint.build_proforma(answers, lang)
+    webhook = os.getenv("N8N_WEBHOOK_URL")
+    if webhook and answers.get("consent_n8n"):
+        try:
+            body = json.dumps({k: v for k, v in answers.items()
+                               if k != "consent_n8n"}).encode()
+            req = urllib.request.Request(
+                webhook, data=body, method="POST",
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                out = json.loads(resp.read().decode())
+            proforma = out.get("proforma") if isinstance(out, dict) else None
+            if isinstance(proforma, dict) and proforma.get("fields"):
+                return JSONResponse({"ok": True, "source": "n8n",
+                                     "proforma": proforma})
+        except Exception:
+            pass  # labelled local fallback below; never fake n8n success
+    return JSONResponse({"ok": True, "source": "local", "proforma": local})
 
 
 @app.post("/api/prepare_alert")

@@ -12,7 +12,7 @@
       step1: 'बताएँ', step2: 'जाँचें', step3: 'एक कदम', step4: 'शिकायत',
       kicker: 'घबराइए मत · एक-एक कदम',
       hero1: 'आराम से बताइए,', hero2: 'क्या हुआ?',
-      lede: 'मैं कवच का AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।',
+      lede: 'मैं कवच की AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आपको यह जानने की ज़रूरत नहीं कि यह किस तरह का फ्रॉड है — बस अपनी बात कहिए।',
       c1t: 'अपनी बात बताएँ', c1s: 'लिखकर या बोलकर, अपने शब्दों में',
       c2t: 'अभी मदद चाहिए', c2s: 'धमकी मिल रही है या पैसे कटे हैं — पहले यह',
       c3t: 'शिकायत तैयार करें', c3s: 'निजी वर्कशीट भरें, जमा आप खुद करेंगे',
@@ -24,7 +24,7 @@
       micBtn: 'बोलकर लिखें',
       voiceBtn: 'बात करके बताएँ', stopVoice: 'रोकें',
       voiceNote: 'यह ब्राउज़र में आवाज़ से बातचीत है, फ़ोन कॉल नहीं। आवाज़ ब्राउज़र की सेवा से क्लाउड पर जा सकती है। रोकने के लिए “रोकें” दबाएँ।',
-      voiceGreeting: 'नमस्ते, मैं कवच का AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आराम से बताइए, क्या हुआ?',
+      voiceGreeting: 'नमस्ते, मैं कवच की AI सहायक हूँ। OTP, PIN या पासवर्ड मत बताइए। आराम से बताइए, क्या हुआ?',
       voiceMore: 'और कुछ बताना चाहते हैं?',
       voiceFail: 'आवाज़ ठीक से सुनाई नहीं दी। कोई बात नहीं — लिखकर बताइए, या नीचे के बटन इस्तेमाल कीजिए।',
       modeLive: 'Gemini live', modeOffline: 'Offline मदद',
@@ -115,7 +115,29 @@
         'WhatsApp नहीं खुल रहा।'
       ],
       exportHead: 'कवच — शिकायत तैयारी शीट (जमा नहीं हुई / NOT SUBMITTED)',
-      exportNote: 'यह निजी तैयारी है। असली शिकायत cybercrime.gov.in पर खुद जमा करें।'
+      exportNote: 'यह निजी तैयारी है। असली शिकायत cybercrime.gov.in पर खुद जमा करें।',
+      guidedKicker: 'शिकायत के सवाल', guidedNext: 'आगे →', guidedSkip: 'पता नहीं / छोड़ें',
+      guidedBack: '← पिछला सवाल',
+      guidedPrivacy: 'OTP, PIN, पासवर्ड या पहचान पत्र यहाँ कभी नहीं माँगा जाएगा। जवाब इसी डिवाइस पर रहते हैं, जब तक आप खुद n8n वाला बटन न दबाएँ।',
+      guidedProgress: function (a, b) { return 'सवाल ' + a + ' / ' + b; },
+      wsGuided: 'सवाल-जवाब से भरें', wsProforma: 'Proforma देखें',
+      wsGuidedNote: 'सवाल-जवाब में कवच एक-एक सवाल पूछेगा और अंत में पोर्टल के क्रम में तैयार proforma देगा।',
+      proformaKicker: 'तैयार proforma', proformaTitle: 'पोर्टल के क्रम में आपका proforma',
+      proformaLede: 'हर खाना पोर्टल के उसी क्रम में है। Copy दबाकर पोर्टल के उसी खाने में paste करें। खाली खाना मतलब जानकारी नहीं है — कुछ बनाया नहीं गया है।',
+      copyBtn: 'Copy', copied: 'कॉपी हो गया', emptyField: '— खाली (पता नहीं)',
+      narrativeEditT: 'विवरण बदलना है?', narrativeApply: 'बदला विवरण proforma में डालें',
+      checklistT: 'दस्तावेज़ और सबूत की सूची',
+      portalStepsT: 'cybercrime.gov.in पर भरने का पूरा तरीका',
+      proformaDownload: 'Proforma डाउनलोड करें (TXT)',
+      n8nT: 'n8n से proforma बनाना है?',
+      n8nS: 'यह वैकल्पिक है। बटन दबाने पर ही आपके जवाब सर्वर के ज़रिए n8n workflow को जाएँगे, वहाँ कुछ सहेजा नहीं जाएगा। न दबाएँ तो सब इसी डिवाइस पर रहेगा।',
+      n8nBtn: 'n8n से proforma बनाओ',
+      n8nWorking: 'n8n को भेज रहे हैं…',
+      n8nOk: 'n8n से proforma बन गया। ऊपर वाला proforma उसी से आया है।',
+      n8nLocal: 'n8n उपलब्ध नहीं है, इसलिए proforma इसी डिवाइस पर बना है। कोई जानकारी बाहर नहीं गई।',
+      n8nConfirm: 'आपके जवाब सर्वर के ज़रिए n8n workflow को जाएँगे। वहाँ कुछ सहेजा नहीं जाएगा। भेजें?',
+      backWorksheet: '← वर्कशीट पर वापस',
+      stageLabel: function (n) { return 'चरण ' + n; }
     },
     en: {
       brandSub: 'Cyber first aid · Not a government service',
@@ -225,7 +247,29 @@
         'WhatsApp is not opening.'
       ],
       exportHead: 'Kavach — Complaint preparation worksheet (NOT SUBMITTED)',
-      exportNote: 'This is private preparation. File the real complaint yourself at cybercrime.gov.in.'
+      exportNote: 'This is private preparation. File the real complaint yourself at cybercrime.gov.in.',
+      guidedKicker: 'Complaint questions', guidedNext: 'Next →', guidedSkip: 'Not sure / Skip',
+      guidedBack: '← Previous question',
+      guidedPrivacy: 'OTP, PIN, password or ID will never be asked here. Answers stay on this device unless you yourself tap the n8n button.',
+      guidedProgress: function (a, b) { return 'Question ' + a + ' / ' + b; },
+      wsGuided: 'Fill by questions', wsProforma: 'See proforma',
+      wsGuidedNote: 'Kavach will ask one question at a time and give a ready proforma in portal order at the end.',
+      proformaKicker: 'Ready proforma', proformaTitle: 'Your proforma, in portal order',
+      proformaLede: 'Every field is in the portal\u2019s order. Tap Copy and paste into the same field on the portal. An empty field means the information is not known — nothing was invented.',
+      copyBtn: 'Copy', copied: 'Copied', emptyField: '— blank (not known)',
+      narrativeEditT: 'Want to change the narrative?', narrativeApply: 'Put edited narrative in proforma',
+      checklistT: 'Documents and evidence checklist',
+      portalStepsT: 'How to fill it on cybercrime.gov.in, step by step',
+      proformaDownload: 'Download proforma (TXT)',
+      n8nT: 'Make the proforma with n8n?',
+      n8nS: 'This is optional. Only when you tap the button do your answers go through the server to the n8n workflow, where nothing is stored. If you do not tap it, everything stays on this device.',
+      n8nBtn: 'Make proforma with n8n',
+      n8nWorking: 'Sending to n8n…',
+      n8nOk: 'Proforma made by n8n. The proforma above came from it.',
+      n8nLocal: 'n8n is not available, so the proforma was made on this device. Nothing was sent out.',
+      n8nConfirm: 'Your answers will go through the server to the n8n workflow. Nothing is stored there. Send?',
+      backWorksheet: '← Back to worksheet',
+      stageLabel: function (n) { return 'Stage ' + n; }
     }
   };
 
@@ -331,14 +375,19 @@
     updateNarrativeHint(); updateReconcile(); renderTxLabels();
     if (state) renderRecap(false);
     if (plan.length) renderAction();
+    if (guidedQueue.length && $('screen-guided').classList.contains('is-on')) renderGuided();
+    if (currentProforma && $('screen-proforma').classList.contains('is-on') && guidedAnswers) {
+      var v = C.validateComplaint(guidedAnswers);
+      renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, lang));
+    }
   }
   $('langHi').addEventListener('click', function () { lang = 'hi'; applyLang(); });
   $('langEn').addEventListener('click', function () { lang = 'en'; applyLang(); });
 
   /* ---------- screens ---------- */
-  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4 };
+  var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4 };
   function show(name) {
-    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet'].forEach(function (s) {
+    ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
     var step = STEP_OF[name];
@@ -356,8 +405,8 @@
   });
   $('goStory').addEventListener('click', function () { show('story'); });
   $('goEmergency').addEventListener('click', function () { openEmergency(null, 'home'); });
-  $('goWorksheet').addEventListener('click', function () { show('worksheet'); });
-  $('afterWorksheet').addEventListener('click', function () { prefillWorksheet(); show('worksheet'); });
+  $('goWorksheet').addEventListener('click', function () { startGuided(); });
+  $('afterWorksheet').addEventListener('click', function () { prefillWorksheet(); startGuided(); });
   $('afterFamily').addEventListener('click', function () { show('family'); });
   $('afterAgain').addEventListener('click', resetAll);
 
@@ -774,12 +823,383 @@
     window.print();
   });
 
+  /* ---------- guided complaint: one question per screen ---------- */
+  var guidedAnswers = null, guidedQueue = [], guidedIndex = 0, currentProforma = null;
+  var GUIDED_Q = [
+    { key: 'what_happened', type: 'textarea',
+      hi: 'क्या हुआ था? अपने शब्दों में बताइए', en: 'What happened? Tell in your own words',
+      hintHi: 'जैसे किसी अपने को बताते हैं। OTP, PIN या पासवर्ड मत लिखिए।',
+      hintEn: 'Like telling someone you trust. Do not write OTP, PIN or password.' },
+    { key: 'incident_date', type: 'date',
+      hi: 'यह कब हुआ था? तारीख़ चुनिए', en: 'When did it happen? Pick the date',
+      hintHi: 'बैंक SMS या मैसेज की तारीख़ देखकर। पक्का न हो तो छोड़ दें।',
+      hintEn: 'Check the bank SMS or message date. Skip if unsure.' },
+    { key: 'incident_time', type: 'time',
+      hi: 'उस दिन लगभग किस समय हुआ?', en: 'At about what time that day?',
+      hintHi: 'समय IST में। अंदाज़ा भी चलेगा, पक्का न हो तो छोड़ दें।',
+      hintEn: 'Time in IST. Approximate is fine; skip if unsure.' },
+    { key: 'channel', type: 'select',
+      hi: 'यह कैसे हुआ? माध्यम चुनिए', en: 'How did it happen? Choose the channel',
+      options: [['call','फ़ोन कॉल','Phone call'],['whatsapp','WhatsApp','WhatsApp'],
+        ['sms','SMS','SMS'],['email','Email','Email'],['app','ऐप','App'],
+        ['social','सोशल मीडिया','Social media'],['website','वेबसाइट','Website'],['other','अन्य','Other']] },
+    { key: 'suspect_number', type: 'tel',
+      hi: 'सामने वाला नंबर क्या दिखा था?', en: 'What number was displayed?',
+      hintHi: 'जैसा दिखा वैसा ही लिखें। यह वैकल्पिक है।', hintEn: 'Write it as shown. This is optional.' },
+    { key: 'suspect_name', type: 'text',
+      hi: 'उसने अपना नाम क्या बताया था?', en: 'What name did they claim?',
+      hintHi: 'यह वैकल्पिक है।', hintEn: 'This is optional.' },
+    { key: 'suspect_url', type: 'text',
+      hi: 'कोई वेबसाइट या सोशल मीडिया नाम था?', en: 'Was there a website or social media handle?',
+      hintHi: 'लिंक खोलें नहीं, सिर्फ़ लिखें। यह वैकल्पिक है।',
+      hintEn: 'Do not open the link, only write it. This is optional.' },
+    { key: 'money_lost', type: 'select',
+      hi: 'क्या पैसे गए या कटे?', en: 'Was money lost or debited?',
+      hintHi: 'माँगी गई रकम और कटी हुई रकम अलग हैं।',
+      hintEn: 'Amount demanded and amount debited are different.',
+      options: [['yes','हाँ, पैसे गए','Yes, money was lost'],['no','नहीं, पैसे नहीं गए','No money lost'],
+        ['unknown','पता नहीं','Not sure']] },
+    { key: 'evidence', type: 'multi',
+      hi: 'आपके पास सबूत क्या-क्या है?', en: 'What evidence do you have?',
+      hintHi: 'जो है वही चुनें। सबूत यहाँ अपलोड नहीं होगा, सिर्फ़ सूची बनेगी।',
+      hintEn: 'Choose only what you have. Nothing is uploaded here; only a list is made.',
+      options: [['screenshot','स्क्रीनशॉट','Screenshot'],['bank_statement','बैंक स्टेटमेंट','Bank statement'],
+        ['chat','चैट','Chat'],['call_recording','कॉल रिकॉर्डिंग','Call recording'],
+        ['sms','बैंक SMS','Bank SMS'],['email_copy','Email','Email'],
+        ['receipt','रसीद','Receipt'],['url','वेबसाइट पता','Website address'],['other','अन्य','Other']] },
+    { key: 'relation', type: 'select',
+      hi: 'यह शिकायत किसके लिए है?', en: 'Who is this complaint for?',
+      options: [['self','मेरे लिए (स्वयं)','For myself'],['father','पिता के लिए','For my father'],
+        ['mother','माता के लिए','For my mother'],['family','परिवार के सदस्य के लिए','For a family member'],
+        ['other','किसी और के लिए','For someone else']] },
+    { key: 'reporter_name', type: 'text',
+      hi: 'शिकायत करने वाले का नाम क्या है?', en: 'Name of the person filing?',
+      hintHi: 'पोर्टल पर यही नाम जाएगा।', hintEn: 'This name goes on the portal.' },
+    { key: 'victim_name', type: 'text',
+      hi: 'जिसके साथ हुआ, उनका नाम?', en: 'Name of the person it happened to?',
+      hintHi: 'अगर आप ही हैं तो वही नाम फिर लिख दें या छोड़ दें।',
+      hintEn: 'If that is you, write the same name or skip.' },
+    { key: 'contact_mobile', type: 'tel',
+      hi: 'आपका संपर्क मोबाइल नंबर?', en: 'Your contact mobile number?',
+      hintHi: 'पोर्टल का OTP इसी नंबर पर आएगा। OTP किसी को न बताएँ।',
+      hintEn: 'The portal OTP will come to this number. Tell it to no one.' },
+    { key: 'state', type: 'text', hi: 'आप किस राज्य में हैं?', en: 'Which state are you in?' },
+    { key: 'district', type: 'text', hi: 'आपका ज़िला कौन सा है?', en: 'Which district?' },
+    { key: 'place', type: 'text', hi: 'जगह या शहर?', en: 'Place or city?' }
+  ];
+  var TX_Q = [
+    { key: 'tx_bank', type: 'text', hi: 'पैसे किस बैंक या वॉलेट से गए?', en: 'Which bank or wallet did the money go from?' },
+    { key: 'tx_amount', type: 'decimal', hi: 'कितनी रकम कटी या गई? (₹)', en: 'How much was debited or lost? (₹)',
+      hintHi: 'बैंक रिकॉर्ड देखकर लिखें।', hintEn: 'Write it from your bank record.' },
+    { key: 'tx_ref', type: 'text', hi: 'Transaction ID या UTR क्या है?', en: 'What is the Transaction ID or UTR?',
+      hintHi: 'आमतौर पर 12 अंकों का होता है। बैंक SMS या स्टेटमेंट में मिलेगा। न मिले तो छोड़ दें, कुछ जोड़कर न बनाएँ।',
+      hintEn: 'Usually 12 digits, in the bank SMS or statement. Skip if not found; never pad or invent it.' },
+    { key: 'tx_date', type: 'date', hi: 'लेन-देन की तारीख़?', en: 'Date of the transaction?' },
+    { key: 'tx_method', type: 'select', hi: 'पैसे कैसे गए?', en: 'How did the money go?',
+      options: [['UPI','UPI','UPI'],['card','कार्ड','Card'],['netbanking','नेट बैंकिंग','Net banking'],
+        ['wallet','वॉलेट','Wallet'],['other','अन्य','Other']] },
+    { key: 'tx_more', type: 'select', hi: 'कोई और लेन-देन भी हुआ था?', en: 'Was there another transaction?',
+      options: [['yes','हाँ, एक और है','Yes, one more'],['no','नहीं, बस यही','No, that is all']] }
+  ];
+  function startGuided() {
+    guidedAnswers = { transactions: [], evidence: [], language: lang };
+    if (state) {
+      guidedAnswers.what_happened = C.recap(state, lang);
+      if (state.money_lost) guidedAnswers.money_lost = state.money_lost;
+      if (state.account_misuse === 'yes' || state.file_action !== 'unknown') guidedAnswers.channel = 'whatsapp';
+      if (state.speaker_role === 'helper') guidedAnswers.relation = 'family';
+      if (state.speaker_role === 'self') guidedAnswers.relation = 'self';
+      guidedAnswers.category = state.money_lost === 'yes' ? 'financial'
+        : state.account_misuse === 'yes' ? 'account'
+        : state.file_action === 'received' ? 'attempt' : '';
+    }
+    guidedQueue = GUIDED_Q.slice(); guidedIndex = 0;
+    renderGuided(); show('guided');
+  }
+  function guidedTotal() { return guidedQueue.length; }
+  function renderGuided() {
+    var q = guidedQueue[guidedIndex];
+    if (!q) { finishGuided(); return; }
+    $('guidedProgress').textContent = t().guidedProgress(guidedIndex + 1, guidedTotal());
+    $('guidedBarFill').style.width = Math.round((guidedIndex + 1) / guidedTotal() * 100) + '%';
+    $('guidedTitle').textContent = q[lang];
+    $('guidedHint').textContent = (lang === 'hi' ? q.hintHi : q.hintEn) || '';
+    $('guidedStatus').textContent = '';
+    var box = $('guidedInput'); box.textContent = '';
+    var cur = guidedAnswers[q.key];
+    if (q.type === 'select') {
+      var seg = el('div', 'guided-options'); seg.setAttribute('role', 'group');
+      q.options.forEach(function (opt) {
+        var b = el('button', 'guided-option' + (cur === opt[0] ? ' is-on' : ''),
+          lang === 'hi' ? opt[1] : opt[2]);
+        b.type = 'button'; b.setAttribute('data-value', opt[0]);
+        b.setAttribute('aria-pressed', String(cur === opt[0]));
+        b.addEventListener('click', function () {
+          seg.querySelectorAll('.guided-option').forEach(function (x) {
+            x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false');
+          });
+          b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true');
+        });
+        seg.appendChild(b);
+      });
+      box.appendChild(seg);
+    } else if (q.type === 'multi') {
+      var wrap = el('div', 'guided-options');
+      q.options.forEach(function (opt) {
+        var label = el('label', 'guided-check');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = opt[0];
+        cb.checked = (guidedAnswers.evidence || []).indexOf(opt[0]) !== -1;
+        label.appendChild(cb);
+        label.appendChild(el('span', null, lang === 'hi' ? opt[1] : opt[2]));
+        wrap.appendChild(label);
+      });
+      box.appendChild(wrap);
+    } else {
+      var input = q.type === 'textarea' ? document.createElement('textarea')
+        : document.createElement('input');
+      input.id = 'guidedField'; input.className = 'guided-field';
+      if (q.type === 'textarea') input.rows = 5;
+      else if (q.type === 'date') input.type = 'date';
+      else if (q.type === 'time') input.type = 'time';
+      else if (q.type === 'tel') { input.type = 'tel'; input.inputMode = 'tel'; }
+      else if (q.type === 'decimal') input.inputMode = 'decimal';
+      input.autocomplete = 'off';
+      input.value = cur || '';
+      box.appendChild(input);
+      setTimeout(function () { input.focus(); }, 50);
+    }
+    $('guidedBack').hidden = guidedIndex === 0;
+  }
+  function readGuided(q) {
+    if (q.type === 'select') {
+      var on = document.querySelector('#guidedInput .guided-option.is-on');
+      return on ? on.getAttribute('data-value') : '';
+    }
+    if (q.type === 'multi') {
+      return Array.prototype.map.call(
+        document.querySelectorAll('#guidedInput input[type="checkbox"]:checked'),
+        function (cb) { return cb.value; });
+    }
+    var f = $('guidedField');
+    return f ? f.value.trim() : '';
+  }
+  function saveGuided(q, value) {
+    if (q.key.indexOf('tx_') === 0) {
+      guidedAnswers._tx = guidedAnswers._tx || {};
+      if (q.key !== 'tx_more') guidedAnswers._tx[q.key.slice(3)] = value;
+      return;
+    }
+    guidedAnswers[q.key] = value;
+  }
+  function advanceGuided(skipped) {
+    var q = guidedQueue[guidedIndex];
+    var value = skipped ? (q.type === 'multi' ? [] : '') : readGuided(q);
+    saveGuided(q, value);
+    if (q.key === 'money_lost' && value === 'yes' &&
+        !guidedQueue.some(function (x) { return x.key === 'tx_bank'; })) {
+      guidedQueue = guidedQueue.slice(0, guidedIndex + 1)
+        .concat(TX_Q, guidedQueue.slice(guidedIndex + 1));
+    }
+    if (q.key === 'tx_more') {
+      var tx = guidedAnswers._tx || {};
+      if (tx.bank || tx.amount || tx.ref) guidedAnswers.transactions.push(tx);
+      guidedAnswers._tx = {};
+      if (value === 'yes') {
+        guidedQueue = guidedQueue.slice(0, guidedIndex + 1)
+          .concat(TX_Q, guidedQueue.slice(guidedIndex + 1));
+      }
+    }
+    guidedIndex++;
+    if (guidedIndex >= guidedQueue.length) finishGuided();
+    else { renderGuided(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  $('guidedNext').addEventListener('click', function () { advanceGuided(false); });
+  $('guidedSkip').addEventListener('click', function () { advanceGuided(true); });
+  $('guidedBack').addEventListener('click', function () {
+    if (guidedIndex > 0) { guidedIndex--; renderGuided(); }
+  });
+  function finishGuided() {
+    var a = guidedAnswers;
+    delete a._tx;
+    if (!a.category) a.category = a.money_lost === 'yes' ? 'financial'
+      : a.money_lost === 'no' ? 'attempt' : '';
+    a.language = lang;
+    answersToForm(a);
+    var v = C.validateComplaint(a);
+    currentProforma = C.buildProforma(v.ok ? v.answers : a, lang);
+    renderProforma(currentProforma);
+    show('proforma');
+  }
+  function answersToForm(a) {
+    var f = form.elements;
+    f.reporter.value = a.reporter_name || '';
+    f.relation.value = { self: lang === 'hi' ? 'स्वयं' : 'Self',
+      father: lang === 'hi' ? 'पिता' : 'Father', mother: lang === 'hi' ? 'माता' : 'Mother',
+      family: lang === 'hi' ? 'परिवार का सदस्य' : 'Family member',
+      other: lang === 'hi' ? 'अन्य' : 'Other' }[a.relation] || a.relation || '';
+    f.victim.value = a.victim_name || '';
+    f.contact.value = a.contact_mobile || '';
+    f.date.value = a.incident_date || '';
+    f.time.value = a.incident_time || '';
+    f.place.value = [a.place, a.district, a.state].filter(Boolean).join(', ');
+    f.channel.value = { call: 'Call / कॉल', whatsapp: 'WhatsApp', sms: 'SMS',
+      email: 'Email', social: 'Social media' }[a.channel] || (a.channel ? 'Other / अन्य' : '');
+    f.category.value = a.category || '';
+    f.timeline.value = a.what_happened || '';
+    f.suspect.value = [a.suspect_number, a.suspect_name, a.suspect_url].filter(Boolean).join(' · ');
+    f.evidence.value = (a.evidence || []).join(', ');
+    $('txRows').textContent = '';
+    (a.transactions && a.transactions.length ? a.transactions : [null]).forEach(function (tx) {
+      var row = txRow(); $('txRows').appendChild(row);
+      if (tx) {
+        row.querySelector('[name="tx_bank"]').value = tx.bank || '';
+        row.querySelector('[name="tx_method"]').value = tx.method || '';
+        row.querySelector('[name="tx_ref"]').value = tx.ref || '';
+        row.querySelector('[name="tx_date"]').value = tx.date || '';
+        row.querySelector('[name="tx_amount"]').value = tx.amount || '';
+      }
+    });
+    if (a.transactions && a.transactions[0]) f.bank.value = a.transactions[0].bank || '';
+    $('narrative').value = C.draftNarrative(a, lang);
+    invalidateReview(); updateReconcile(); updateNarrativeHint();
+  }
+  function answersFromForm() {
+    var f = form.elements;
+    return {
+      what_happened: f.timeline.value.trim(),
+      incident_date: f.date.value, incident_time: f.time.value,
+      channel: { 'Call / कॉल': 'call', 'WhatsApp': 'whatsapp', 'SMS': 'sms',
+        'Email': 'email', 'Social media': 'social' }[f.channel.value] || (f.channel.value ? 'other' : ''),
+      category: f.category.value,
+      suspect_number: f.suspect.value.trim(), suspect_name: '', suspect_url: '',
+      money_lost: readTransactions().length ? 'yes' : '',
+      transactions: readTransactions(),
+      verified_total: f.verified.value.trim(),
+      payment_context: f.payctx.value,
+      evidence: f.evidence.value.trim() ? ['other'] : [],
+      reporter_name: f.reporter.value.trim(), victim_name: f.victim.value.trim(),
+      relation: f.relation.value.trim(), contact_mobile: f.contact.value.trim(),
+      state: '', district: '', place: f.place.value.trim(), language: lang
+    };
+  }
+
+  /* ---------- proforma render / copy / download / n8n ---------- */
+  function renderProforma(p) {
+    currentProforma = p;
+    $('proformaStamp').textContent = p.stamp;
+    $('proformaSource').textContent = p.source_note;
+    var box = $('proformaFields'); box.textContent = '';
+    var lastStage = 0;
+    p.fields.forEach(function (fld) {
+      if (fld.stage !== lastStage) {
+        lastStage = fld.stage;
+        box.appendChild(el('h3', 'h3 proforma-stage', t().stageLabel(fld.stage)));
+      }
+      var row = el('div', 'proforma-row');
+      var main = el('div', 'proforma-main');
+      main.appendChild(el('p', 'proforma-label', lang === 'hi' ? fld.label_hi : fld.label_en));
+      main.appendChild(el('p', 'proforma-value' + (fld.value ? '' : ' is-empty'),
+        fld.value || t().emptyField));
+      row.appendChild(main);
+      if (fld.value) {
+        var cp = el('button', 'btn btn-secondary copy-btn', t().copyBtn);
+        cp.type = 'button';
+        cp.addEventListener('click', function () {
+          function done() { cp.textContent = t().copied;
+            setTimeout(function () { cp.textContent = t().copyBtn; }, 1500); }
+          if (navigator.clipboard && navigator.clipboard.writeText)
+            navigator.clipboard.writeText(fld.value).then(done, done);
+          else done();
+        });
+        row.appendChild(cp);
+      }
+      box.appendChild(row);
+    });
+    $('proformaNarrative').value = p.narrative_portal_safe;
+    $('proformaNarrativeHint').textContent = t().narrativeHint(p.narrative_chars);
+    var cl = $('proformaChecklist'); cl.textContent = '';
+    p.checklist.forEach(function (c) { cl.appendChild(el('li', null, lang === 'hi' ? c.hi : c.en)); });
+    var st = $('proformaSteps'); st.textContent = '';
+    p.portal_steps.forEach(function (s) { st.appendChild(el('li', null, s)); });
+    $('proformaSuspectNote').textContent = p.report_suspect_note;
+    $('proformaReview').checked = false;
+    $('n8nStatus').textContent = '';
+  }
+  $('proformaNarrative').addEventListener('input', function () {
+    $('proformaReview').checked = false;
+    $('proformaNarrativeHint').textContent =
+      t().narrativeHint($('proformaNarrative').value.length);
+  });
+  $('proformaNarrativeApply').addEventListener('click', function () {
+    if (!currentProforma) return;
+    var text = $('proformaNarrative').value.trim();
+    currentProforma.fields.forEach(function (fld) {
+      if (fld.key === 'narrative') fld.value = text;
+    });
+    currentProforma.narrative_portal_safe = text;
+    currentProforma.narrative_chars = text.length;
+    $('narrative').value = text;
+    renderProforma(currentProforma);
+  });
+  function requireProformaReview() {
+    if ($('proformaReview').checked) return true;
+    $('proformaReview').focus();
+    return false;
+  }
+  $('proformaDownload').addEventListener('click', function () {
+    if (!currentProforma || !requireProformaReview()) return;
+    var blob = new Blob([C.proformaText(currentProforma, lang)],
+      { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'kavach-proforma-NOT-SUBMITTED.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('proformaPrint').addEventListener('click', function () {
+    if (!currentProforma || !requireProformaReview()) return;
+    $('printArea').textContent = C.proformaText(currentProforma, lang);
+    window.print();
+  });
+  $('wsGuided').addEventListener('click', startGuided);
+  $('wsProforma').addEventListener('click', function () {
+    var a = answersFromForm();
+    guidedAnswers = a;
+    var v = C.validateComplaint(a);
+    renderProforma(C.buildProforma(v.ok ? v.answers : a, lang));
+    show('proforma');
+  });
+  $('n8nBtn').addEventListener('click', function () {
+    var a = guidedAnswers || answersFromForm();
+    a.language = lang;
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) {
+      $('n8nStatus').textContent = t().n8nLocal; return;
+    }
+    if (!window.confirm(t().n8nConfirm)) return;
+    $('n8nStatus').textContent = t().n8nWorking;
+    var payload = JSON.parse(JSON.stringify(a));
+    delete payload._tx;
+    payload.consent_n8n = true;
+    fetch('/api/complaint-proforma', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (out) {
+      if (out && out.proforma) {
+        renderProforma(out.proforma);
+        $('n8nStatus').textContent = out.source === 'n8n' ? t().n8nOk : t().n8nLocal;
+      } else $('n8nStatus').textContent = t().n8nLocal;
+    }).catch(function () { $('n8nStatus').textContent = t().n8nLocal; });
+  });
+
   /* ---------- clear / reset wipes all state ---------- */
   function resetAll() {
     if (!window.confirm(t().resetConfirm)) return;
     stopVoice(); revision++;
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     state = null; approved = false; plan = []; planIndex = 0; planStatus = {}; questionsLeft = [];
+    guidedAnswers = null; guidedQueue = []; guidedIndex = 0; currentProforma = null;
+    $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
     $('storyText').value = ''; $('micStatus').textContent = ''; $('familyStatus').textContent = '';
     form.reset();
     $('txRows').textContent = ''; $('txRows').appendChild(txRow());

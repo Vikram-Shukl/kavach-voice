@@ -28,12 +28,13 @@ model might echo, and decides the ordered actions — the model can never submit
 send, or instruct a payment. The user corrects any fact on screen and the plan
 recomputes; a blocked step always gets a different safe route. Coercion or a
 debit interrupts everything with fixed 1930 + bank guidance that works even
-offline. Afterwards, an optional private worksheet prepares the complaint
-(transactions reconciled, review invalidated on edit, exports stamped
-NOT SUBMITTED) and hands off to cybercrime.gov.in, where the user files it
-themselves. If Gemini or the network is unavailable, a deterministic
+offline. Afterwards, guided one-question-at-a-time complaint preparation builds an
+NCRP-order proforma (Copy per field, editable narrative, documents checklist,
+10-step portal filing guide in Hindi/English, exports stamped NOT SUBMITTED)
+and hands off to cybercrime.gov.in, where the user files it themselves.
+An n8n workflow can generate the same proforma, only on explicit consent. If Gemini or the network is unavailable, a deterministic
 Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 41 automated tests pass; all demo data
+“Offline मदद” instead of “Gemini live”. 52 automated tests pass; all demo data
 is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## What is live vs prepared (honest labels)
@@ -44,9 +45,10 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Gemini understanding (`POST /api/converse`) | Live-verified on the build VM via Secure Vault connector (fictional stories, correct enums/recaps); on Render it needs `GEMINI_API_KEY` pasted by Vikram |
 | Deterministic offline engine | Live, 21 tests |
 | Converse validation/scrubbing | Live, 10 tests |
-| Worksheet, family review, deck, demo script | Built |
-| Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free 500 credits (0 used, no payment), Hindi voice “Arushi - Hinglish Speaker”, Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
-| Dograh Test Audio (14 Dec 2026) | **Spoken input verified, audible output pending**: in Vikram's Chrome the transcript shows STT recognised his Hindi/Hinglish (“mere bank se paise cut gaye hain”) and replies were generated (~420–530ms reasoning), but he heard no agent audio — TTS audibility unproven. Prompt flaw found (OTP question before 1930) fixed with a HARD RULE (first sentence exactly the 1930+bank line), re-verified in Test Chat. |
+| Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
+| n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local: on Render the consent button honestly reports local generation unless a reachable n8n is configured. |
+| Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free 500 credits (0 used, no payment), Hindi voice now “Anika” (Arushi first), Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
+| Dograh Test Audio (14 Dec 2026) | **Audible two-way voice VERIFIED on Vikram's phone browser.** Desktop Chrome produced no audible TTS (Arushi/Anika, YouTube fine) though STT heard him; phone worked. Feminine grammar fix live (greeting “main Kavach ki AI sahayak hoon”). Multilanguage verified: English story → English recap; Hinglish money-cut → first-sentence 1930 + Hinglish follow-up. Credits 471 left. Prompt flaw (OTP question before 1930) fixed with HARD RULE, re-verified. |
 | Dograh phone line | **Not attached**: no phone number or telephony, agent unpublished draft, no spend; not a real inbound line. |
 | 5-person comprehension test | Not done yet — biggest remaining evidence gap |
 
@@ -70,16 +72,16 @@ Never dial 1930, never submit anything.
 6. **1:05 Escalation.** Back to story, add “रुको, बैंक में ₹500 कटे दिख रहे
    हैं।” Emergency screen interrupts. Say: “Money or coercion means 1930 and
    the bank first — before any form. We do not dial in the demo.”
-7. **1:20 Close.** Show worksheet export stamped **NOT SUBMITTED** and the
-   cybercrime.gov.in handoff. Say: “Kavach prepares; the citizen files.
-   Gemini understands, code decides.”
+7. **1:20 Close.** Guided complaint: answer 3-4 questions, show the
+   proforma in portal order with Copy buttons, export stamped
+   **NOT SUBMITTED**, cybercrime.gov.in handoff. Say: “Kavach prepares;
+   the citizen files. Gemini understands, code decides.”
 
 Optional Dograh beat (only if time): open the Kavach agent in Dograh Cloud
 and run Test Chat with the wedding-card story, then the “bank mein 500
 kate” correction — show the first-sentence 1930 escalation. Label it
-exactly: “Dograh Test Chat verified 13 Dec; spoken input verified 14 Dec;
-audible agent voice still pending; no phone number attached.” Do not
-present it as a heard live call.
+exactly: “Dograh Test Chat verified 13 Dec; audible voice verified on
+phone 14 Dec; multilanguage verified; no phone number attached.”
 
 Voice variant (if mic cooperates): on the story screen tap **बात करके बताएँ**,
 let the greeting play, speak the example, and let the recap read aloud.
@@ -99,10 +101,9 @@ voice conversation (recognition + speech synthesis) with a Gemini brain and
 deterministic guardrails; (2) a Dograh Cloud agent “Kavach” whose Test Chat
 was verified on 13 Dec 2026 — correct recap, correction question, and a
 first-sentence 1930 + bank escalation when a debit was added. On 14 Dec,
-Test Audio in Vikram's Chrome verified spoken input (STT recognised his
-Hindi/Hinglish, replies generated) but he heard no agent audio, so audible
-TTS is still unproven; a prompt flaw found that day (OTP question before
-1930) was fixed with a HARD RULE and re-verified in Test Chat. The agent is an
+audible two-way Test Audio was verified on Vikram's phone browser (desktop
+Chrome never produced audible TTS), feminine grammar was fixed live, and
+multilanguage was proven (English recap; Hinglish 1930 escalation). The agent is an
 unpublished draft on Dograh's default LLM stack, and no phone number is
 attached. A real phone line needs telephony credentials, India carrier KYC,
 consent and retention controls; we did not simulate one.
@@ -127,11 +128,13 @@ database.
 
 **“Why not auto-file the complaint?”**
 Login, identity and evidence belong on the official portal. Auto-filing would
-create false confidence and legal risk. Kavach prepares a checked worksheet
-and hands off; exports are stamped NOT SUBMITTED.
+create false confidence and legal risk. Kavach prepares a checked proforma
+(guided questions, portal-order fields, filing guide) and hands off;
+exports are stamped NOT SUBMITTED. The optional n8n route runs only on
+explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-41 automated tests cover the PRD cases, negations, paraphrases, corrections
+52 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the
@@ -139,7 +142,7 @@ That is not a detection-accuracy claim. The honest next evidence is the
 action within 30 seconds?
 
 **“What happens after the hackathon?”**
-Comprehension test and a Dograh audible-TTS retest (speaker/output check) first, then a
+Comprehension test first, then a
 consented phone line with a dedicated test number (India number needs
 carrier KYC), retention review, and guidance re-verified against current
 RBI/PIB/NCRP pages before any public launch.

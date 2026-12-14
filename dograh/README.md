@@ -1,32 +1,24 @@
 # Kavach on Dograh — phone-line practice pack
 
-**Honest status (updated 14 Dec 2026):** Dograh Cloud
-account created for Vikram (email/password, verified), free Credit Balance
-500 (1 credit = 1 cent), 0 used — no payment, card, number or telephony.
-Agent **Kavach** created: https://app.dograh.com/workflow/16115?view=canvas
-— v2 **Draft, not published**. Greeting: “Namaste, main Kavach ka AI
-sahayak hoon. OTP, PIN ya password mat bataiye. Aaram se bataiye, kya
-hua?” Full runtime prompt is the Start Node prompt. Dograh default LLM
-stack (no Gemini option without a BYOK key; none entered), STT default,
-Multilingual auto-detect with Hindi+English hints, Hindi voice **“Arushi -
-Hinglish Speaker”** selected (34 Hindi female Indian voices seen).
-**Test Chat PASS:** wedding-card story → correct recap + “Kya maine sahi
-samjha? Kuch badalna hai?”; correction “bank mein 500 kate” → immediate
-first-sentence escalation to 1930 + bank from a trusted phone, with why +
-how to check. **Test Audio (14 Dec 2026, Vikram's Chrome): spoken input
-VERIFIED, audible output NOT verified.** Transcript proves STT recognised
-him (“Hello”, “Actually mere bank se paise cut gaye hain”), replies were
-generated (~420–530ms reasoning), session ended with 6 messages — but he
-heard no agent audio (output-side issue). **Prompt flaw found + fixed:**
-on money-cut the agent asked an OTP question before 1930; a HARD RULE now
-tops `../Incident_Agent_Prompt.txt` and `workflow.json` guardrails and was
-prepended+appended in the Dograh Start Node prompt — money cut/debited/
-lost in any language ⇒ first sentence exactly “Turant apne trusted phone
-se 1930 par call kariye aur apne bank se contact kariye.”, no question or
-sorry before. Re-verified in Test Chat (exact first sentence, then one
-question). Draft saved, unpublished, no spend/telephony. No phone number
-attached; not a real inbound line. Nobody should claim a heard live call
-until audible TTS is confirmed.
+**Honest status (updated 14 Dec 2026):** Dograh Cloud account for Vikram
+(verified), credits **471 left** (500 free, no payment/card/number/telephony).
+Agent **Kavach**: https://app.dograh.com/workflow/16115?view=canvas — v2
+**Draft, not published**, voice **Anika** (Hindi female), feminine grammar
+live (greeting "Namaste, main Kavach ki AI sahayak hoon. OTP, PIN ya password
+mat bataiye. Aaram se bataiye, kya hua?"). Dograh default LLM stack (Gemini
+BYOK key not entered), STT **Multilingual Auto-detect**, hints Hindi+English
+only, LANGUAGE rule live. **Test Chat PASS** (13 Dec): wedding-card recap +
+correction question; "bank mein 500 kate" -> first-sentence 1930 escalation.
+**Test Audio audible voice VERIFIED on Vikram's phone browser (14 Dec)** —
+desktop Chrome produced no audible TTS with Arushi or Anika (YouTube audio
+fine), phone worked. **Multilanguage verified:** English story -> full
+English recap; Hinglish "Bank mein paise cut gaye hain" -> first sentence
+1930 + Hinglish follow-up. Prompt flaw (OTP question before 1930) fixed with
+HARD RULE in Dograh prompt, `../Incident_Agent_Prompt.txt` and
+`workflow.json` guardrails. No phone number attached; not a real inbound
+line. Complaint help: after safety actions the agent offers guided
+questions + a NOT SUBMITTED proforma for cybercrime.gov.in; it never fills
+or submits on the portal.
 
 Dograh (<https://github.com/dograh-hq/dograh>, BSD-2 open source) is the
 route from Kavach's browser voice conversation to a real inbound phone
@@ -177,15 +169,10 @@ and do not expose the receiver without the token set.
 
 ## How to talk about this to judges (honest labelling)
 
-- Today: "Dograh agent created; Test Chat verified 13 Dec 2026 on fictional
-  cases (recap, correction, 1930 escalation); spoken input verified 14 Dec
-  (STT heard Hindi/Hinglish, replies generated) but audible agent voice not
-  yet heard. Agent is an unpublished draft, no phone number attached. The
-  other verified demo path is browser voice + live Gemini." Still not a
-  phone call, and not yet a heard two-way conversation.
-- After audible TTS is heard: "Dograh Test Audio verified in browser"
-  (date/cases).
-  Still not a phone number.
+- Today: "Dograh agent created; Test Chat verified 13 Dec 2026; audible
+  two-way Test Audio verified on phone 14 Dec; multilanguage verified
+  (English recap, Hinglish 1930 escalation). Agent is an unpublished draft
+  on the default LLM, no phone number attached." Still not a phone call.
 - Only after a carrier number actually rings and is answered by Kavach:
   "live phone line", with the number type and KYC state stated.
 

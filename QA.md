@@ -4,7 +4,7 @@ Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
-## Automated tests — 41/41 pass (21 Node + 20 Python)
+## Automated tests — 52/52 pass (25 Node + 27 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)
 
@@ -96,6 +96,38 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   was exactly that line, then one follow-up question. Same HARD RULE now in
   `Incident_Agent_Prompt.txt` (top) and `dograh/workflow.json` guardrails.
   Draft saved, unpublished, no spend/telephony.
+- **Dograh Test Audio audible voice VERIFIED on Vikram's phone (14 Dec
+  2026):** desktop Chrome produced no audible TTS with Arushi or Anika
+  (YouTube audio fine, tab not muted), but his phone browser Test Audio
+  worked — heard two-way Hindi conversation. Voice is now **Anika**
+  (Hindi female); feminine grammar fix applied live in Dograh (greeting
+  "main Kavach ki AI sahayak hoon", VOICE AND GRAMMAR rule) after Vikram
+  reported a male feel in the female voice. Credits 471 left.
+- **Multilanguage verified live (14 Dec 2026):** STT Multilingual
+  Auto-detect, hints Hindi+English only, LANGUAGE rule (reply in the
+  person's language, switch with them, 1930 rule in all languages).
+  Test Chat: English story -> full English recap; then Hinglish
+  "Bank mein paise cut gaye hain" -> first sentence 1930 + Hinglish
+  follow-up.
+- **Guided complaint + proforma (14 Dec 2026):** one-question-per-screen
+  flow (what/when/channel/suspect/money+transactions/evidence/relation/
+  name/mobile/state/district, skip + back + progress, prefill from triage)
+  -> NCRP-order field-by-field proforma with Copy per field, editable
+  narrative (portal-safe, 200+ hint), documents checklist (ID 5MB,
+  evidence 10MB), 10-step cybercrime.gov.in filing guide in Hindi/English,
+  Report Suspect route, NOT SUBMITTED stamp. NCRP checklist facts checked
+  14 Dec 2026 via public sources; live portal form is final authority.
+  Secret fields rejected in JS, Python and n8n alike.
+- **n8n integration LIVE (14 Dec 2026):** service was down after VM
+  replacement; restored via install script, HTTP 200. Workflow
+  "Kavach Complaint Proforma" id `GTlqvyylS8QVp5P0` ACTIVE,
+  POST /webhook/kavach-complaint. Fictional test -> 200, source n8n,
+  20 fields, narrative 402 chars; secret-field test -> 422. Execution-data
+  saving disabled (privacy). Optional Sheets/Gmail nodes disabled.
+  Kavach server end-to-end verified in venv: no consent -> source local;
+  consent + N8N_WEBHOOK_URL -> source n8n; secret -> 422; /health shows
+  n8n_configured. n8n is VM-local, so on Render the button honestly
+  reports local generation unless a reachable n8n is configured.
 - `node --check app.js core.js`: syntax OK.
 - XSS: no `innerHTML`/`eval`/`document.write` anywhere; user and model text
   rendered with `textContent` only.
@@ -108,9 +140,8 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
 - Browser speech recognition/TTS loop built but not exercised with a real
   mic in this session (needs Chrome + mic + network); labelled may-be-cloud,
   not a phone call; text path is the guaranteed route.
-- Dograh audible TTS: not verified yet — 14 Dec Test Audio proved spoken
-  input (STT) and generated replies, but Vikram heard no agent audio.
-  Agent is a draft, not
+- Dograh audible TTS: VERIFIED on Vikram's phone browser 14 Dec 2026
+  (desktop Chrome never produced audible TTS). Agent is a draft, not
   published, on Dograh's default LLM stack — Gemini BYOK key not entered
   (Vikram pastes it himself in Dograh if he chooses). No phone number,
   telephony or payment; not a real inbound line.
@@ -128,8 +159,8 @@ Built to a 99+ bar; **not claimed as achieved**. Self-assessment only:
 | Problem & user fit (simple person, Hindi-first) | 94 | −6 no real-user test yet |
 | Safety & honesty (no simulation, emergency first) | 96 | −4 guidance copy not re-verified against live RBI/PIB pages this session |
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
-| Simplicity of UX | 93 | −7 worksheet still long (optional, last); visual QA pending |
+| Simplicity of UX | 95 | −5 guided one-question complaint flow added; visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 96 | −4 Dograh Test Chat + spoken input (STT) verified but audible TTS unheard, agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
+| Technical completeness (tests, allowlist, offline) | 97 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
 | Demo readiness (deck, script, fictional data) | 95 | −5 demo video not recorded; family pairing is share/copy |
-| **Overall self-score** | **≈95** | Dograh Test Chat verified (agent live in Dograh Cloud, correction → 1930 escalation proven in text) moved it up from ≈94. 14 Dec voice test proved spoken input but not audible output, so the score stays ≈95. Remaining deduction that matters most: a heard two-way voice conversation is still unverified. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| **Overall self-score** | **≈96** | Audible two-way Dograh voice verified on Vikram's phone (14 Dec), multilanguage proven, guided complaint proforma + live n8n (VM-local) added. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, Render deploy, demo video and 5-person test pending. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

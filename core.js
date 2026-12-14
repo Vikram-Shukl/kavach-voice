@@ -279,7 +279,175 @@
              difference: verified != null ? Math.round((sum - verified) * 100) / 100 : null };
   }
 
+  /* ---------- guided complaint proforma (mirror of complaint.py) ----------
+     Confirmed answers only; empty stays empty; secrets rejected by key name.
+     Preparation only, stamped NOT SUBMITTED. NCRP checklist checked
+     14 Dec 2026; live portal form is final authority. */
+  var COMPLAINT_KEYS = ['what_happened','incident_date','incident_time','channel','category',
+    'suspect_number','suspect_name','suspect_url','money_lost','transactions','verified_total',
+    'payment_context','evidence','reporter_name','victim_name','relation','contact_mobile',
+    'state','district','place','language','consent_n8n'];
+  var SECRET_PARTS = ['otp','pin','password','passcode','cvv','aadhaar','aadhar','pan_card',
+    'id_number','account_number','card_number','secret'];
+  function isSecretKey(k) { var lk = String(k).toLowerCase();
+    return SECRET_PARTS.some(function (p) { return lk.indexOf(p) !== -1; }); }
+  function validateComplaint(payload) {
+    var errors = [];
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload))
+      return { ok: false, errors: ['payload must be an object'] };
+    Object.keys(payload).forEach(function (k) {
+      if (isSecretKey(k)) errors.push('secret field rejected: ' + k);
+      else if (COMPLAINT_KEYS.indexOf(k) === -1) errors.push('extra field rejected: ' + k);
+    });
+    var a = {};
+    COMPLAINT_KEYS.forEach(function (k) {
+      if (k === 'transactions' || k === 'evidence' || k === 'consent_n8n') return;
+      a[k] = payload[k] == null ? '' : String(payload[k]).trim().slice(0, 2000);
+    });
+    if (['call','whatsapp','sms','email','app','social','website','other',''].indexOf(a.channel) === -1) errors.push('invalid channel');
+    if (['financial','account','attempt','other',''].indexOf(a.category) === -1) errors.push('invalid category');
+    if (['yes','no','unknown',''].indexOf(a.money_lost) === -1) errors.push('invalid money_lost');
+    var txs = payload.transactions || [];
+    if (!Array.isArray(txs) || txs.length > 20) { errors.push('invalid transactions'); txs = []; }
+    a.transactions = txs.map(function (tx) {
+      Object.keys(tx || {}).forEach(function (k) {
+        if (isSecretKey(k)) errors.push('secret field rejected: transactions.' + k);
+      });
+      tx = tx || {};
+      return { bank: String(tx.bank || '').trim(), method: String(tx.method || '').trim(),
+        ref: String(tx.ref || '').trim(), date: String(tx.date || '').trim(),
+        amount: String(tx.amount || '').trim() };
+    });
+    var ev = payload.evidence || [];
+    var kinds = ['screenshot','bank_statement','chat','call_recording','sms','email_copy','receipt','url','other'];
+    if (!Array.isArray(ev) || ev.some(function (e) { return kinds.indexOf(e) === -1; })) errors.push('invalid evidence');
+    a.evidence = Array.isArray(ev) ? ev.filter(function (e) { return kinds.indexOf(e) !== -1; }) : [];
+    a.consent_n8n = payload.consent_n8n === true;
+    return errors.length ? { ok: false, errors: errors } : { ok: true, errors: [], answers: a };
+  }
+  function amt(v) { var n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
+  function draftNarrative(a, lang) {
+    var hi = lang !== 'en', parts = [];
+    if (a.what_happened) parts.push(a.what_happened.replace(/[.।]+$/, ''));
+    var when = [a.incident_date, a.incident_time].filter(Boolean).join(' ');
+    if (when) parts.push(hi ? 'Yeh ghatna ' + when + ' (IST) ko hui' : 'This incident happened on ' + when + ' (IST)');
+    var ch = { call:'phone call', whatsapp:'WhatsApp', sms:'SMS', email:'email', app:'ek app',
+      social:'social media', website:'ek website', other:'anya madhyam' }[a.channel];
+    if (ch) parts.push(hi ? 'Sampark ' + ch + ' ke dwara hua' : 'Contact was made through ' + ch);
+    if (a.suspect_number) parts.push(hi ? 'Samne dikha number ' + a.suspect_number + ' tha' : 'The displayed number was ' + a.suspect_number);
+    if (a.suspect_name) parts.push(hi ? 'Usne apna naam ' + a.suspect_name + ' bataya' : 'The person claimed the name ' + a.suspect_name);
+    var txs = (a.transactions || []).filter(function (t) { return amt(t.amount) > 0; });
+    if (a.money_lost === 'yes' && txs.length) {
+      var total = txs.reduce(function (s, t) { return s + amt(t.amount); }, 0);
+      parts.push(hi ? 'Mere khate se kul ' + total.toLocaleString('en-IN') + ' rupaye kate ya gaye, jiska vivaran len-den wale hisse mein diya hai'
+                    : 'A total of ' + total.toLocaleString('en-IN') + ' rupees was debited or lost from my account, as detailed in the transaction section');
+    } else if (a.money_lost === 'no') {
+      parts.push(hi ? 'Mere paise nahi gaye, yeh sirf koshish hui thi' : 'No money was lost; this was only an attempt');
+    }
+    if (a.evidence && a.evidence.length)
+      parts.push(hi ? 'Mere paas isse jude saboot surakshit hain jo main portal par upload karunga ya karungi'
+                    : 'I have kept the related evidence safe and will upload it on the portal');
+    parts.push(hi ? 'Kripya iski jaanch karke uchit karwai karein' : 'Please investigate this and take appropriate action');
+    return parts.filter(Boolean).join('. ') + '.';
+  }
+  function buildProforma(a, lang) {
+    var hi = lang !== 'en';
+    var narrative = draftNarrative(a, lang);
+    var safe = narrative.replace(/[#$@^*`'~|!]/g, '');
+    var txs = a.transactions || [];
+    var total = txs.reduce(function (s, t) { return s + amt(t.amount); }, 0);
+    var verified = amt(a.verified_total) || null;
+    function f(key, lh, le, value, stage) {
+      return { key: key, label_hi: lh, label_en: le, value: value || '', stage: stage };
+    }
+    var fields = [
+      f('category','घटना का प्रकार','Incident category',
+        { financial:'Financial fraud', account:'Account misuse', attempt:'Attempt only', other:'Other' }[a.category] || '', 1),
+      f('channel','कैसे हुआ (माध्यम)','Channel', a.channel, 1),
+      f('incident_date','घटना की तारीख़','Incident date', a.incident_date, 2),
+      f('incident_time','घटना का समय (IST)','Incident time (IST)', a.incident_time, 2),
+      f('place','जगह / शहर','Place / city', a.place, 2),
+      f('state','राज्य','State', a.state, 2),
+      f('district','ज़िला','District', a.district, 2),
+      f('narrative','घटना का विवरण (200+ अक्षर)','Incident details (200+ characters)', safe, 2)
+    ];
+    txs.forEach(function (t, i) {
+      fields.push(f('tx' + (i+1) + '_bank','लेन-देन ' + (i+1) + ': बैंक/वॉलेट/मर्चेंट','Transaction ' + (i+1) + ': Bank/Wallet/Merchant', t.bank, 2));
+      fields.push(f('tx' + (i+1) + '_ref','लेन-देन ' + (i+1) + ': Transaction ID / UTR','Transaction ' + (i+1) + ': Transaction ID / UTR', t.ref, 2));
+      fields.push(f('tx' + (i+1) + '_date','लेन-देन ' + (i+1) + ': तारीख़','Transaction ' + (i+1) + ': Date', t.date, 2));
+      fields.push(f('tx' + (i+1) + '_amount','लेन-देन ' + (i+1) + ': रकम (₹)','Transaction ' + (i+1) + ': Amount (₹)', t.amount, 2));
+    });
+    if (txs.length) fields.push(f('total','कुल रकम (जोड़)','Total amount', total ? total.toLocaleString('en-IN') : '', 2));
+    fields.push(f('suspect_number','संदिग्ध का मोबाइल नंबर','Suspect mobile number', a.suspect_number, 3));
+    fields.push(f('suspect_name','संदिग्ध का बताया नाम','Suspect claimed name', a.suspect_name, 3));
+    fields.push(f('suspect_url','संदिग्ध वेबसाइट / सोशल मीडिया','Suspect website / social handle', a.suspect_url, 3));
+    fields.push(f('reporter_name','शिकायत करने वाले का नाम','Complainant name', a.reporter_name, 2));
+    fields.push(f('relation','पीड़ित से रिश्ता','Relation with victim', a.relation, 2));
+    fields.push(f('victim_name','पीड़ित का नाम','Victim name', a.victim_name, 2));
+    fields.push(f('contact_mobile','संपर्क मोबाइल नंबर','Contact mobile number', a.contact_mobile, 2));
+    return {
+      ok: true, stamp: 'NOT SUBMITTED / जमा नहीं हुई',
+      source_note: 'NCRP checklist checked 14 Dec 2026; the live form on cybercrime.gov.in is the final authority.',
+      fields: fields, narrative: narrative, narrative_portal_safe: safe,
+      narrative_chars: safe.length, narrative_ok: safe.length >= 200,
+      transactions_total: total, verified_total: verified,
+      total_mismatch: !!(verified && txs.length && Math.abs(total - verified) > 0.005),
+      checklist: [
+        { hi: 'पहचान पत्र की फोटो/स्कैन (Voter ID, ड्राइविंग लाइसेंस, पासपोर्ट, PAN या आधार) — .jpeg/.jpg/.png, 5 MB तक। यह सिर्फ़ सरकारी पोर्टल पर अपलोड करें, कवच में नहीं।',
+          en: 'Photo/scan of ID (Voter ID, driving licence, passport, PAN or Aadhaar) — .jpeg/.jpg/.png, up to 5 MB. Upload only on the official portal, never in Kavach.' },
+        { hi: 'सबूत की फाइलें — हर फाइल 10 MB तक (पोर्टल के फॉर्म में सीमा अलग दिखे तो वही मानें)। स्क्रीनशॉट, बैंक स्टेटमेंट, चैट, SMS, रसीद।',
+          en: 'Evidence files — up to 10 MB each (if the portal form shows a different limit, follow the form). Screenshots, bank statement, chat, SMS, receipts.' },
+        { hi: 'वित्तीय धोखाधड़ी में: बैंक/वॉलेट का नाम, 12 अंकों का Transaction ID/UTR, लेन-देन की तारीख़ और रकम — बैंक रिकॉर्ड देखकर।',
+          en: 'For financial fraud: bank/wallet name, 12-digit Transaction ID/UTR, transaction date and amount — from your bank record.' },
+        { hi: 'संदिग्ध का नंबर, ईमेल, वेबसाइट या सोशल मीडिया — अगर पता हो। यह वैकल्पिक है।',
+          en: 'Suspect number, email, website or social handle — if known. This is optional.' }
+      ],
+      portal_steps: hi ? [
+        'ब्राउज़र में खुद लिखकर cybercrime.gov.in खोलें। किसी मैसेज के लिंक से न जाएँ।',
+        'पैसे गए हैं तो पहले 1930 और बैंक को बताएँ, फिर पोर्टल पर आएँ।',
+        'Register / Login करें — नाम और अपना मोबाइल नंबर, OTP आपके फोन पर आएगा। OTP किसी को न बताएँ।',
+        'शिकायत का प्रकार चुनें: वित्तीय धोखाधड़ी के लिए संबंधित विकल्प, अन्य के लिए Report Other Cyber Crime। सिर्फ़ कोशिश हुई हो तो Report Suspect देखें।',
+        'चरण 1-2: घटना की तारीख़-समय, विवरण (proforma से कॉपी करें, 200+ अक्षर), बैंक और लेन-देन की जानकारी भरें।',
+        'अपनी जानकारी भरें और पहचान पत्र पोर्टल पर ही अपलोड करें।',
+        'सबूत अपलोड करें — स्क्रीनशॉट, बैंक स्टेटमेंट, चैट। फाइल सीमा फॉर्म में देखकर मानें।',
+        'संदिग्ध की जानकारी हो तो भरें, न हो तो खाली छोड़ें — यह वैकल्पिक है।',
+        'Preview में सब ध्यान से पढ़ें। गलत हो तो पीछे जाकर सुधारें।',
+        'Submit करें और acknowledgement / शिकायत नंबर स्क्रीनशॉट लेकर संभालकर रखें। यही आपकी रसीद है।'
+      ] : [
+        'Type cybercrime.gov.in yourself in the browser. Do not use a link from a message.',
+        'If money was lost, call 1930 and your bank first, then come to the portal.',
+        'Register / Login with your name and mobile number; the OTP comes to your phone. Tell the OTP to no one.',
+        'Choose the complaint type: the financial-fraud option if money was lost, otherwise Report Other Cyber Crime. For an attempt only, see Report Suspect.',
+        'Stages 1-2: fill incident date-time, details (copy from the proforma, 200+ characters), bank and transaction details.',
+        'Fill your details and upload your ID on the portal itself.',
+        'Upload evidence — screenshots, bank statement, chat. Follow the file limit shown in the form.',
+        'Fill suspect details if known; leave blank if not — this is optional.',
+        'Read the Preview carefully. Go back and fix anything wrong.',
+        'Submit and screenshot the acknowledgement / complaint number. That is your receipt.'
+      ],
+      portal_url: 'https://cybercrime.gov.in',
+      report_suspect_note: hi
+        ? 'सिर्फ़ कोशिश हुई और पैसे नहीं गए तो पोर्टल पर Report Suspect रास्ता देखें।'
+        : 'If it was only an attempt and no money was lost, see the Report Suspect route on the portal.'
+    };
+  }
+  function proformaText(p, lang) {
+    var hi = lang !== 'en';
+    var lines = [p.stamp, 'Kavach complaint proforma — preparation only', p.source_note, ''];
+    p.fields.forEach(function (fld) {
+      lines.push((hi ? fld.label_hi : fld.label_en) + ': ' + (fld.value || '—'));
+    });
+    lines.push('', 'Checklist / दस्तावेज़:');
+    p.checklist.forEach(function (c) { lines.push('- ' + (hi ? c.hi : c.en)); });
+    lines.push('', 'Portal par bharne ka tareeka / How to file:');
+    p.portal_steps.forEach(function (s, i) { lines.push((i + 1) + '. ' + s); });
+    lines.push('', p.report_suspect_note, p.portal_url, p.stamp);
+    return lines.join('\n');
+  }
+
   return { extract: extract, actionsFor: actionsFor, isEmergency: isEmergency,
+    validateComplaint: validateComplaint, draftNarrative: draftNarrative,
+    buildProforma: buildProforma, proformaText: proformaText,
     clarifyingQuestions: clarifyingQuestions, applyAnswer: applyAnswer, applyCorrection: applyCorrection,
     recap: recap, validateProposeCase: validateProposeCase,
     checksumWords: checksumWords, decodeChecksum: decodeChecksum, reconcile: reconcile,
