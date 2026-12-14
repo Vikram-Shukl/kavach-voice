@@ -29,11 +29,13 @@ test('call screen is Gemini Live style: orb, captions, one pill', () => {
 });
 
 test('Dograh headless embed integrated with honest fallback', () => {
-  /* verbatim generated bootstrap: widget reads data-dograh-* attrs */
-  assert.ok(html.includes('dograh-widget.js?token='), 'widget reads token from src');
-  assert.ok(html.includes('data-dograh-trigger-id'));
-  assert.ok(html.includes('data-dograh-api-endpoint", "https://api.dograh.com"'));
-  assert.ok(html.includes('data-dograh-environment", "production"'));
+  /* verbatim generated bootstrap: real embed token in src query */
+  assert.ok(html.includes('dograh-widget.js?token=emb_'), 'embed token in src');
+  assert.ok(html.includes('&environment=production&apiEndpoint=https://api.dograh.com'));
+  assert.ok(html.includes('data-dograh-context'));
+  assert.ok(html.includes('page_url: window.location.href'));
+  assert.ok(html.includes('today:'));
+  assert.ok(!html.includes('data-dograh-trigger-id'), 'old trigger-id snippet gone');
   assert.ok(app.includes('window.DograhWidget'));
   assert.ok(app.includes('w.start()'), 'start from click handler path');
   assert.ok(app.includes('w.end()'));

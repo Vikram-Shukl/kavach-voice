@@ -581,29 +581,19 @@
 
   <!-- Dograh Widget (verbatim generated snippet, agent Settings >
        Add to Website > Voice + Headless; allowed domain
-       kavach-voice.onrender.com; published agent version). The widget
-       widget JS reads ?token= from its own src (verified in
-       dograh-widget.js initializeWidget) and fetches
-       /api/v1/public/embed/config/<token>. NOTE 14 Dec: config API
-       returns 404 "Invalid embed token" for the trigger-id UUID
-       below, so the real embed token must be re-copied from the
-       dashboard snippet (docs: generated js.src contains it). Until
-       then the call screen surfaces the actual Dograh error and
-       falls back to browser voice. -->
+       kavach-voice.onrender.com; published agent version). The
+       widget JS reads ?token= from its own src and fetches
+       /api/v1/public/embed/config/<token>. -->
   <script>
     (function(d, s, id) {
       var js, fjs = d.getElementsByTagName(s)[0];
       if (d.getElementById(id)) return;
       js = d.createElement(s); js.id = id;
-      js.src = "https://app.dograh.com/embed/dograh-widget.js?token=18ffc6d9-4fd0-4e80-8e16-d1e70ab0acf2&apiEndpoint=https://api.dograh.com&environment=production";
+      js.src = "https://app.dograh.com/embed/dograh-widget.js?token=emb_OBURb3CtyBIVw0daXHEiO4ByLJB40lSEXxajKN4V1_g&environment=production&apiEndpoint=https://api.dograh.com";
       js.async = true;
-      js.setAttribute("data-dograh-trigger-id", "18ffc6d9-4fd0-4e80-8e16-d1e70ab0acf2");
-      js.setAttribute("data-dograh-api-endpoint", "https://api.dograh.com");
-      js.setAttribute("data-dograh-environment", "production");
       js.setAttribute("data-dograh-context", JSON.stringify({
         page_url: window.location.href,
-        user_name: "",
-        user_email: ""
+        today: new Date().toISOString().slice(0, 10)
       }));
       fjs.parentNode.insertBefore(js, fjs);
     }(document, "script", "dograh-widget"));
