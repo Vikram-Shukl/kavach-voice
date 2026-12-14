@@ -42,10 +42,18 @@ test('Hinglish install ho gayi is installed, not received', () => {
   assert.ok(C.actionsFor(s).includes('isolate_device'));
 });
 
-test('short viewport: dock cannot overlap suggestion cards', () => {
-  assert.ok(css.includes('@media (max-height:840px)'), 'short-height compression exists');
-  assert.ok(css.includes('body[data-screen="home"] .main-col{padding-bottom:312px}'),
-    'main column reserves dock clearance');
+test('structural no-overlap: composer in flow, never fixed over cards', () => {
+  assert.ok(css.includes('min-height:100dvh'), 'main column is 100dvh flex column');
+  assert.ok(css.includes('.main-col{flex:1;min-width:0;margin-left:var(--side-w);display:flex;flex-direction:column;'));
+  const dock = css.match(/\.composer-dock\{display:none;[^}]*\}/);
+  assert.ok(dock, 'composer dock rule exists');
+  assert.ok(!dock[0].includes('position:fixed'), 'composer must not be fixed over content');
+  assert.ok(dock[0].includes('margin:auto auto 0'), 'composer pinned by margin-top:auto');
+  assert.ok(!css.includes('padding-bottom:312px'), 'no padding-hack clearance left');
+  assert.ok(html.indexOf('class="composer-dock"') > html.indexOf('</main>'),
+    'composer lives inside the main column flow');
+  assert.ok(html.indexOf('class="composer-dock"') < html.indexOf('<footer'),
+    'composer before footer, inside main-col');
   assert.ok(css.includes('.sidebar{overflow-y:auto'), 'sidebar scrolls at short heights');
   assert.ok(css.includes('.side-foot{position:sticky'), 'sidebar footer pinned visible');
 });

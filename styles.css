@@ -379,8 +379,8 @@ body[data-screen="call"] .steps{display:none}
 }
 body{padding-bottom:0;background:var(--bg)}
 .app-shell{display:flex;min-height:100vh}
-.main-col{flex:1;min-width:0;margin-left:var(--side-w);padding-bottom:196px}
-body:not([data-screen="home"]) .main-col{padding-bottom:128px}
+.main-col{flex:1;min-width:0;margin-left:var(--side-w);display:flex;flex-direction:column;
+  min-height:100dvh;padding-bottom:104px}
 
 /* sidebar */
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:60;
@@ -412,12 +412,12 @@ body:not([data-screen="home"]) .main-col{padding-bottom:128px}
 .topbar-brand{margin:0;font-family:var(--display);font-size:23px}
 
 /* main column rhythm */
-.wrap{max-width:820px;padding-top:clamp(14px,3vh,34px)}
+.wrap{max-width:820px;width:100%;flex:1 0 auto;padding-top:clamp(14px,3vh,34px)}
 .footer{max-width:820px}
 .steps ol{justify-content:flex-start;padding-left:clamp(16px,4vw,32px)}
 
 /* greeting */
-.greeting{padding-top:clamp(28px,9vh,96px);max-width:760px}
+.greeting{padding-top:clamp(20px,6vh,64px);max-width:760px}
 .greet-1{font-family:var(--sans);font-weight:500;font-size:clamp(44px,7vw,60px);
   line-height:1.3;margin:0;color:var(--ink)}
 .greet-2{font-family:var(--sans);font-weight:500;font-size:clamp(30px,5vw,44px);
@@ -429,7 +429,7 @@ body:not([data-screen="home"]) .main-col{padding-bottom:128px}
 .suggest{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
   gap:18px;appearance:none;border:0;cursor:pointer;text-align:left;font:inherit;
   background:var(--surface);color:var(--ink);border-radius:16px;
-  min-height:156px;padding:18px;font-size:16.5px;font-weight:500;line-height:1.6}
+  min-height:132px;padding:18px;font-size:16.5px;font-weight:500;line-height:1.6}
 .suggest:hover{background:#E3EAF3}
 .suggest .ic{width:26px;height:26px;color:var(--green)}
 .suggest-red{background:var(--red-bg)}
@@ -437,11 +437,12 @@ body:not([data-screen="home"]) .main-col{padding-bottom:128px}
 .suggest-red .ic{color:var(--red)}
 #screen-home .privacy-note{text-align:left;margin-top:34px;max-width:44em}
 
-/* composer dock */
-.composer-dock{display:none;position:fixed;z-index:45;
-  left:calc(var(--side-w) + (100% - var(--side-w)) / 2);transform:translateX(-50%);
-  bottom:calc(88px + env(safe-area-inset-bottom));
-  width:min(820px,calc(100% - var(--side-w) - 40px))}
+/* composer dock: IN NORMAL FLOW (never fixed over content).
+   margin-top:auto pins it to the bottom of the 100dvh main column;
+   if greeting + cards are taller than the viewport the page scrolls
+   and the composer sits after the cards. Overlap is impossible. */
+.composer-dock{display:none;width:min(820px,calc(100% - 40px));
+  margin:auto auto 0;padding-top:28px}
 body[data-screen="home"] .composer-dock{display:block}
 .composer-pill{display:flex;align-items:center;gap:6px;background:var(--card);
   border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
@@ -482,7 +483,7 @@ body[data-screen="home"] .composer-dock{display:block}
   .sidebar.open{transform:none}
   .topbar{display:flex}
   .emergency-bar{left:0}
-  .composer-dock{left:50%;width:calc(100% - 24px)}
+  .composer-dock{width:calc(100% - 24px)}
   .suggest-grid{grid-template-columns:1fr 1fr}
   .suggest{min-height:132px}
   .greeting{padding-top:26px}
@@ -498,16 +499,13 @@ body[data-screen="home"] .composer-dock{display:block}
   .suggest-grid{margin-top:30px}
   .suggest{min-height:118px;padding:16px}
   #screen-home .privacy-note{font-size:14px;margin-top:22px}
-  body[data-screen="home"] .main-col{padding-bottom:252px}
 }
 body[data-screen="home"] .footer,body[data-screen="home"] .reset-row,
 body[data-screen="home"] #screen-home .privacy-note{display:none}
 .greet-2{color:#7C8A80}
 .dock-honest{margin-top:6px;font-size:13.5px}
-.composer-dock{bottom:calc(96px + env(safe-area-inset-bottom))}
 .call-controls .call-end{background:var(--red);color:#fff}
 .call-controls .call-end:hover{background:var(--red-dark)}
-body:not([data-screen="home"]) .main-col{padding-bottom:152px}
 @media (max-width:900px){
   .greeting{padding-top:14px}
   .greet-2{font-size:27px}
@@ -526,7 +524,6 @@ body:not([data-screen="home"]) .main-col{padding-bottom:152px}
 .side-foot{position:sticky;bottom:0;background:var(--surface);
   padding-bottom:calc(2px + env(safe-area-inset-bottom))}
 .dock-honest{max-width:54em}
-body[data-screen="home"] .main-col{padding-bottom:312px}
 @media (max-height:840px) and (min-width:901px){
   .wrap{padding-top:10px}
   .greeting{padding-top:16px}
@@ -534,13 +531,24 @@ body[data-screen="home"] .main-col{padding-bottom:312px}
   .greet-2{font-size:34px}
   .greet-sub{margin-top:12px;font-size:16.5px}
   .suggest-grid{margin-top:26px}
-  .suggest{min-height:118px;padding:16px;gap:12px}
+  .suggest{min-height:108px;padding:16px;gap:12px}
   .side-brand{padding-bottom:10px}
   .new-call{min-height:52px;margin-bottom:12px;padding:10px 22px}
   .side-item{min-height:48px;padding:9px 18px}
   .side-foot{padding-top:12px;gap:10px}
 }
 @media (max-width:900px){
-  body[data-screen="home"] .main-col{padding-bottom:336px}
   .suggest{min-height:96px}
 }
+
+/* ===== Structural no-overlap home (14 Dec, real-Chrome 1920x755) =====
+   Previous fix tuned padding under a fixed dock; with live Google Fonts
+   the text is taller than sandbox headless and cards still hid under the
+   pill. Now: main column is flex/min-height:100dvh, composer is in flow
+   with margin-top:auto, emergency strip space is reserved by the
+   column's bottom padding. Nothing overlays the cards. */
+body[data-screen="home"] #screen-home.is-on{display:flex;flex-direction:column}
+.suggest-grid{flex-shrink:1}
+.suggest{min-height:0}
+@media (min-width:901px){.suggest{min-height:118px}}
+@media (max-height:840px) and (min-width:901px){.suggest{min-height:104px}}
