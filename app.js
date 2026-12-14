@@ -501,6 +501,7 @@
     hero.appendChild(document.createElement('br'));
     var em = document.createElement('em'); em.textContent = t().hero2; hero.appendChild(em);
     $('storyText').placeholder = t().storyPlaceholder;
+    if ($('homeStory')) $('homeStory').placeholder = t().storyPlaceholder;
     $('familyMsg').textContent = t().familyMsg;
     renderExamples(); setMode(mode);
     updateNarrativeHint(); updateReconcile(); renderTxLabels();
@@ -521,6 +522,7 @@
   /* ---------- screens ---------- */
   var STEP_OF = { home: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4 };
   function show(name) {
+    document.body.setAttribute('data-screen', name);
     ['home', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
@@ -538,6 +540,23 @@
     b.addEventListener('click', function () { show(b.getAttribute('data-back')); });
   });
   $('goStory').addEventListener('click', function () { show('story'); });
+  /* home composer (Gemini-style): type on home, send goes straight to triage */
+  function homeSend() {
+    var v = $('homeStory').value.trim();
+    if (!v) { show('story'); $('storyText').focus(); return; }
+    $('storyText').value = v;
+    submitStory();
+  }
+  $('homeSend').addEventListener('click', homeSend);
+  $('homeStory').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); homeSend(); }
+  });
+  $('homeMic').addEventListener('click', function () {
+    show('story');
+    if (!$('voiceBtn').hidden) $('voiceBtn').click();
+    else if (!$('micBtn').hidden) $('micBtn').click();
+    else $('storyText').focus();
+  });
   $('goEmergency').addEventListener('click', function () { openEmergency(null, 'home'); });
   $('goWorksheet').addEventListener('click', function () { startGuided(); });
   $('goFileCheck').addEventListener('click', function () { show('filecheck'); });
@@ -1585,7 +1604,8 @@
     $('fcResult').hidden = true; $('fcStatus').textContent = '';
     $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
     $('recapText').textContent = ''; $('chipGroups').textContent = '';
-    $('storyText').value = ''; $('micStatus').textContent = ''; $('familyStatus').textContent = '';
+    $('storyText').value = ''; if ($('homeStory')) $('homeStory').value = '';
+    $('micStatus').textContent = ''; $('familyStatus').textContent = '';
     form.reset();
     $('txRows').textContent = ''; $('txRows').appendChild(txRow());
     $('printArea').textContent = '';

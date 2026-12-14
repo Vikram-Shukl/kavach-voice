@@ -63,7 +63,7 @@
     sentMoney: ['भेज दिए','भेज दिया','भेजे हैं','bhej diye','bhej diya','transfer kar diye','transfer kiya',
       'paid kar diya','पैसे भेज','paise bhej diye','sent the money','i paid','i sent','जमा कर दिए'],
     pending: ['pending','पेंडिंग','अटका है','atka hai','processing mein'],
-    installed: ['इंस्टॉल किया','इंस्टॉल कर','install kiya','installed','ऐप डाल लिया','ऐप डाला','app dal liya','app daal liya',
+    installed: ['इंस्टॉल किया','इंस्टॉल कर','इंस्टॉल हो','install kiya','install ho gayi','install ho gaya','install ho gya','installed','ऐप डाल लिया','ऐप डाला','app dal liya','app daal liya',
       'डाउनलोड करके खोला','download karke khola','apk','ऐप चला','app chala','permission de di','परमिशन दे दी'],
     notInstalled: ['ऐप नहीं डाला','नहीं डाला','nahi dala','nahi daala','did not install','didn\'t install','not installed','install nahi'],
     opened: ['खोला था','खोला','खोली','khola','opened','open kiya','open kar liya','सिर्फ़ खोला','सिर्फ खोला','bas khola','फ़ाइल खोली','file kholi'],
