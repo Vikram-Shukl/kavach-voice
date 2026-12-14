@@ -47,7 +47,7 @@ website guide in Hindi/English (preparation + 11 registration steps + 8 after-st
 and hands off to cybercrime.gov.in, where the user files it themselves.
 An n8n workflow can generate the same proforma, only on explicit consent. If Gemini or the network is unavailable, a deterministic
 Hindi/Hinglish engine runs the same journey and the badge honestly reads
-“Offline मदद” instead of “Gemini live”. 94 automated tests pass; all demo data
+“Offline मदद” instead of “Gemini live”. 101 automated tests pass; all demo data
 is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## What is live vs prepared (honest labels)
@@ -71,7 +71,7 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 ## Demo video script (60–90 seconds, exact clicks/lines)
 
 Setup: open https://kavach-voice.onrender.com a minute early (free-plan
-cold start ~50s after idle), Hindi default, badge “Gemini live” visible.
+cold start ~50s after idle), English default with 11-language switcher, badge “Gemini live” visible.
 Fictional data only.
 Never dial 1930, never submit anything.
 
@@ -154,7 +154,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-94 automated tests cover the PRD cases, negations, paraphrases, corrections
+101 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the

@@ -31,7 +31,7 @@ _limiter = converse.RateLimiter(limit=20, window=60)
 STATIC = {
     "/": "index.html", "/index.html": "index.html", "/deck.html": "deck.html",
     "/styles.css": "styles.css", "/app.js": "app.js", "/core.js": "core.js",
-    "/filecheck.js": "filecheck.js",
+    "/filecheck.js": "filecheck.js", "/i18n.js": "i18n.js",
 }
 
 

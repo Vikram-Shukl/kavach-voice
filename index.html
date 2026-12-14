@@ -1,43 +1,55 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>कवच Kavach — Kavach se baat kijiye · Calling agent</title>
-<meta name="description" content="Hindi-first cyber first aid. Tell what happened, get one safe step, prepare a private complaint worksheet. Not a government service.">
+<title>Kavach — Talk to Kavach · Calling agent</title>
+<meta name="description" content="Cyber first aid in your language. Tell what happened, get one safe step, prepare a private complaint worksheet. Not a government service.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 56'%3E%3Cpath d='M24 2 44 9v18c0 13-8.5 22.5-20 27C12.5 49.5 4 40 4 27V9Z' fill='none' stroke='%23175C3F' stroke-width='4'/%3E%3Cpath d='M15 27.5 21.5 34 34 19' fill='none' stroke='%23C77F0A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">मुख्य भाग पर जाएँ / Skip to main</a>
+<a class="skip" href="#main">Skip to main content</a>
 
 <div class="app-shell">
 <aside class="sidebar" id="sidebar" aria-label="Kavach menu">
   <div class="side-brand">
     <svg class="shield" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2 44 9v18c0 13-8.5 22.5-20 27C12.5 49.5 4 40 4 27V9Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27.5 21.5 34 34 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div>
-      <p class="brand-name">कवच <span class="brand-en">KAVACH</span></p>
-      <p class="brand-sub" id="brandSub">साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है</p>
+      <p class="brand-name">Kavach</p>
+      <p class="brand-sub" id="brandSub">Cyber first aid · Not a government service</p>
     </div>
   </div>
-  <button type="button" class="new-call" id="navNewCall"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="navNewCall">नई call</span></button>
+  <button type="button" class="new-call" id="navNewCall"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="navNewCall">New call</span></button>
   <nav class="side-nav" aria-label="Features">
-    <button type="button" class="side-item" id="navCall"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="navCall">Call करें</span></button>
-    <button type="button" class="side-item" id="goFileCheck"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="navFile">फ़ाइल चेक</span></button>
-    <button type="button" class="side-item" id="goSafety"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="navSafety">महिला सुरक्षा</span></button>
+    <button type="button" class="side-item" id="navCall"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="navCall">Call</span></button>
+    <button type="button" class="side-item" id="goFileCheck"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="navFile">File check</span></button>
+    <button type="button" class="side-item" id="goSafety"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="navSafety">Women safety</span></button>
     <button type="button" class="side-item" id="goGuide"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="navGuide">Website guide</span></button>
-    <button type="button" class="side-item" id="goLinkCheck"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="navLink">Link / नंबर चेक</span></button>
-    <button type="button" class="side-item" id="goWorksheet"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12h5M10 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="navComplaint">शिकायत तैयार करें</span></button>
+    <button type="button" class="side-item" id="goLinkCheck"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="navLink">Link / number check</span></button>
+    <button type="button" class="side-item" id="goWorksheet"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12h5M10 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="navComplaint">Prepare complaint</span></button>
   </nav>
   <div class="side-foot">
-    <p class="mode-badge" id="modeBadge" role="status">Offline मदद</p>
-    <div class="lang-switch" role="group" aria-label="Language / भाषा">
-      <button type="button" id="langHi" class="lang-btn is-on" aria-pressed="true">हिंदी</button>
-      <button type="button" id="langEn" class="lang-btn" aria-pressed="false">English</button>
-    </div>
+    <p class="mode-badge" id="modeBadge" role="status">Offline help</p>
+    <label class="lang-field">
+      <span class="lang-label" data-i18n="langLabel">Language</span>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+      </select>
+    </label>
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
@@ -46,7 +58,7 @@
   <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
     <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
-  <p class="topbar-brand">कवच <span class="brand-en">KAVACH</span></p>
+  <p class="topbar-brand">Kavach</p>
 </header>
 
 <nav class="steps" aria-label="Progress">
@@ -63,16 +75,16 @@
   <!-- HOME: Gemini-style greeting + suggestion cards; composer dock below -->
   <section id="screen-home" class="screen is-on" aria-labelledby="homeTitle">
     <div class="greeting">
-      <h1 id="homeTitle" class="greet-1" data-i18n="greet1">नमस्ते</h1>
-      <p class="greet-2" data-i18n="greet2">कवच से बात कीजिए — क्या हुआ?</p>
+      <h1 id="homeTitle" class="greet-1" data-i18n="greet1">Namaste</h1>
+      <p class="greet-2" data-i18n="greet2">Talk to Kavach — what happened?</p>
       <p class="greet-sub" data-i18n="callSub">Cyber ठगी में पहला कदम — बोलकर बताइए, क्या हुआ। OTP, PIN या पासवर्ड मत बताइए।</p>
     </div>
 
     <div class="suggest-grid">
-      <button type="button" class="suggest" id="sugFile"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sugFile">फ़ाइल आई है — खोलूँ या नहीं?</span></button>
-      <button type="button" class="suggest suggest-red" id="goEmergency"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="sugMoney">पैसे कट गए हैं</span></button>
-      <button type="button" class="suggest" id="sugSafety"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="sugSafety">कोई परेशान कर रहा है</span></button>
-      <button type="button" class="suggest" id="sugGuide"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="sugGuide">Website पर शिकायत</span></button>
+      <button type="button" class="suggest" id="sugFile"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sugFile">A file arrived — open it or not?</span></button>
+      <button type="button" class="suggest suggest-red" id="goEmergency"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="sugMoney">Money was cut</span></button>
+      <button type="button" class="suggest" id="sugSafety"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="sugSafety">Someone is harassing me</span></button>
+      <button type="button" class="suggest" id="sugGuide"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="sugGuide">Complaint on the website</span></button>
     </div>
 
     <p class="privacy-note" data-i18n="privacyNote">आपकी लिखी बात इस डिवाइस से बाहर नहीं जाती। कोई खाता नहीं, कोई अपलोड नहीं। बोलकर लिखने वाला बटन ब्राउज़र की सेवा है — वह आवाज़ क्लाउड पर भेज सकती है, इसलिए वह अलग से लिखा है।</p>
@@ -128,8 +140,8 @@
     <h2 id="storyTitle" class="h2" data-i18n="storyTitle">क्या हुआ, अपने शब्दों में लिखिए</h2>
     <p class="lede" data-i18n="storyHint">जैसे किसी अपने को बताते हैं। नाम, नंबर, OTP या पासवर्ड मत लिखिए। रुककर सोच सकते हैं — कोई जल्दी नहीं।</p>
 
-    <label class="field-label" for="storyText" data-i18n="storyLabel">आपकी बात</label>
-    <textarea id="storyText" rows="6" autocomplete="off" placeholder="जैसे: मामा के नंबर से शादी का कार्ड आया…"></textarea>
+    <label class="field-label" for="storyText" data-i18n="storyLabel">Your account</label>
+    <textarea id="storyText" rows="6" autocomplete="off" placeholder="Example: A wedding card came from my uncle’s number…"></textarea>
 
     <button type="button" class="btn btn-primary btn-big" id="voiceBtn" hidden>
       <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -281,7 +293,7 @@
         <legend data-i18n="wsSecPerson">आप और घटना</legend>
         <div class="grid2">
           <label><span data-i18n="fReporter">शिकायत करने वाले का नाम</span><input name="reporter" autocomplete="off"></label>
-          <label><span data-i18n="fRelation">पीड़ित से रिश्ता</span><input name="relation" autocomplete="off" placeholder="स्वयं / पिता / माता…"></label>
+          <label><span data-i18n="fRelation">पीड़ित से रिश्ता</span><input name="relation" autocomplete="off" placeholder="Self / father / mother…"></label>
           <label><span data-i18n="fVictim">पीड़ित का नाम (अगर अलग है)</span><input name="victim" autocomplete="off"></label>
           <label><span data-i18n="fContact">संपर्क नंबर (अपना)</span><input name="contact" inputmode="tel" autocomplete="off"></label>
           <label><span data-i18n="fDate">घटना की तारीख़</span><input name="date" type="date"></label>
@@ -330,7 +342,7 @@
         <legend data-i18n="wsSecSuspect">संदिग्ध जानकारी और सबूत</legend>
         <div class="grid2">
           <label><span data-i18n="fSuspect">दिखा हुआ नंबर / नाम (जैसा दिखा)</span><input name="suspect" autocomplete="off"></label>
-          <label><span data-i18n="fEvidence">सबूत क्या-क्या संभालकर रखा है</span><input name="evidence" autocomplete="off" placeholder="स्क्रीनशॉट, बैंक SMS…"></label>
+          <label><span data-i18n="fEvidence">सबूत क्या-क्या संभालकर रखा है</span><input name="evidence" autocomplete="off" placeholder="Screenshots, bank SMS…"></label>
         </div>
         <label class="full"><span data-i18n="fNarrative">शिकायत का विवरण (अपने शब्दों में)</span>
           <textarea name="narrative" id="narrative" rows="6"></textarea></label>
@@ -428,7 +440,7 @@
     <p class="warn-box" data-i18n="fcLocalBadge">फ़ाइल आपके फ़ोन/कंप्यूटर पर ही चेक होती है — कहीं भी भेजी नहीं जाती, खोली भी नहीं जाती।</p>
     <p class="lede" data-i18n="fcLede">फ़ाइल चुनिए। कवच नाम और अंदर की बनावट देखकर खतरे के संकेत बताएगा। पासवर्ड से बंद फ़ाइल के अंदर कोई नहीं देख सकता — ऑनलाइन स्कैनर भी नहीं — इसलिए बंद फ़ाइल का जवाब हमेशा “पता नहीं” होगा, “सुरक्षित” कभी नहीं।</p>
 
-    <div class="drop-zone" id="fcDrop" tabindex="0" role="button" aria-label="File choose karein / Choose a file">
+    <div class="drop-zone" id="fcDrop" tabindex="0" role="button" aria-label="Choose a file">
       <svg viewBox="0 0 24 24" class="ic drop-ic" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5L7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <p class="drop-main" data-i18n="fcDropMain">फ़ाइल यहाँ रखें या चुनने के लिए दबाएँ</p>
       <p class="drop-sub" data-i18n="fcDropSub">25 MB तक · फ़ाइल खोली या चलाई नहीं जाएगी</p>
@@ -510,7 +522,7 @@
     <h2 id="lcTitle" class="h2" data-i18n="lcTitle">यह link या नंबर सुरक्षित है?</h2>
     <p class="lede" data-i18n="lcLede">Link, नंबर या UPI ID यहाँ चिपकाइए। कवच बनावट के संकेत देखेगा — कुछ भी बाहर नहीं भेजा जाएगा, link खोला भी नहीं जाएगा।</p>
     <label class="field-label" for="lcInput" data-i18n="lcLabel">Link / नंबर / UPI ID</label>
-    <input id="lcInput" autocomplete="off" placeholder="जैसे: sbi-kyc-update.xyz या 98XXXXXXXX">
+    <input id="lcInput" autocomplete="off" placeholder="Example: sbi-kyc-update.xyz or 98XXXXXXXX">
     <button type="button" class="btn btn-primary btn-big" id="lcCheck" data-i18n="lcCheck">जाँच करें</button>
     <div id="lcResult" hidden>
       <div class="verdict-card" id="lcVerdictCard">
@@ -532,15 +544,15 @@
 <!-- Composer dock (home only): Gemini pill + prominent Call -->
 <div class="composer-dock" id="composerDock">
   <div class="composer-pill">
-    <label class="sr-only" for="homeStory" data-i18n="storyLabel">आपकी बात</label>
-    <textarea id="homeStory" rows="1" autocomplete="off" placeholder="यहाँ लिखिए…"></textarea>
-    <button type="button" class="composer-mic" id="homeMic" aria-label="बोलकर बताएँ">
+    <label class="sr-only" for="homeStory" data-i18n="storyLabel">Your account</label>
+    <textarea id="homeStory" rows="1" autocomplete="off" placeholder="Type here…"></textarea>
+    <button type="button" class="composer-mic" id="homeMic" aria-label="Speak instead">
       <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <button type="button" class="composer-call" id="startCall">
-      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="callStart">Call शुरू करें</span>
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="callStart">Start call</span>
     </button>
-    <button type="button" class="composer-send" id="homeSend" aria-label="आगे बढ़ें">
+    <button type="button" class="composer-send" id="homeSend" aria-label="Send">
       <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
@@ -558,14 +570,15 @@
 <!-- Emergency ticket: always visible, works offline, no model needed -->
 <div class="emergency-bar" role="region" aria-label="Emergency help">
   <a class="ticket" href="tel:1930">
-    <span class="ticket-label" data-i18n="ticketLabel">पैसे कटे या धमकी?</span>
+    <span class="ticket-label" data-i18n="ticketLabel">Money cut or threats?</span>
     <span class="ticket-number">1930</span>
-    <span class="ticket-sub" data-i18n="ticketSub">राष्ट्रीय साइबर हेल्पलाइन · बैंक को भी बताएँ</span>
+    <span class="ticket-sub" data-i18n="ticketSub">National cyber helpline · Tell your bank too</span>
   </a>
 </div>
 
 <div id="printArea" aria-hidden="true"></div>
 
+<script src="i18n.js"></script>
 <script src="core.js"></script>
 <script src="filecheck.js"></script>
 <script src="app.js"></script>

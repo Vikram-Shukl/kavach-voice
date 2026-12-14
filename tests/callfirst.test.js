@@ -14,10 +14,11 @@ const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
 test('Gemini shell: sidebar, nayi call, nav, status + language at bottom', () => {
   for (const id of ['sidebar', 'navNewCall', 'navCall', 'goFileCheck', 'goSafety',
-    'goGuide', 'goLinkCheck', 'goWorksheet', 'modeBadge', 'langHi', 'langEn', 'hamburger']) {
+    'goGuide', 'goLinkCheck', 'goWorksheet', 'modeBadge', 'langSelect', 'hamburger']) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
-  assert.ok(html.includes('नई call'));
+  assert.ok(html.includes('New call'));
+  assert.ok(html.includes('हिन्दी (Hindi)'), 'Hindi in language switcher');
   assert.ok(css.includes('.sidebar{position:fixed'));
   assert.ok(css.includes('@media (max-width:900px)'));
   assert.ok(app.includes("$('navNewCall').addEventListener('click', function () { startCall(); })"));
@@ -25,14 +26,14 @@ test('Gemini shell: sidebar, nayi call, nav, status + language at bottom', () =>
 });
 
 test('home: Namaste greeting + 4 suggestion cards + composer pill with Call', () => {
-  assert.ok(html.includes('नमस्ते'));
-  assert.ok(html.includes('कवच से बात कीजिए — क्या हुआ?'));
+  assert.ok(html.includes('Namaste'));
+  assert.ok(html.includes('Talk to Kavach — what happened?'));
   for (const id of ['sugFile', 'goEmergency', 'sugSafety', 'sugGuide']) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
   assert.ok(html.includes('class="composer-dock"'));
   assert.ok(html.includes('class="composer-call" id="startCall"'));
-  assert.ok(html.includes('Call शुरू करें'));
+  assert.ok(html.includes('Start call'));
   assert.ok(html.includes('id="homeStory"')); // typing still works
   assert.ok(app.includes("$('startCall').addEventListener('click', startCall)"));
   assert.ok(css.includes('body[data-screen="home"] .composer-dock{display:block}'));

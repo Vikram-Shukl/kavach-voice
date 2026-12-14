@@ -8,7 +8,7 @@
 
   var T = {
     hi: {
-      brandSub: 'साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है',
+      brandSub: 'साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है', langLabel: 'भाषा',
       step1: 'बताएँ', step2: 'जाँचें', step3: 'एक कदम', step4: 'शिकायत',
       kicker: 'घबराइए मत · एक-एक कदम',
       hero1: 'कवच से', hero2: 'बात कीजिए',
@@ -231,7 +231,7 @@
       sfSummary: function (parts) { return 'मुझे ऑनलाइन परेशान किया जा रहा है। ' + parts.join(' '); }
     },
     en: {
-      brandSub: 'Cyber first aid · Not a government service',
+      brandSub: 'Cyber first aid · Not a government service', langLabel: 'Language',
       step1: 'Tell', step2: 'Check', step3: 'One step', step4: 'Complaint',
       kicker: 'Do not panic · One step at a time',
       hero1: 'Talk to', hero2: 'Kavach',
@@ -501,7 +501,15 @@
       en: { t: 'Take no risky step right now', w: 'No clear danger is established from your account, and that is okay. Do not open unknown links, share any code, or send money under pressure.', c: 'You have opened no file, shared no code and sent no money.', b: 'Still uneasy? Tell someone you trust, or call 1930 for advice.' } }
   };
 
-  var lang = 'hi';
+  var I18N = window.KavachI18n || { LANGS: [], SHELL: {}, isSupported: function () { return false; }, locale: function () { return 'en-IN'; } };
+  var lang = 'en'; /* English is the default UI language */
+  try {
+    var savedLang = window.localStorage && localStorage.getItem('kavach-lang');
+    if (savedLang && I18N.isSupported(savedLang)) lang = savedLang;
+    var urlLang = new URLSearchParams(location.search).get('lang');
+    if (urlLang && I18N.isSupported(urlLang)) lang = urlLang;
+  } catch (e) { /* private mode: stay on English default */ }
+  function contentLang() { return (lang === 'hi' || lang === 'hinglish') ? 'hi' : 'en'; }
   var state = null;          /* extracted/corrected incident state */
   var approved = false;      /* recap approval; cleared on any correction */
   var plan = [];             /* ordered action ids */
@@ -526,7 +534,14 @@
       .catch(function () { setMode('offline_deterministic'); });
   }
 
-  function t() { return T[lang]; }
+  function t() {
+    var base = T[contentLang()];
+    var shell = I18N.SHELL[lang];
+    if (!shell) return base;
+    var merged = {}; Object.keys(base).forEach(function (k) { merged[k] = base[k]; });
+    Object.keys(shell).forEach(function (k) { merged[k] = shell[k]; });
+    return merged;
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -537,13 +552,11 @@
   /* ---------- language ---------- */
   function applyLang() {
     if (typeof resetArmed !== 'undefined' && resetArmed) disarmReset();
-    document.documentElement.lang = lang;
-    document.title = lang === 'hi' ? 'कवच Kavach — Kavach se baat kijiye · Calling agent' : 'Kavach — Talk to Kavach · Calling agent';
+    document.documentElement.lang = lang === 'hinglish' ? 'hi' : lang;
+    document.title = 'Kavach — Talk to Kavach · Calling agent';
     $('brandSub').textContent = t().brandSub;
-    $('langHi').classList.toggle('is-on', lang === 'hi');
-    $('langEn').classList.toggle('is-on', lang === 'en');
-    $('langHi').setAttribute('aria-pressed', String(lang === 'hi'));
-    $('langEn').setAttribute('aria-pressed', String(lang === 'en'));
+    var sel = $('langSelect'); if (sel && sel.value !== lang) sel.value = lang;
+    try { localStorage.setItem('kavach-lang', lang); } catch (e) {}
     document.querySelectorAll('[data-i18n]').forEach(function (n) {
       var v = t()[n.getAttribute('data-i18n')];
       if (typeof v === 'string') n.textContent = v;
@@ -561,11 +574,12 @@
     if (guidedQueue.length && $('screen-guided').classList.contains('is-on')) renderGuided();
     if (currentProforma && $('screen-proforma').classList.contains('is-on') && guidedAnswers) {
       var v = C.validateComplaint(guidedAnswers);
-      renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, lang));
+      renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, contentLang()));
     }
   }
-  $('langHi').addEventListener('click', function () { lang = 'hi'; applyLang(); });
-  $('langEn').addEventListener('click', function () { lang = 'en'; applyLang(); });
+  if ($('langSelect')) $('langSelect').addEventListener('change', function () {
+    if (I18N.isSupported(this.value)) { lang = this.value; applyLang(); }
+  });
 
   /* ---------- screens ---------- */
   var STEP_OF = { home: 1, call: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4, linkcheck: 2 };
@@ -579,6 +593,15 @@
       var n = Number(li.getAttribute('data-step'));
       li.classList.toggle('is-on', n === step);
       li.classList.toggle('is-done', n < step);
+    });
+    var NAV_OF = { home: 'navCall', call: 'navCall', story: 'navCall', emergency: 'navCall',
+      recap: 'navCall', action: 'navCall', after: 'navComplaint', family: 'navComplaint',
+      worksheet: 'navComplaint', guided: 'navComplaint', proforma: 'navComplaint',
+      filecheck: 'goFileCheck', safety: 'goSafety', guide: 'goGuide', linkcheck: 'goLinkCheck' };
+    document.querySelectorAll('.side-item').forEach(function (b) {
+      var on = b.id === NAV_OF[name];
+      b.classList.toggle('is-active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
     var h = document.querySelector('#screen-' + name + ' h1, #screen-' + name + ' h2');
@@ -610,7 +633,7 @@
   /* ---------- website guide (prep + 11 steps + after) ---------- */
   var guideReturn = 'home';
   function renderGuide() {
-    var g = C.websiteGuide(lang);
+    var g = C.websiteGuide(contentLang());
     var fill = function (id, items) {
       var box = $(id); if (!box) return; box.textContent = '';
       items.forEach(function (x) { box.appendChild(el('li', null, x)); });
@@ -649,7 +672,7 @@
 
   /* link/number/UPI structural check — local only, link never opened */
   function checkLink(raw) {
-    var hi = lang === 'hi', s = raw.trim(), sig = [];
+    var hi = contentLang() === 'hi', s = raw.trim(), sig = [];
     function add(level, h, e) { sig.push({ level: level, text: hi ? h : e }); }
     var digits = s.replace(/\D/g, '');
     if (/^[\w.+-]+@[a-zA-Z]{2,}$/.test(s) && !/\./.test(s.split('@')[1])) {
@@ -726,7 +749,7 @@
     if (!SR) return;
     if (window.speechSynthesis) speechSynthesis.cancel(); /* barge-in */
     recog = new SR();
-    recog.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    recog.lang = I18N.locale(lang);
     recog.interimResults = true;
     var got = false;
     recog.onstart = function () {
@@ -778,7 +801,7 @@
   $('micBtn').addEventListener('click', function () {
     if (listening && recog) { recog.stop(); return; }
     recog = new SR();
-    recog.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    recog.lang = I18N.locale(lang);
     recog.interimResults = false;
     recog.onstart = function () { listening = true; $('micStatus').textContent = t().micListening; };
     recog.onresult = function (e) {
@@ -796,7 +819,7 @@
     if (!window.speechSynthesis) { if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'; u.rate = 0.95;
+    u.lang = I18N.locale(lang); u.rate = 0.95;
     u.onend = u.onerror = function () { if (onDone) onDone(); };
     speechSynthesis.speak(u);
   }
@@ -854,7 +877,7 @@
   function renderCallPlan() {
     var box = $('callPlan'); box.textContent = ''; box.hidden = false;
     var acts = C.actionsFor(state);
-    var first = acts.length ? ACTIONS[acts[0]][lang] : null;
+    var first = acts.length ? ACTIONS[acts[0]][contentLang()] : null;
     box.appendChild(el('h3', null, t().callPlanT + (first ? ': ' + first.t : '')));
     if (first) box.appendChild(el('p', null, t().why + ': ' + first.w));
     var b = el('button', 'btn btn-primary btn-big', t().callSeeSteps);
@@ -881,7 +904,7 @@
   });
   $('readRecap').addEventListener('click', function () { speak($('recapText').textContent); });
   $('readAction').addEventListener('click', function () {
-    var a = ACTIONS[plan[planIndex]][lang];
+    var a = ACTIONS[plan[planIndex]][contentLang()];
     speak(a.t + '. ' + t().why + ': ' + a.w);
   });
 
@@ -942,7 +965,7 @@
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch('/api/converse', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ story: story, language: lang, revision: myRevision }),
+      body: JSON.stringify({ story: story, language: contentLang(), revision: myRevision }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (out) {
       if (timer) clearTimeout(timer);
@@ -981,7 +1004,7 @@
   function renderRecap(resetQuestions) {
     if (!state) return;
     if (resetQuestions) questionsLeft = C.clarifyingQuestions(state);
-    $('recapText').textContent = (geminiRecap && geminiRecap[lang]) || C.recap(state, lang);
+    $('recapText').textContent = (geminiRecap && geminiRecap[contentLang()]) || C.recap(state, contentLang());
     var hint = $('geminiHint');
     hint.hidden = !geminiHint;
     if (geminiHint) hint.textContent = t().hintPrefix + geminiHint;
@@ -1050,7 +1073,7 @@
     plan = C.actionsFor(state); planIndex = 0; planStatus = {};
     renderAction(); show('action');
     if (voiceMode) {
-      var a = ACTIONS[plan[0]][lang];
+      var a = ACTIONS[plan[0]][contentLang()];
       speak(a.t + '. ' + t().why + ': ' + a.w);
     }
   });
@@ -1058,7 +1081,7 @@
   /* ---------- one action at a time ---------- */
   function renderAction() {
     if (!plan.length) return;
-    var id = plan[planIndex], a = ACTIONS[id][lang];
+    var id = plan[planIndex], a = ACTIONS[id][contentLang()];
     $('actionProgress').textContent = t().progress(planIndex + 1, plan.length);
     $('actionTitle').textContent = a.t;
     $('actionWhy').textContent = a.w;
@@ -1067,7 +1090,7 @@
     var list = $('planList'); list.textContent = '';
     plan.forEach(function (pid, i) {
       var li = el('li', planStatus[pid] === 'done' || planStatus[pid] === 'blocked-done' ? 'is-done'
-        : planStatus[pid] === 'skipped' ? 'is-blocked' : '', ACTIONS[pid][lang].t);
+        : planStatus[pid] === 'skipped' ? 'is-blocked' : '', ACTIONS[pid][contentLang()].t);
       if (i === planIndex) li.style.fontWeight = '700';
       list.appendChild(li);
     });
@@ -1079,7 +1102,7 @@
   }
   $('actionDone').addEventListener('click', function () { advance('done'); });
   $('actionBlocked').addEventListener('click', function () {
-    var a = ACTIONS[plan[planIndex]][lang];
+    var a = ACTIONS[plan[planIndex]][contentLang()];
     $('blockedText').textContent = a.b;
     $('blockedBox').hidden = false;
     $('blockedBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1159,7 +1182,7 @@
   function prefillWorksheet() {
     if (!state) return;
     if (state.speaker_role === 'helper' && !form.elements.relation.value)
-      form.elements.relation.value = lang === 'hi' ? 'परिवार का सदस्य (मदद कर रहे हैं)' : 'Family member (helping)';
+      form.elements.relation.value = contentLang() === 'hi' ? 'परिवार का सदस्य (मदद कर रहे हैं)' : 'Family member (helping)';
     if (!form.elements.category.value) {
       if (state.money_lost === 'yes') form.elements.category.value = 'financial';
       else if (state.account_misuse === 'yes') form.elements.category.value = 'account';
@@ -1295,9 +1318,9 @@
       options: [['yes','हाँ, एक और है','Yes, one more'],['no','नहीं, बस यही','No, that is all']] }
   ];
   function startGuided() {
-    guidedAnswers = { transactions: [], evidence: [], language: lang };
+    guidedAnswers = { transactions: [], evidence: [], language: contentLang() };
     if (state) {
-      guidedAnswers.what_happened = C.recap(state, lang);
+      guidedAnswers.what_happened = C.recap(state, contentLang());
       if (state.money_lost) guidedAnswers.money_lost = state.money_lost;
       if (state.account_misuse === 'yes' || state.file_action !== 'unknown') guidedAnswers.channel = 'whatsapp';
       if (state.speaker_role === 'helper') guidedAnswers.relation = 'family';
@@ -1315,8 +1338,8 @@
     if (!q) { finishGuided(); return; }
     $('guidedProgress').textContent = t().guidedProgress(guidedIndex + 1, guidedTotal());
     $('guidedBarFill').style.width = Math.round((guidedIndex + 1) / guidedTotal() * 100) + '%';
-    $('guidedTitle').textContent = q[lang];
-    $('guidedHint').textContent = (lang === 'hi' ? q.hintHi : q.hintEn) || '';
+    $('guidedTitle').textContent = q[contentLang()];
+    $('guidedHint').textContent = (contentLang() === 'hi' ? q.hintHi : q.hintEn) || '';
     $('guidedStatus').textContent = '';
     var box = $('guidedInput'); box.textContent = '';
     var cur = guidedAnswers[q.key];
@@ -1324,7 +1347,7 @@
       var seg = el('div', 'guided-options'); seg.setAttribute('role', 'group');
       q.options.forEach(function (opt) {
         var b = el('button', 'guided-option' + (cur === opt[0] ? ' is-on' : ''),
-          lang === 'hi' ? opt[1] : opt[2]);
+          contentLang() === 'hi' ? opt[1] : opt[2]);
         b.type = 'button'; b.setAttribute('data-value', opt[0]);
         b.setAttribute('aria-pressed', String(cur === opt[0]));
         b.addEventListener('click', function () {
@@ -1344,7 +1367,7 @@
         cb.type = 'checkbox'; cb.value = opt[0];
         cb.checked = (guidedAnswers.evidence || []).indexOf(opt[0]) !== -1;
         label.appendChild(cb);
-        label.appendChild(el('span', null, lang === 'hi' ? opt[1] : opt[2]));
+        label.appendChild(el('span', null, contentLang() === 'hi' ? opt[1] : opt[2]));
         wrap.appendChild(label);
       });
       box.appendChild(wrap);
@@ -1417,20 +1440,20 @@
     delete a._tx;
     if (!a.category) a.category = a.money_lost === 'yes' ? 'financial'
       : a.money_lost === 'no' ? 'attempt' : '';
-    a.language = lang;
+    a.language = contentLang();
     answersToForm(a);
     var v = C.validateComplaint(a);
-    currentProforma = C.buildProforma(v.ok ? v.answers : a, lang);
+    currentProforma = C.buildProforma(v.ok ? v.answers : a, contentLang());
     renderProforma(currentProforma);
     show('proforma');
   }
   function answersToForm(a) {
     var f = form.elements;
     f.reporter.value = a.reporter_name || '';
-    f.relation.value = { self: lang === 'hi' ? 'स्वयं' : 'Self',
-      father: lang === 'hi' ? 'पिता' : 'Father', mother: lang === 'hi' ? 'माता' : 'Mother',
-      family: lang === 'hi' ? 'परिवार का सदस्य' : 'Family member',
-      other: lang === 'hi' ? 'अन्य' : 'Other' }[a.relation] || a.relation || '';
+    f.relation.value = { self: contentLang() === 'hi' ? 'स्वयं' : 'Self',
+      father: contentLang() === 'hi' ? 'पिता' : 'Father', mother: contentLang() === 'hi' ? 'माता' : 'Mother',
+      family: contentLang() === 'hi' ? 'परिवार का सदस्य' : 'Family member',
+      other: contentLang() === 'hi' ? 'अन्य' : 'Other' }[a.relation] || a.relation || '';
     f.victim.value = a.victim_name || '';
     f.contact.value = a.contact_mobile || '';
     f.date.value = a.incident_date || '';
@@ -1454,7 +1477,7 @@
       }
     });
     if (a.transactions && a.transactions[0]) f.bank.value = a.transactions[0].bank || '';
-    $('narrative').value = C.draftNarrative(a, lang);
+    $('narrative').value = C.draftNarrative(a, contentLang());
     invalidateReview(); updateReconcile(); updateNarrativeHint();
   }
   function answersFromForm() {
@@ -1473,7 +1496,7 @@
       evidence: f.evidence.value.trim() ? ['other'] : [],
       reporter_name: f.reporter.value.trim(), victim_name: f.victim.value.trim(),
       relation: f.relation.value.trim(), contact_mobile: f.contact.value.trim(),
-      state: '', district: '', place: f.place.value.trim(), language: lang
+      state: '', district: '', place: f.place.value.trim(), language: contentLang()
     };
   }
 
@@ -1491,7 +1514,7 @@
       }
       var row = el('div', 'proforma-row');
       var main = el('div', 'proforma-main');
-      main.appendChild(el('p', 'proforma-label', lang === 'hi' ? fld.label_hi : fld.label_en));
+      main.appendChild(el('p', 'proforma-label', contentLang() === 'hi' ? fld.label_hi : fld.label_en));
       main.appendChild(el('p', 'proforma-value' + (fld.value ? '' : ' is-empty'),
         fld.value || t().emptyField));
       row.appendChild(main);
@@ -1512,8 +1535,8 @@
     $('proformaNarrative').value = p.narrative_portal_safe;
     $('proformaNarrativeHint').textContent = t().narrativeHint(p.narrative_chars);
     var cl = $('proformaChecklist'); cl.textContent = '';
-    p.checklist.forEach(function (c) { cl.appendChild(el('li', null, lang === 'hi' ? c.hi : c.en)); });
-    var g = C.websiteGuide(lang);
+    p.checklist.forEach(function (c) { cl.appendChild(el('li', null, contentLang() === 'hi' ? c.hi : c.en)); });
+    var g = C.websiteGuide(contentLang());
     var pr = $('proformaPrep'); pr.textContent = '';
     (p.portal_prep || g.prep).forEach(function (x) { pr.appendChild(el('li', null, x)); });
     var st = $('proformaSteps'); st.textContent = '';
@@ -1548,7 +1571,7 @@
   }
   $('proformaDownload').addEventListener('click', function () {
     if (!currentProforma || !requireProformaReview()) return;
-    var blob = new Blob([C.proformaText(currentProforma, lang)],
+    var blob = new Blob([C.proformaText(currentProforma, contentLang())],
       { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -1558,7 +1581,7 @@
   });
   $('proformaPrint').addEventListener('click', function () {
     if (!currentProforma || !requireProformaReview()) return;
-    $('printArea').textContent = C.proformaText(currentProforma, lang);
+    $('printArea').textContent = C.proformaText(currentProforma, contentLang());
     window.print();
   });
   $('wsGuided').addEventListener('click', startGuided);
@@ -1566,13 +1589,13 @@
     var a = answersFromForm();
     guidedAnswers = a;
     var v = C.validateComplaint(a);
-    renderProforma(C.buildProforma(v.ok ? v.answers : a, lang));
+    renderProforma(C.buildProforma(v.ok ? v.answers : a, contentLang()));
     show('proforma');
   });
   var n8nArmed = false, n8nTimer = null;
   $('n8nBtn').addEventListener('click', function () {
     var a = guidedAnswers || answersFromForm();
-    a.language = lang;
+    a.language = contentLang();
     if (!/^https?:$/.test(location.protocol) || !window.fetch) {
       $('n8nStatus').textContent = t().n8nLocal; return;
     }
@@ -1612,14 +1635,14 @@
     var r = fcResult;
     $('fcResult').hidden = false;
     $('fcVerdictCard').className = 'verdict-card v-' + r.verdict;
-    $('fcVerdict').textContent = r.verdict_text[lang];
+    $('fcVerdict').textContent = r.verdict_text[contentLang()];
     $('fcFileLine').textContent = r.name + ' · ' +
       t().fcSizeLabel(Math.max(1, Math.round(r.size / 1024))) +
       ' · ' + r.detected.toUpperCase();
     $('fcHashLine').textContent = fcHash ? t().fcHashLabel + fcHash : '';
     var list = $('fcSignals'); list.textContent = '';
     r.signals.forEach(function (s) {
-      list.appendChild(el('li', 'sig-' + s.level, s[lang]));
+      list.appendChild(el('li', 'sig-' + s.level, s[contentLang()]));
     });
     $('fcNoSignals').hidden = r.signals.length > 0;
     $('fcInstalledYes').classList.toggle('is-on', fcInstalled === true);
@@ -1704,15 +1727,15 @@
   $('fcToComplaint').addEventListener('click', function () {
     if (!fcResult) return;
     var note = t().fcEvidenceNote(fcResult.name, fcHash || '—',
-      fcResult.verdict_text[lang]);
+      fcResult.verdict_text[contentLang()]);
     form.elements.evidence.value = note;
-    if (!guidedAnswers) guidedAnswers = { transactions: [], evidence: [], language: lang };
+    if (!guidedAnswers) guidedAnswers = { transactions: [], evidence: [], language: contentLang() };
     guidedAnswers.suspect_file = fcResult.name + ' | SHA-256: ' + (fcHash || '—');
     if ((guidedAnswers.evidence || []).indexOf('other') === -1)
       guidedAnswers.evidence = (guidedAnswers.evidence || []).concat(['other']);
-    guidedAnswers.language = lang;
+    guidedAnswers.language = contentLang();
     var v = C.validateComplaint(guidedAnswers);
-    renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, lang));
+    renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, contentLang()));
     show('proforma');
   });
 
@@ -1757,7 +1780,7 @@
     });
   }
   $('sfToProforma').addEventListener('click', function () {
-    var hi = lang === 'hi', parts = [];
+    var hi = contentLang() === 'hi', parts = [];
     if (sfAnswers.platform) parts.push((hi ? 'Yeh ' : 'This is happening on ') +
       t().sfOpt[sfAnswers.platform] + (hi ? ' par ho raha hai.' : '.'));
     if (sfAnswers.since) parts.push((hi ? 'Samay: ' : 'Duration: ') + t().sfOpt[sfAnswers.since] + '.');
@@ -1771,7 +1794,7 @@
       ? 'Maine chat delete nahi ki hai aur saboot surakshit rakhe hain. Kripya jaanch karke uchit karwai karein.'
       : 'I have not deleted the chat and have kept the evidence safe. Please investigate and take appropriate action.');
     var sexual = sfAnswers.what.indexOf('photo_video') !== -1 || sfAnswers.leak === 'yes';
-    guidedAnswers = guidedAnswers || { transactions: [], evidence: [], language: lang };
+    guidedAnswers = guidedAnswers || { transactions: [], evidence: [], language: contentLang() };
     guidedAnswers.what_happened = t().sfSummary(parts);
     guidedAnswers.category = sexual ? 'women_children' : 'harassment';
     guidedAnswers.channel = sfAnswers.platform === 'whatsapp' ? 'whatsapp'
@@ -1779,9 +1802,9 @@
     guidedAnswers.money_lost = sfAnswers.money === 'yes' ? 'unknown' : 'no';
     if ((guidedAnswers.evidence || []).indexOf('screenshot') === -1)
       guidedAnswers.evidence = (guidedAnswers.evidence || []).concat(['screenshot', 'chat']);
-    guidedAnswers.language = lang;
+    guidedAnswers.language = contentLang();
     var v = C.validateComplaint(guidedAnswers);
-    renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, lang));
+    renderProforma(C.buildProforma(v.ok ? v.answers : guidedAnswers, contentLang()));
     show('proforma');
   });
 

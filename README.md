@@ -16,7 +16,7 @@ Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.ht
 > Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and watch the plan change. The badge
 > always shows the real mode: **Gemini live** or **Offline मदद**.
 
-Hindi-first cyber first aid for India. A worried person tells what happened in
+English-default cyber first aid for India, with a language switcher (Hindi, Hinglish, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi). A worried person tells what happened in
 their own words — Hindi, Hinglish or English — and Kavach reflects it back,
 lets them correct it, gives **one safe step at a time**, and helps prepare a
 guided complaint proforma for cybercrime.gov.in. It never submits anything, never calls anyone,
@@ -109,7 +109,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-94 tests: 62 Node tests + 32 Python tests
+101 tests: 62 Node tests + 32 Python tests
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
