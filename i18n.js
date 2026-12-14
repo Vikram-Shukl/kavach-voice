@@ -42,7 +42,7 @@
       sfTitle: 'Koi pareshan kar raha hai', guideTitle: 'Shikayat darj karein',
       lcTitle: 'Ye link kholna theek hai?', wsTitle: 'Shikayat form',
       done: 'Kar liya', cantDo: 'Ye nahi ho pa raha', back: 'Wapas',
-      modeOffline: 'Offline madad', langLabel: 'Bhasha', callEnd: 'Call khatm karein',
+      modeOffline: 'Offline madad', langLabel: 'Bhasha', meteorBtn: 'Meteor shower', callEnd: 'Call khatm karein',
       callType: 'Likhkar bataein', storySubmit: 'Aage badhein'
     },
     mr: {

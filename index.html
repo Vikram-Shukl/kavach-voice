@@ -36,6 +36,7 @@
     <button type="button" class="side-item" id="goWorksheet"><svg class="lucide lucide-file-text ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span data-i18n="navComplaint">Complaint form</span></button>
   </nav>
   <div class="side-foot">
+    <button type="button" class="meteor-btn" id="meteorBtn"><svg class="lucide lucide-sparkles ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg><span data-i18n="meteorBtn">Meteor shower</span></button>
     <p class="mode-badge" id="modeBadge" role="status">Offline help</p>
     <label class="lang-field">
       <svg class="lucide lucide-languages ic lang-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg><span class="lang-label" data-i18n="langLabel">Language</span>
@@ -567,10 +568,8 @@
   <p data-i18n="footer">कवच एक स्वतंत्र AI सहायक है — बैंक, पुलिस या सरकार नहीं। मार्गदर्शन सामान्य जानकारी है, कानूनी सलाह नहीं।</p>
 </footer>
 
-</div><!-- /main-col -->
-</div><!-- /app-shell -->
-
-<!-- Emergency ticket: always visible, works offline, no model needed -->
+<!-- Emergency ticket: in normal flow at the foot of the main column, so it
+     can never cover the composer or small print. Works offline. -->
 <div class="emergency-bar" role="region" aria-label="Emergency help">
   <a class="ticket" href="tel:1930"><svg class="lucide lucide-triangle-alert ic ticket-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
     <span class="ticket-label" data-i18n="ticketLabel">Money gone, or being threatened?</span>
@@ -579,11 +578,21 @@
   </a>
 </div>
 
+</div><!-- /main-col -->
+</div><!-- /app-shell -->
+
+<canvas id="meteorCanvas" aria-hidden="true" hidden></canvas>
+<p class="theme-toast" id="themeToast" role="status" hidden></p>
+
 <div id="printArea" aria-hidden="true"></div>
 
 <script src="i18n.js"></script>
 <script src="core.js"></script>
 <script src="filecheck.js"></script>
+<!-- GSAP 3.12.5 (greensock/GSAP, gsap.com), vendored locally so the
+     meteor timeline works offline. If it fails to load, app.js swaps
+     the theme instantly instead. -->
+<script src="vendor/gsap.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

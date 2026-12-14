@@ -8,7 +8,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
-const kole = css.slice(css.indexOf('KOLE JAIN DARK'));
+const kole = css.slice(css.indexOf('KOLE JAIN DARK'), css.indexOf('1930 strip IN FLOW'));
 
 test('Kole dark tokens: near-black canvas/panels, hairlines, muted grays', () => {
   for (const t of ['--canvas:#1A1A1A', '--panel:#0A0A0A', '--panel-2:#111111',

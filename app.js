@@ -8,7 +8,7 @@
 
   var T = {
     hi: {
-      brandSub: 'साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है', langLabel: 'भाषा',
+      brandSub: 'साइबर प्राथमिक सहायता · सरकारी सेवा नहीं है', langLabel: 'भाषा', meteorBtn: 'Meteor shower',
       step1: 'बताएँ', step2: 'जाँचें', step3: 'पहला कदम', step4: 'शिकायत',
       kicker: 'एक-एक कदम',
       hero1: 'कवच से', hero2: 'बात कीजिए',
@@ -234,7 +234,7 @@
       sfSummary: function (parts) { return 'मुझे ऑनलाइन परेशान किया जा रहा है। ' + parts.join(' '); }
     },
     en: {
-      brandSub: 'Cyber first aid · Not a government service', langLabel: 'Language',
+      brandSub: 'Cyber first aid · Not a government service', langLabel: 'Language', meteorBtn: 'Meteor shower',
       step1: 'Describe', step2: 'Check', step3: 'First step', step4: 'Complaint',
       kicker: 'One step at a time',
       hero1: 'Talk to', hero2: 'Kavach',
@@ -1899,4 +1899,222 @@
 
   applyLang();
   show('home');
+})();
+
+/* Meteor shower (14 Dec, vikram's fun feature): meteors rain over the whole
+   UI, panels crack and break apart, then a new design assembles. Each theme
+   follows a real site: Kole Jain dark, Vercel Geist light, Raycast, Linear.
+   Theme persists; prefers-reduced-motion swaps instantly with no shake. */
+(function () {
+  'use strict';
+  var THEMES = [
+    { id: 'kole', name: 'Kole dark' },
+    { id: 'geist', name: 'Geist light' },
+    { id: 'raycast', name: 'Raycast' },
+    { id: 'linear', name: 'Linear' }
+  ];
+  var btn = document.getElementById('meteorBtn');
+  var canvas = document.getElementById('meteorCanvas');
+  var toast = document.getElementById('themeToast');
+  if (!btn || !canvas) return;
+  var current = 0, animating = false, toastTimer = null;
+
+  function themeIndex(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return i;
+    return -1;
+  }
+  function applyTheme(idx, announce) {
+    current = idx;
+    document.documentElement.setAttribute('data-theme', THEMES[idx].id);
+    try { localStorage.setItem('kavach-theme', THEMES[idx].id); } catch (e) {}
+    if (announce && toast) {
+      toast.textContent = THEMES[idx].name;
+      toast.hidden = false;
+      requestAnimationFrame(function () { toast.classList.add('is-on'); });
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('is-on');
+        setTimeout(function () { toast.hidden = true; }, 300);
+      }, 2400);
+    }
+  }
+
+  /* crack lines over both panels, shown while they break */
+  function addCracks(host) {
+    if (!host || host.querySelector('.cracks')) return;
+    var d = document.createElement('div');
+    d.className = 'cracks'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
+      '<polyline points="8,0 18,22 12,38 26,58 20,80 30,100"/>' +
+      '<polyline points="18,22 34,30 48,24"/>' +
+      '<polyline points="26,58 44,66 60,60"/>' +
+      '<polyline points="72,0 64,26 78,44 66,70 76,100"/>' +
+      '<polyline points="64,26 48,34 36,30"/>' +
+      '<polyline points="78,44 92,52 100,48"/>' +
+      '<polyline points="44,0 50,18 42,34"/>' +
+      '</svg>';
+    host.appendChild(d);
+  }
+  addCracks(document.querySelector('.sidebar'));
+  addCracks(document.querySelector('.main-col'));
+
+  /* initial theme: ?theme= wins (screenshots/demo), else saved, else Kole */
+  var startId = null;
+  try {
+    startId = new URLSearchParams(location.search).get('theme') ||
+      localStorage.getItem('kavach-theme');
+  } catch (e) {}
+  var startIdx = themeIndex(startId);
+  applyTheme(startIdx >= 0 ? startIdx : 0, false);
+
+  function reducedMotion() {
+    return window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* Canvas meteor shower: diagonal streaks with gradient trails and
+     impact particles, the technique used across open-source portfolio
+     repos (e.g. Aceternity-style meteor effects). Choreography of the
+     break/rebuild is a GSAP timeline (greensock/GSAP, gsap.com/docs:
+     gsap.timeline, stagger, clearProps). GSAP is vendored in vendor/;
+     if it failed to load, the click handler swaps instantly. */
+  function makeMeteors(W, H) {
+    var meteors = [], i;
+    for (i = 0; i < 30; i++) {
+      meteors.push({
+        x: Math.random() * (W + 300) - 100,
+        y: -60 - Math.random() * H * 0.55,
+        vx: -(260 + Math.random() * 320),
+        vy: 620 + Math.random() * 520,
+        len: 90 + Math.random() * 150,
+        r: 2 + Math.random() * 2.6,
+        delay: Math.random() * 650,
+        hitY: H * (0.35 + Math.random() * 0.6),
+        hit: false
+      });
+    }
+    return meteors;
+  }
+  function drawMeteors(ctx, W, H, meteors, particles, t, dt) {
+    ctx.clearRect(0, 0, W, H);
+    meteors.forEach(function (m) {
+      if (t < m.delay) return;
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      if (!m.hit && m.y >= m.hitY) {
+        m.hit = true;
+        for (var i = 0; i < 14; i++) {
+          var a = Math.random() * 6.283, sp = 40 + Math.random() * 220;
+          particles.push({ x: m.x, y: m.y, vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 90, r: 1 + Math.random() * 2.2, a: 0.95 });
+        }
+        particles.push({ x: m.x, y: m.y, vx: 0, vy: 0, r: 8, a: 0.8, flash: true });
+      }
+      if (m.y > H + 160) return;
+      var tailX = m.x - m.vx / m.vy * m.len, tailY = m.y - m.len;
+      var g = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+      g.addColorStop(0, 'rgba(255,214,150,0.95)');
+      g.addColorStop(0.35, 'rgba(255,140,60,0.55)');
+      g.addColorStop(1, 'rgba(255,90,40,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = m.r; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tailX, tailY); ctx.stroke();
+      ctx.fillStyle = '#FFE9C4';
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r + 0.8, 0, 6.283); ctx.fill();
+    });
+    for (var j = particles.length - 1; j >= 0; j--) {
+      var p = particles[j];
+      if (p.flash) {
+        p.r += 3.4; p.a *= 0.88;
+        var fg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        fg.addColorStop(0, 'rgba(255,190,110,' + p.a + ')');
+        fg.addColorStop(1, 'rgba(255,120,50,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      } else {
+        p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a *= 0.94;
+        ctx.fillStyle = 'rgba(255,170,90,' + p.a + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      if (p.a < 0.03) particles.splice(j, 1);
+    }
+  }
+
+  function shower(nextIdx) {
+    animating = true; btn.disabled = true;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width = window.innerWidth;
+    var H = canvas.height = window.innerHeight;
+    canvas.hidden = false;
+    var meteors = makeMeteors(W, H), particles = [];
+    var t0 = null, raf = null;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      drawMeteors(ctx, W, H, meteors, particles, ts - t0, 1 / 60);
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+
+    var sidebar = document.querySelector('.sidebar');
+    var mainCol = document.querySelector('.main-col');
+    var pieces = [sidebar, mainCol,
+      document.querySelector('.suggest-grid'),
+      document.querySelector('.composer-dock'),
+      document.querySelector('.emergency-bar')].filter(Boolean);
+    var rebuild = [sidebar, mainCol, document.querySelector('.greeting'),
+      document.querySelector('.suggest-grid'),
+      document.querySelector('.composer-dock'),
+      document.querySelector('.emergency-bar')].filter(Boolean);
+
+    /* GSAP timeline: shake -> cracks show -> panels break apart ->
+       theme swaps -> new design assembles with stagger -> cleanup. */
+    var tl = window.gsap.timeline({
+      onComplete: function () {
+        cancelAnimationFrame(raf);
+        canvas.hidden = true;
+        ctx.clearRect(0, 0, W, H);
+        document.body.classList.remove('meteor-break');
+        window.gsap.set(pieces.concat(rebuild), { clearProps: 'all' });
+        animating = false; btn.disabled = false;
+      }
+    });
+    tl.to('.app-shell', { x: -5, rotation: -0.25, duration: 0.07, repeat: 9,
+        yoyo: true, ease: 'none' }, 0)
+      .set('.app-shell', { x: 0, rotation: 0 }, 0.72)
+      .call(function () { document.body.classList.add('meteor-break'); }, null, 0.65)
+      .to(sidebar, { x: -30, y: 52, rotation: -2.6, opacity: 0,
+        duration: 0.65, ease: 'power2.in' }, 0.72)
+      .to(mainCol, { x: 20, y: 72, rotation: 1.7, opacity: 0,
+        duration: 0.65, ease: 'power2.in' }, 0.78)
+      .call(function () {
+        applyTheme(nextIdx, true);
+        window.gsap.set(rebuild, { opacity: 0, y: 24, x: 0, rotation: 0, scale: 0.985 });
+      }, null, 1.45)
+      .to(rebuild, { opacity: 1, y: 0, scale: 1, duration: 0.55,
+        ease: 'power3.out', stagger: 0.08 }, 1.5)
+      .to({}, { duration: 0.25 });
+  }
+
+  /* ?meteor=freeze draws one mid-shower frame (demo/screenshot) */
+  function freezeFrame() {
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width = window.innerWidth;
+    var H = canvas.height = window.innerHeight;
+    canvas.hidden = false;
+    document.body.classList.add('meteor-break');
+    var meteors = makeMeteors(W, H), particles = [];
+    for (var t = 0; t <= 950; t += 16) drawMeteors(ctx, W, H, meteors, particles, t, 1 / 60);
+  }
+
+  btn.addEventListener('click', function () {
+    if (animating) return;
+    var next = (current + 1) % THEMES.length;
+    if (reducedMotion() || !window.gsap) { applyTheme(next, true); return; }
+    shower(next);
+  });
+
+  /* ?meteor=1 fires once on load (demo/screenshot) */
+  try {
+    var meteorParam = new URLSearchParams(location.search).get('meteor');
+    if (meteorParam === '1') setTimeout(function () { btn.click(); }, 350);
+    if (meteorParam === 'freeze') setTimeout(freezeFrame, 350);
+  } catch (e) {}
 })();

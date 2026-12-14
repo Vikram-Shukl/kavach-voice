@@ -33,7 +33,7 @@ test('typography: Inter + Indic fallbacks, real type scale', () => {
 });
 
 test('component states and active nav, no AI tells in pro layer', () => {
-  const pro = css.slice(css.indexOf('PROFESSIONAL UI SYSTEM'));
+  const pro = css.slice(css.indexOf('PROFESSIONAL UI SYSTEM'), css.indexOf('KOLE JAIN DARK'));
   assert.ok(pro.includes('.btn-primary:hover') && pro.includes('.btn-primary:active'));
   assert.ok(pro.includes('.btn:disabled'));
   assert.ok(pro.includes('.side-item.is-active'));

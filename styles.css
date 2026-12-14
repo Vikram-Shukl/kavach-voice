@@ -1137,3 +1137,402 @@ legend{font-size:16px;color:#fff}
 @media (max-width:900px){
   .main-col{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
+
+/* ===== 1930 strip IN FLOW (14 Dec structural fix) =====
+   Was fixed over the page; in real Chrome the second small-print line hid
+   behind it. Now it is the last item of the flex main column: bottom
+   anchored by margin-top:auto, never overlapping anything, at any height
+   or font size. The old padding-bottom reserves are gone. */
+.main-col{padding-bottom:0}
+.emergency-bar{position:static;left:auto;right:auto;bottom:auto;z-index:auto;
+  margin:auto auto 14px;width:min(880px,calc(100% - 72px));padding:14px 0 0;
+  background:transparent;border:0}
+@media (max-width:900px){
+  .main-col{padding-bottom:0}
+  .emergency-bar{width:calc(100% - 40px);margin-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+
+/* ===== METEOR SHOWER (14 Dec, vikram's fun feature) =====
+   Button -> meteors rain over the whole UI, panels crack and break apart,
+   then a new design (real site's language) assembles in its place. */
+.meteor-btn{display:flex;align-items:center;gap:10px;width:100%;appearance:none;cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:600;color:#fff;text-align:left;
+  background:#1E1E1E;border:1px solid var(--hair-strong);border-radius:10px;
+  min-height:40px;padding:0 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.meteor-btn:hover{background:#262626}
+.meteor-btn:active{background:#2C2C2C}
+.meteor-btn .ic{width:16px;height:16px;color:#E8B33C}
+.meteor-btn:disabled{opacity:.55;cursor:wait}
+#meteorCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none}
+.theme-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(8px);
+  z-index:210;margin:0;background:#262626;color:#fff;border:1px solid var(--hair-strong);
+  border-radius:999px;padding:9px 20px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transition:opacity .25s ease,transform .25s ease;
+  pointer-events:none;white-space:nowrap}
+.theme-toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* shake while meteors hit */
+@keyframes meteorShake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  15%{transform:translate(-5px,2px) rotate(-.25deg)}
+  30%{transform:translate(5px,-3px) rotate(.25deg)}
+  45%{transform:translate(-4px,-2px) rotate(-.2deg)}
+  60%{transform:translate(4px,3px) rotate(.2deg)}
+  75%{transform:translate(-3px,1px) rotate(-.12deg)}
+  90%{transform:translate(2px,-1px) rotate(.08deg)}}
+body.meteor-shake .app-shell{animation:meteorShake .45s ease-in-out 3}
+
+/* crack lines drawn over the panels as they break */
+.cracks{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+  transition:opacity .3s ease;overflow:hidden;border-radius:inherit}
+.cracks svg{width:100%;height:100%}
+.cracks polyline{fill:none;stroke:rgba(255,255,255,.4);stroke-width:.7;
+  stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="geist"] .cracks polyline{stroke:rgba(0,0,0,.4)}
+body.meteor-break .cracks{opacity:1}
+.main-col{position:relative}
+
+/* panels tilt, drop and fade apart */
+.sidebar,.main-col,.suggest-grid,.composer-dock,.emergency-bar{
+  transition:transform .65s cubic-bezier(.55,-.1,.7,.4),opacity .65s ease}
+body.meteor-break .sidebar{transform:translate(-26px,44px) rotate(-2.4deg);opacity:0}
+body.meteor-break .main-col{transform:translate(18px,64px) rotate(1.6deg);opacity:0}
+body.meteor-break .suggest-grid{transform:translateY(30px) rotate(-1deg)}
+body.meteor-break .composer-dock{transform:translateY(46px) rotate(1.2deg)}
+body.meteor-break .emergency-bar{transform:translateY(58px) rotate(-.8deg)}
+@media (max-width:900px){
+  body.meteor-break .sidebar{transform:translateX(-105%)}
+}
+
+/* new design assembles with a stagger */
+@keyframes meteorAssemble{
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:none}}
+body.meteor-assemble .sidebar{animation:meteorAssemble .55s cubic-bezier(.2,.8,.25,1) both}
+body.meteor-assemble .main-col{animation:meteorAssemble .55s cubic-bezier(.2,.8,.25,1) .08s both}
+body.meteor-assemble .greeting{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .16s both}
+body.meteor-assemble .suggest-grid{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .24s both}
+body.meteor-assemble .composer-dock{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .32s both}
+body.meteor-assemble .emergency-bar{animation:meteorAssemble .5s cubic-bezier(.2,.8,.25,1) .4s both}
+@media (prefers-reduced-motion:reduce){
+  body.meteor-shake .app-shell,body.meteor-assemble .sidebar,body.meteor-assemble .main-col,
+  body.meteor-assemble .greeting,body.meteor-assemble .suggest-grid,
+  body.meteor-assemble .composer-dock,body.meteor-assemble .emergency-bar{animation:none}
+  .sidebar,.main-col,.suggest-grid,.composer-dock,.emergency-bar{transition:none}
+}
+
+/* ===== THEME: Vercel Geist light =====
+   vercel.com's language: white, black text, #eaeaea hairlines, small dense
+   Geist/Inter type, black primary button, quiet gray hovers, 6px radii. */
+html[data-theme="geist"]{
+  --canvas:#FAFAFA; --panel:#FFFFFF; --panel-2:#FFFFFF; --panel-3:#FAFAFA;
+  --hair:#EAEAEA; --hair-strong:#D4D4D4;
+  --tx:#000000; --tx-2:#666666; --tx-3:#767676;
+  --accent-green:#0070F3; --accent-deep:#E8F1FE;
+  --background:#FFFFFF; --surface:#FAFAFA; --surface-muted:#F5F5F5;
+  --surface-hover:#F0F0F0; --border:#EAEAEA; --border-strong:#D4D4D4;
+  --text-primary:#000; --text-secondary:#666; --text-tertiary:#767676;
+  --primary:#000; --primary-hover:#333; --primary-active:#000;
+  --primary-soft:#F5F5F5; --accent:#B96F06; --danger:#D40000;
+  --danger-hover:#B80000; --danger-soft:#FFF5F5; --warning-soft:#FFFCF0;
+  --focus-ring:rgba(0,112,243,.35);
+  --bg:#FFF; --card:#FFF; --ink:#000; --ink-soft:#666; --ink-faint:#767676;
+  --green:#000; --green-dark:#333; --marigold:#B96F06; --marigold-bright:#D98E0B;
+  --red:#D40000; --red-dark:#B80000; --red-bg:#FFF5F5;
+  --line:#EAEAEA; --line-soft:#F0F0F0;
+}
+html[data-theme="geist"] body{background:var(--canvas);color:#000}
+html[data-theme="geist"] ::selection{background:#000;color:#fff}
+html[data-theme="geist"] .app-shell{background:var(--canvas)}
+html[data-theme="geist"] .main-col{background:#fff;border:1px solid #EAEAEA;border-radius:12px;box-shadow:none}
+html[data-theme="geist"] .sidebar{background:#fff;border:1px solid #EAEAEA;border-radius:12px;box-shadow:none}
+html[data-theme="geist"] .side-brand{border-bottom:1px solid #EAEAEA}
+html[data-theme="geist"] .brand-mark{background:#000;border-color:#000;color:#fff;border-radius:6px;
+  clip-path:polygon(50% 0,100% 100%,0 100%);font-size:0}
+html[data-theme="geist"] .brand-dot{background:#0070F3;border-color:#fff}
+html[data-theme="geist"] .brand-name{color:#000}
+html[data-theme="geist"] .brand-sub{color:#767676}
+html[data-theme="geist"] .brand-chev{color:#999}
+html[data-theme="geist"] .new-call,html[data-theme="geist"] .meteor-btn{background:#fff;
+  border:1px solid #EAEAEA;color:#000;border-radius:6px;box-shadow:none}
+html[data-theme="geist"] .new-call:hover,html[data-theme="geist"] .meteor-btn:hover{background:#FAFAFA;border-color:#D4D4D4}
+html[data-theme="geist"] .new-call .ic{color:#666}
+html[data-theme="geist"] .meteor-btn .ic{color:#B96F06}
+html[data-theme="geist"] .side-item{color:#444;border-radius:6px}
+html[data-theme="geist"] .side-item .ic{color:#888}
+html[data-theme="geist"] .side-item:hover{background:#F5F5F5;color:#000}
+html[data-theme="geist"] .side-item.is-active{background:#F5F5F5;color:#000}
+html[data-theme="geist"] .side-item.is-active .ic{color:#000}
+html[data-theme="geist"] .nav-badge{color:#0061D5;background:#E8F1FE}
+html[data-theme="geist"] .side-foot{border-top:1px solid #EAEAEA;background:#fff;box-shadow:none}
+html[data-theme="geist"] .mode-badge{color:#666}
+html[data-theme="geist"] .mode-badge.is-live{color:#067A46}
+html[data-theme="geist"] .mode-badge.is-live::before{background:#067A46}
+html[data-theme="geist"] .lang-label{color:#767676}
+html[data-theme="geist"] .lang-select{background:#fff;border:1px solid #EAEAEA;color:#000;border-radius:6px}
+html[data-theme="geist"] .lang-select option{background:#fff;color:#000}
+html[data-theme="geist"] .lang-ic{color:#888}
+html[data-theme="geist"] .topbar-brand{color:#000}
+html[data-theme="geist"] .hamburger{color:#444}
+html[data-theme="geist"] .hamburger:hover{background:#F5F5F5}
+html[data-theme="geist"] .greet-1,html[data-theme="geist"] .h2,html[data-theme="geist"] .h3{color:#000;letter-spacing:-.03em}
+html[data-theme="geist"] .greet-2{color:#666}
+html[data-theme="geist"] .greet-sub{color:#767676}
+html[data-theme="geist"] .lede{color:#444}
+html[data-theme="geist"] .kicker{color:#B96F06}
+html[data-theme="geist"] .small-note,html[data-theme="geist"] .privacy-note{color:#666}
+html[data-theme="geist"] .steps li{color:#767676}
+html[data-theme="geist"] .steps li.is-on{background:#F5F5F5;color:#000}
+html[data-theme="geist"] .suggest-grid{background:#fff;border:1px solid #EAEAEA;border-radius:12px;box-shadow:none}
+html[data-theme="geist"] .suggest{color:#000;border-bottom:1px solid #EAEAEA}
+html[data-theme="geist"] .suggest:hover{background:#FAFAFA}
+html[data-theme="geist"] .sug-ic{background:#FAFAFA;border:1px solid #EAEAEA;border-radius:8px}
+html[data-theme="geist"] .sug-ic .ic{color:#444}
+html[data-theme="geist"] .suggest-red .sug-ic{background:#FFF5F5}
+html[data-theme="geist"] .suggest-red .sug-ic .ic{color:#D40000}
+html[data-theme="geist"] .sug-text strong{color:#000}
+html[data-theme="geist"] .sug-text small{color:#767676}
+html[data-theme="geist"] .sug-pill{background:#FAFAFA;border:1px solid #EAEAEA;color:#666}
+html[data-theme="geist"] .sug-pill i{background:#067A46}
+html[data-theme="geist"] .suggest-red .sug-pill i{background:#D40000}
+html[data-theme="geist"] .composer-pill{background:#fff;border:1px solid #D4D4D4;border-radius:12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.05)}
+html[data-theme="geist"] .composer-pill:focus-within{border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+html[data-theme="geist"] .composer-pill textarea{color:#000}
+html[data-theme="geist"] .composer-pill textarea::placeholder{color:#999}
+html[data-theme="geist"] .composer-mic{color:#666}
+html[data-theme="geist"] .composer-mic:hover{background:#F5F5F5;color:#000}
+html[data-theme="geist"] .composer-call{background:#fff;border:1px solid #EAEAEA;color:#000;
+  border-radius:6px;box-shadow:none}
+html[data-theme="geist"] .composer-call:hover{background:#000;color:#fff}
+html[data-theme="geist"] .composer-call .ic{color:#067A46}
+html[data-theme="geist"] .composer-call:hover .ic{color:#fff}
+html[data-theme="geist"] .composer-send{background:#000;color:#fff}
+html[data-theme="geist"] .composer-send:hover{background:#333}
+html[data-theme="geist"] .dock-honest{color:#767676}
+html[data-theme="geist"] .btn{border-radius:6px}
+html[data-theme="geist"] .btn-primary{background:#000;color:#fff}
+html[data-theme="geist"] .btn-primary:hover{background:#333}
+html[data-theme="geist"] .btn-secondary{background:#fff;color:#000;border:1px solid #EAEAEA}
+html[data-theme="geist"] .btn-secondary:hover{background:#FAFAFA;border-color:#D4D4D4}
+html[data-theme="geist"] .btn-ghost{color:#000;border-color:#EAEAEA}
+html[data-theme="geist"] .btn-ghost:hover{background:#FAFAFA}
+html[data-theme="geist"] .btn-emergency{background:#D40000;color:#fff}
+html[data-theme="geist"] .btn-link{color:#666}
+html[data-theme="geist"] .example-btn,html[data-theme="geist"] .seg-btn,
+html[data-theme="geist"] .guided-option,html[data-theme="geist"] .guided-check{
+  background:#fff;border:1px solid #EAEAEA;color:#000;border-radius:6px}
+html[data-theme="geist"] .example-btn:hover,html[data-theme="geist"] .seg-btn:hover,
+html[data-theme="geist"] .guided-option:hover{background:#FAFAFA}
+html[data-theme="geist"] .seg-btn.is-on,html[data-theme="geist"] .guided-option.is-on{
+  background:#000;border-color:#000;color:#fff}
+html[data-theme="geist"] .choice{background:#fff;border:1px solid #EAEAEA;border-radius:12px}
+html[data-theme="geist"] .choice:hover{background:#FAFAFA;border-color:#D4D4D4}
+html[data-theme="geist"] .choice-text strong{color:#000}
+html[data-theme="geist"] .choice-text small{color:#767676}
+html[data-theme="geist"] .choice-urgent{background:#FFF5F5;border-color:#F5C6C6}
+html[data-theme="geist"] textarea,html[data-theme="geist"] input,html[data-theme="geist"] select{
+  background:#fff;border:1px solid #D4D4D4;color:#000;border-radius:6px}
+html[data-theme="geist"] textarea::placeholder,html[data-theme="geist"] input::placeholder{color:#999}
+html[data-theme="geist"] textarea:focus,html[data-theme="geist"] input:focus,
+html[data-theme="geist"] select:focus{border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+html[data-theme="geist"] .field-label,html[data-theme="geist"] label>span{color:#444}
+html[data-theme="geist"] legend{color:#000}
+html[data-theme="geist"] .warn-box{background:#FFFCF0;border:1px solid #F5E0A8;color:#7A4D00}
+html[data-theme="geist"] .recap-box,html[data-theme="geist"] .cap{background:#FAFAFA;border:1px solid #EAEAEA;color:#000}
+html[data-theme="geist"] .cap-you{background:#F5F5F5;border-color:#EAEAEA}
+html[data-theme="geist"] .cap strong{color:#B96F06}
+html[data-theme="geist"] .cap-you strong{color:#067A46}
+html[data-theme="geist"] .question-box,html[data-theme="geist"] .action-card,
+html[data-theme="geist"] .verdict-card,html[data-theme="geist"] .call-plan{
+  background:#fff;border:1px solid #EAEAEA;box-shadow:none}
+html[data-theme="geist"] .question-text{color:#000}
+html[data-theme="geist"] .action-why,html[data-theme="geist"] .action-check{color:#444}
+html[data-theme="geist"] .em-body{background:#FFF5F5;border:1px solid #F5C6C6}
+html[data-theme="geist"] .em-body p{color:#8F0000}
+html[data-theme="geist"] .blocked-box,html[data-theme="geist"] .call-fallback{
+  background:#FFFCF0;border:1px solid #F5E0A8;color:#7A4D00}
+html[data-theme="geist"] .handoff{background:#FAFAFA;border:1px solid #EAEAEA}
+html[data-theme="geist"] .drop-zone{background:#fff;border:1.5px dashed #D4D4D4}
+html[data-theme="geist"] .drop-zone:hover,html[data-theme="geist"] .drop-zone.is-over{
+  background:#FAFAFA;border-color:#000}
+html[data-theme="geist"] .drop-ic{color:#666}
+html[data-theme="geist"] .drop-main{color:#000}
+html[data-theme="geist"] .drop-sub{color:#767676}
+html[data-theme="geist"] .verdict-text{color:#000}
+html[data-theme="geist"] .verdict-card.v-strong{background:#FFF5F5}
+html[data-theme="geist"] .verdict-card.v-some{background:#FFFCF0}
+html[data-theme="geist"] .verdict-card.v-unknown{background:#FAFAFA}
+html[data-theme="geist"] .signal-list li{border-bottom:1px solid #EAEAEA;color:#000}
+html[data-theme="geist"] .guide-steps{background:#fff;border:1px solid #EAEAEA}
+html[data-theme="geist"] .guide-steps li{border-top:1px solid #EAEAEA;color:#000}
+html[data-theme="geist"] .guide-steps li::before{background:#FAFAFA;border:1px solid #EAEAEA;color:#000}
+html[data-theme="geist"] .check-list li{color:#444}
+html[data-theme="geist"] .proforma-row{border-bottom:1px solid #EAEAEA}
+html[data-theme="geist"] .proforma-label{color:#767676}
+html[data-theme="geist"] .proforma-value{color:#000}
+html[data-theme="geist"] .guided-bar{background:#F0F0F0}
+html[data-theme="geist"] #guidedBarFill,html[data-theme="geist"] #fcBarFill{background:#000}
+html[data-theme="geist"] .plan-list li{color:#444}
+html[data-theme="geist"] .checksum{color:#767676}
+html[data-theme="geist"] .call-name{color:#000}
+html[data-theme="geist"] .call-status{color:#067A46}
+html[data-theme="geist"] .call-timer{color:#767676}
+html[data-theme="geist"] .orb-core{background:#000;border:1px solid #000;color:#fff}
+html[data-theme="geist"] .orb-ring{border-color:rgba(0,0,0,.25)}
+html[data-theme="geist"] .wave span{background:#000}
+html[data-theme="geist"] #screen-call[data-call-state="speaking"] .wave span{background:#B96F06}
+html[data-theme="geist"] .call-ctl{background:#F5F5F5;border:1px solid #EAEAEA;color:#000}
+html[data-theme="geist"] .call-ctl:hover{background:#EAEAEA}
+html[data-theme="geist"] .call-ctl.is-on{background:#FFFCF0;color:#7A4D00}
+html[data-theme="geist"] .call-end{background:#D40000;color:#fff}
+html[data-theme="geist"] .call-ctl-wrap{color:#767676}
+html[data-theme="geist"] .btn-call-start{background:#000;color:#fff}
+html[data-theme="geist"] .ticket{background:#FFF5F5;border:1px solid #F5C6C6;border-radius:8px}
+html[data-theme="geist"] .ticket-label{color:#B80000}
+html[data-theme="geist"] .ticket-number{color:#D40000}
+html[data-theme="geist"] .ticket-sub{color:#A33}
+html[data-theme="geist"] .ticket-ic{color:#D40000}
+html[data-theme="geist"] .scrim{background:rgba(0,0,0,.4)}
+html[data-theme="geist"] .footer{color:#767676}
+html[data-theme="geist"] .side-close{border-color:#EAEAEA;color:#666}
+html[data-theme="geist"] .theme-toast{background:#000;color:#fff;border-color:#000}
+
+/* ===== THEME: Raycast warm dark =====
+   raycast.com's language: deep charcoal #07080a, glassy panels with a top
+   highlight, warm red-orange accent used sparingly, 12px radii, dense list
+   rows, kbd-style pills. */
+html[data-theme="raycast"]{
+  --canvas:#07080A; --panel:#101114; --panel-2:#141519; --panel-3:#1A1B20;
+  --hair:rgba(255,255,255,.07); --hair-strong:rgba(255,255,255,.13);
+  --tx:#F4F4F5; --tx-2:#A8A9AD; --tx-3:#8B8C91;
+  --accent-green:#FF6363; --accent-deep:#2A1414;
+  --background:#101114; --surface:#141519; --surface-muted:#1A1B20;
+  --surface-hover:#202127; --border:rgba(255,255,255,.07);
+  --border-strong:rgba(255,255,255,.13);
+  --text-primary:#F4F4F5; --text-secondary:#A8A9AD; --text-tertiary:#8B8C91;
+  --primary:#E5484D; --primary-hover:#F2555A; --primary-active:#D13438;
+  --primary-soft:#2A1414; --accent:#FF8A5C; --danger:#FF6363;
+  --danger-hover:#FF7A7A; --danger-soft:#2A1214; --warning-soft:#2A1D10;
+  --focus-ring:rgba(255,99,99,.4);
+  --bg:#101114; --card:#141519; --ink:#F4F4F5; --ink-soft:#A8A9AD; --ink-faint:#8B8C91;
+  --green:#E5484D; --green-dark:#F2555A; --marigold:#FF8A5C; --marigold-bright:#FFA07A;
+  --red:#FF6363; --red-dark:#FF7A7A; --red-bg:#2A1214;
+  --line:rgba(255,255,255,.07); --line-soft:rgba(255,255,255,.05);
+}
+html[data-theme="raycast"] body{background:var(--canvas)}
+html[data-theme="raycast"] .app-shell{background:radial-gradient(900px 500px at 70% -10%,#1C1214 0%,#07080A 55%)}
+html[data-theme="raycast"] .main-col,html[data-theme="raycast"] .sidebar{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),#0E0F12;
+  border:1px solid var(--hair);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 50px rgba(0,0,0,.5)}
+html[data-theme="raycast"] .brand-mark{background:linear-gradient(145deg,#FF6363,#C22E3A);
+  border-color:rgba(255,255,255,.18);border-radius:8px}
+html[data-theme="raycast"] .brand-dot{background:#4ADE80;border-color:#101114}
+html[data-theme="raycast"] .nav-badge{color:#FF9D9D;background:#2A1414}
+html[data-theme="raycast"] .side-item.is-active{background:rgba(255,255,255,.08)}
+html[data-theme="raycast"] .side-foot{background:transparent}
+html[data-theme="raycast"] .mode-badge.is-live{color:#4ADE80}
+html[data-theme="raycast"] .mode-badge.is-live::before{background:#4ADE80}
+html[data-theme="raycast"] .meteor-btn .ic{color:#FF8A5C}
+html[data-theme="raycast"] .suggest-grid{background:rgba(255,255,255,.03);border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-theme="raycast"] .suggest:hover{background:rgba(255,255,255,.05)}
+html[data-theme="raycast"] .sug-ic{background:rgba(255,255,255,.06);border-radius:9px}
+html[data-theme="raycast"] .sug-pill{font-family:var(--mono);font-size:11px;letter-spacing:.02em;
+  background:rgba(255,255,255,.05);border:1px solid var(--hair-strong);
+  border-bottom-width:2px;border-radius:6px;color:var(--tx-2)}
+html[data-theme="raycast"] .sug-pill i{background:#FF6363}
+html[data-theme="raycast"] .suggest-red .sug-pill i{background:#FF6363}
+html[data-theme="raycast"] .composer-pill{background:rgba(255,255,255,.04);border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-theme="raycast"] .composer-call:hover{background:#E5484D;border-color:#E5484D}
+html[data-theme="raycast"] .composer-call .ic{color:#FF8A5C}
+html[data-theme="raycast"] .composer-call:hover .ic{color:#fff}
+html[data-theme="raycast"] .kicker{color:#FF8A5C}
+html[data-theme="raycast"] .cap strong{color:#FF8A5C}
+html[data-theme="raycast"] .cap-you{background:#2A1414;border-color:rgba(255,99,99,.3)}
+html[data-theme="raycast"] .cap-you strong{color:#FF9D9D}
+html[data-theme="raycast"] .call-status{color:#FF9D9D}
+html[data-theme="raycast"] .orb-core{background:linear-gradient(145deg,#FF6363,#A82633);
+  border-color:rgba(255,255,255,.2);color:#fff}
+html[data-theme="raycast"] .orb-ring{border-color:rgba(255,99,99,.4)}
+html[data-theme="raycast"] .wave span{background:#FF6363}
+html[data-theme="raycast"] #screen-call[data-call-state="speaking"] .wave span{background:#FF8A5C}
+html[data-theme="raycast"] #guidedBarFill,html[data-theme="raycast"] #fcBarFill{background:#FF6363}
+html[data-theme="raycast"] .review-check input,html[data-theme="raycast"] .guided-check input{accent-color:#FF6363}
+html[data-theme="raycast"] .ticket{background:#2A1214;border-color:rgba(255,99,99,.4);border-radius:12px}
+html[data-theme="raycast"] .theme-toast{background:#1A1B20}
+
+/* ===== THEME: Linear indigo dark =====
+   linear.app's language: #08090a, indigo #5e6ad2 accent, hairline borders,
+   13px type, muted blue-grays, flat panels, 8px radii. */
+html[data-theme="linear"]{
+  --canvas:#08090A; --panel:#0E0F11; --panel-2:#141516; --panel-3:#1A1B1E;
+  --hair:rgba(255,255,255,.08); --hair-strong:rgba(255,255,255,.14);
+  --tx:#F7F8F8; --tx-2:#B4B8C0; --tx-3:#8A8F98;
+  --accent-green:#5E6AD2; --accent-deep:#1C1F33;
+  --background:#0E0F11; --surface:#141516; --surface-muted:#1A1B1E;
+  --surface-hover:#212226; --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.14);
+  --text-primary:#F7F8F8; --text-secondary:#B4B8C0; --text-tertiary:#8A8F98;
+  --primary:#5E6AD2; --primary-hover:#6E7AE0; --primary-active:#4F5BBF;
+  --primary-soft:#1C1F33; --accent:#8B93E8; --danger:#EB5757;
+  --danger-hover:#F06B6B; --danger-soft:#2A1416; --warning-soft:#26200F;
+  --focus-ring:rgba(94,106,210,.45);
+  --bg:#0E0F11; --card:#141516; --ink:#F7F8F8; --ink-soft:#B4B8C0; --ink-faint:#8A8F98;
+  --green:#5E6AD2; --green-dark:#6E7AE0; --marigold:#8B93E8; --marigold-bright:#A5ACF0;
+  --red:#EB5757; --red-dark:#F06B6B; --red-bg:#2A1416;
+  --line:rgba(255,255,255,.08); --line-soft:rgba(255,255,255,.05);
+}
+html[data-theme="linear"] body{background:var(--canvas);font-size:13.5px}
+html[data-theme="linear"] .app-shell{background:var(--canvas)}
+html[data-theme="linear"] .main-col,html[data-theme="linear"] .sidebar{
+  background:#0E0F11;border:1px solid var(--hair);border-radius:12px;box-shadow:none}
+html[data-theme="linear"] .brand-mark{background:#5E6AD2;border-color:#5E6AD2;border-radius:7px}
+html[data-theme="linear"] .brand-dot{background:#4ADE80;border-color:#0E0F11}
+html[data-theme="linear"] .nav-badge{color:#A5ACF0;background:#1C1F33}
+html[data-theme="linear"] .side-item{border-radius:7px}
+html[data-theme="linear"] .side-item.is-active{background:rgba(94,106,210,.16);color:#fff}
+html[data-theme="linear"] .side-item.is-active .ic{color:#A5ACF0}
+html[data-theme="linear"] .new-call,html[data-theme="linear"] .meteor-btn{border-radius:8px}
+html[data-theme="linear"] .meteor-btn .ic{color:#A5ACF0}
+html[data-theme="linear"] .side-foot{background:#0E0F11}
+html[data-theme="linear"] .mode-badge.is-live{color:#4ADE80}
+html[data-theme="linear"] .mode-badge.is-live::before{background:#4ADE80}
+html[data-theme="linear"] .greet-1{font-size:23px;letter-spacing:-.02em}
+html[data-theme="linear"] .suggest-grid{background:#141516;border-radius:10px;box-shadow:none}
+html[data-theme="linear"] .suggest:hover{background:#1A1B1E}
+html[data-theme="linear"] .sug-ic{background:#1E1F24;border-radius:8px}
+html[data-theme="linear"] .sug-pill{background:#141516;border-radius:999px}
+html[data-theme="linear"] .sug-pill i{background:#5E6AD2}
+html[data-theme="linear"] .suggest-red .sug-pill i{background:#EB5757}
+html[data-theme="linear"] .composer-pill{background:#141516;border-radius:10px;box-shadow:none}
+html[data-theme="linear"] .composer-call{border-radius:8px}
+html[data-theme="linear"] .composer-call:hover{background:#5E6AD2;border-color:#5E6AD2}
+html[data-theme="linear"] .composer-call .ic{color:#A5ACF0}
+html[data-theme="linear"] .composer-call:hover .ic{color:#fff}
+html[data-theme="linear"] .composer-send{background:#5E6AD2;color:#fff}
+html[data-theme="linear"] .composer-send:hover{background:#6E7AE0}
+html[data-theme="linear"] .btn{border-radius:8px}
+html[data-theme="linear"] .btn-primary{background:#5E6AD2;color:#fff}
+html[data-theme="linear"] .btn-primary:hover{background:#6E7AE0}
+html[data-theme="linear"] .seg-btn.is-on,html[data-theme="linear"] .guided-option.is-on{
+  background:#5E6AD2;border-color:#5E6AD2;color:#fff}
+html[data-theme="linear"] .kicker{color:#8B93E8}
+html[data-theme="linear"] .cap strong{color:#8B93E8}
+html[data-theme="linear"] .cap-you{background:#1C1F33;border-color:rgba(94,106,210,.35)}
+html[data-theme="linear"] .cap-you strong{color:#A5ACF0}
+html[data-theme="linear"] .call-status{color:#A5ACF0}
+html[data-theme="linear"] .orb-core{background:#23263F;border-color:rgba(94,106,210,.55);color:#C3C8F5}
+html[data-theme="linear"] .orb-ring{border-color:rgba(94,106,210,.45)}
+html[data-theme="linear"] .wave span{background:#5E6AD2}
+html[data-theme="linear"] #screen-call[data-call-state="speaking"] .wave span{background:#8B93E8}
+html[data-theme="linear"] #guidedBarFill,html[data-theme="linear"] #fcBarFill{background:#5E6AD2}
+html[data-theme="linear"] .review-check input,html[data-theme="linear"] .guided-check input{accent-color:#5E6AD2}
+html[data-theme="linear"] .steps li.is-on{background:rgba(94,106,210,.16)}
+html[data-theme="linear"] .step-no{color:#8B93E8}
+html[data-theme="linear"] .guide-steps li::before{background:#1C1F33;border-color:rgba(94,106,210,.4)}
+html[data-theme="linear"] .ticket{background:#2A1416;border-color:rgba(235,87,87,.4);border-radius:10px}
+html[data-theme="linear"] .theme-toast{background:#1A1B1E}
+html[data-theme="geist"] .composer-pill textarea{border:0;box-shadow:none;background:transparent}
