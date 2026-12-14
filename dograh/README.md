@@ -44,14 +44,14 @@ conversation. Self-host stays a post-hackathon option on a proper VPS.
 
 | Item | Cost | Notes |
 |---|---|---|
-| Dograh Cloud credits | **500 free credits received, 0 used** (13 Dec 2026) | Further packs from $5 only if the free balance runs out — that is the spend decision |
+| Dograh Cloud credits | **471 of 500 free credits left** (14 Dec 2026; no payment made) | Further packs from $5 only if the free balance runs out — that is the spend decision |
 | Dograh platform fee | **1¢/min** | Platform only — LLM/STT/TTS usage also draws credits |
 | Gemini (BYOK) | your Google key | Same key family as the web app; billed by Google, usually tiny for rehearsals |
 | Test Chat / Test Audio | credits only | No carrier, no number needed |
 | Real phone number (later) | carrier rental + per-minute | Twilio/Plivo/Vobiz/Exotel BYOK; **extra** on top of the above |
 | India number | carrier KYC | Business documents/address proof via the carrier; not instant |
 
-The free 500 credits should cover many short rehearsals (platform fee
+The remaining free credits (471 of 500, 14 Dec 2026) should cover many short rehearsals (platform fee
 alone is 1¢/min), but exact minutes depend on voice/LLM usage draw — check
 the balance after the first Test Audio run and record it in `../QA.md`.
 **Do not

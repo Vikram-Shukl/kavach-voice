@@ -10,9 +10,13 @@ Hindi, Hinglish or English — by voice or text — reflects it back for correct
 and gives one safe step at a time, starting with 1930 when money or coercion
 is involved.
 
-**Links (fill after deploy):**
-- Live app: `https://kavach-voice.onrender.com` *(expected; confirm after Render deploy)*
-- GitHub repo: `https://github.com/Vikram-Shukl/kavach-voice` *(confirm after push)*
+**Links:**
+- Live app: **NOT DEPLOYED YET — Render deploy pending** (Vikram's
+  `GEMINI_API_KEY` paste step). Expected URL once deployed:
+  `https://kavach-voice.onrender.com` — do not treat this as a live link
+  until the deploy is done and the “Gemini live” badge is verified on it.
+- GitHub repo (public, verified 14 Dec 2026 at commit `0fa7931`):
+  https://github.com/Vikram-Shukl/kavach-voice
 - Pitch deck: `/deck.html` on the live app (printable, speaker notes included)
 
 ## Description (paste-ready)
@@ -47,8 +51,8 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Converse validation/scrubbing | Live, 10 tests |
 | Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
 | n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local: on Render the consent button honestly reports local generation unless a reachable n8n is configured. |
-| Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free 500 credits (0 used, no payment), Hindi voice now “Anika” (Arushi first), Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
-| Dograh Test Audio (14 Dec 2026) | **Audible two-way voice VERIFIED on Vikram's phone browser.** Desktop Chrome produced no audible TTS (Arushi/Anika, YouTube fine) though STT heard him; phone worked. Feminine grammar fix live (greeting “main Kavach ki AI sahayak hoon”). Multilanguage verified: English story → English recap; Hinglish money-cut → first-sentence 1930 + Hinglish follow-up. Credits 471 left. Prompt flaw (OTP question before 1930) fixed with HARD RULE, re-verified. |
+| Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free credits: 471 of 500 left as of 14 Dec 2026 (no payment made), Hindi voice now “Anika” (Arushi first), Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
+| Dograh Test Audio (14 Dec 2026) | **Audible two-way voice VERIFIED on Vikram's phone browser.** Desktop Chrome produced no audible TTS (Arushi/Anika, YouTube fine) though STT heard him; phone worked. Feminine grammar fix live (greeting “main Kavach ki AI sahayak hoon”). Multilanguage verified: English story → English recap; Hinglish money-cut → first-sentence 1930 + Hinglish follow-up. Prompt flaw (OTP question before 1930) fixed with HARD RULE, re-verified. |
 | Dograh phone line | **Not attached**: no phone number or telephony, agent unpublished draft, no spend; not a real inbound line. |
 | Local file checker | **Built 14 Dec 2026**: home option फ़ाइल चेक करो; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
 | Women safety / cyber bullying flow | **Built 14 Dec 2026**: home option गंदे message / परेशान कर रहा है; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
