@@ -111,3 +111,31 @@ class ConverseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HelplineOnceOnlyTests(unittest.TestCase):
+    def test_actions_dedupe_after_said(self):
+        hot = dict(GOOD, money_lost="yes", ongoing_threat="no")
+        self.assertIn("call_1930_bank", converse.actions_for(hot))
+        self.assertNotIn("call_1930_bank",
+                         converse.actions_for(hot, helpline_said=True))
+
+    def test_converse_marks_said_and_never_repeats(self):
+        hot = dict(GOOD, money_lost="yes", ongoing_threat="no",
+                   first_action_hint="Call one nine three zero and your bank now.")
+        first = converse.converse("paise kate", "hi", 1,
+                                  transport=lambda p: gemini_resp(hot))
+        self.assertIn("call_1930_bank", first["actions"])
+        self.assertTrue(first["helpline_said"])
+        second = converse.converse("aur kya karun", "hi", 2,
+                                   transport=lambda p: gemini_resp(hot),
+                                   helpline_said=True)
+        self.assertNotIn("call_1930_bank", second["actions"])
+        self.assertNotIn("one nine three zero",
+                         second["result"]["first_action_hint"].lower())
+        self.assertTrue(second["helpline_said"])
+
+    def test_payload_tells_model_not_to_repeat(self):
+        p = converse.build_payload("kahani", "hi", helpline_said=True)
+        self.assertIn("ALREADY been said once",
+                      p["systemInstruction"]["parts"][0]["text"])

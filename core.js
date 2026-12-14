@@ -92,7 +92,8 @@
       credential_exposure: 'unknown', money_lost: 'unknown',
       payment_context: 'unclear',
       requested_amount_inr: null, reported_debit_inr: null, verified_total_inr: null,
-      disputed_fields: [], confirmed_fields: [], amounts_seen: []
+      disputed_fields: [], confirmed_fields: [], amounts_seen: [],
+      helpline_said: false /* once-only: set when the 1930+bank line is given */
     };
     if (!t) return s;
 
@@ -162,8 +163,13 @@
     /* Understand first: 1930 only when money actually debited/lost or
        live threat/coercion. File/harassment/link and credential-only
        cases never get the helpline unless money loss emerges. */
-    if (s.ongoing_threat === 'yes') { add('end_coercion'); add('call_1930_bank'); }
-    if (s.money_lost === 'yes') add('call_1930_bank');
+    /* Once only: after the helpline instruction has been given once
+       (whole case understood + recap), the action list never repeats it.
+       A genuinely new money-loss fact resets helpline_said (see
+       applyCorrection/applyAnswer), as does the user asking again. */
+    if (s.ongoing_threat === 'yes') add('end_coercion');
+    if (!s.helpline_said && (s.ongoing_threat === 'yes' || s.money_lost === 'yes'))
+      add('call_1930_bank');
     if (s.credential_exposure === 'banking') add('bank_credential');
     if (s.credential_exposure === 'password' || s.credential_exposure === 'banking') add('change_password');
     if (s.file_action === 'installed') add('isolate_device');
@@ -194,7 +200,10 @@
 
   function applyAnswer(s, qid, value) {
     var n = JSON.parse(JSON.stringify(s)); n.revision = (s.revision || 1) + 1;
-    if (qid === 'q_money') n.money_lost = value;
+    if (qid === 'q_money') {
+      if (value === 'yes' && s.money_lost !== 'yes') n.helpline_said = false; /* new money-loss fact */
+      n.money_lost = value;
+    }
     if (qid === 'q_file') n.file_action = value;
     if (qid === 'q_account') { n.account_misuse = value; if (value === 'yes' && n.access === 'unknown') n.access = 'available'; }
     if (qid === 'q_credential') n.credential_exposure = value;
@@ -205,7 +214,10 @@
   function applyCorrection(s, field, value) {
     var n = JSON.parse(JSON.stringify(s)); n.revision = (s.revision || 1) + 1;
     if (['file_action','account_misuse','money_lost','speaker_role','access','credential_exposure','ongoing_threat'].indexOf(field) === -1) return n;
+    if (field === 'money_lost' && value === 'yes' && s.money_lost !== 'yes')
+      n.helpline_said = false; /* genuinely new money-loss fact: may say it once */
     n[field] = value;
+    n.confirmed_fields = n.confirmed_fields || [];
     if (n.confirmed_fields.indexOf(field) === -1) n.confirmed_fields.push(field);
     if (field === 'money_lost' && value === 'no') { n.reported_debit_inr = null; n.verified_total_inr = null; }
     if (field === 'account_misuse' && value === 'no') n.access = 'unknown';
@@ -242,16 +254,18 @@
   function validateProposeCase(payload) {
     var errors = [];
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return { ok: false, errors: ['payload must be an object'] };
-    var allowed = ['file_action', 'account_misuse', 'money_lost'];
+    var allowed = ['file_action', 'account_misuse', 'money_lost', 'helpline_said'];
     Object.keys(payload).forEach(function (k) { if (allowed.indexOf(k) === -1) errors.push('extra field rejected: ' + k); });
-    allowed.forEach(function (k) { if (!(k in payload)) errors.push('missing field: ' + k); });
+    ['file_action', 'account_misuse', 'money_lost'].forEach(function (k) { if (!(k in payload)) errors.push('missing field: ' + k); });
+    if ('helpline_said' in payload && typeof payload.helpline_said !== 'boolean') errors.push('invalid helpline_said');
     if ('file_action' in payload && FILE_ACTIONS.indexOf(payload.file_action) === -1) errors.push('invalid file_action');
     ['account_misuse', 'money_lost'].forEach(function (k) {
       if (k in payload && YES_NO.indexOf(payload[k]) === -1) errors.push('invalid ' + k);
     });
     if (errors.length) return { ok: false, errors: errors };
     var state = { file_action: payload.file_action, account_misuse: payload.account_misuse,
-      money_lost: payload.money_lost, ongoing_threat: 'unknown', access: 'unknown', credential_exposure: 'unknown' };
+      money_lost: payload.money_lost, ongoing_threat: 'unknown', access: 'unknown', credential_exposure: 'unknown',
+      helpline_said: payload.helpline_said === true };
     return { ok: true, errors: [], actions: actionsFor(state), review_required: true };
   }
 
@@ -513,7 +527,13 @@
     return lines.join('\n');
   }
 
+  /* Mark the one-time helpline instruction as given; returns new state. */
+  function markHelplineSaid(s) {
+    var n = JSON.parse(JSON.stringify(s || {})); n.helpline_said = true; return n;
+  }
+
   return { extract: extract, actionsFor: actionsFor, isEmergency: isEmergency,
+    markHelplineSaid: markHelplineSaid,
     spokenText: spokenText, SPOKEN_HELPLINE: SPOKEN_HELPLINE,
     validateComplaint: validateComplaint, draftNarrative: draftNarrative,
     buildProforma: buildProforma, proformaText: proformaText, websiteGuide: websiteGuide,

@@ -77,7 +77,8 @@ async def api_converse(request: Request) -> JSONResponse:
         return JSONResponse({"ok": False, "errors": ["story missing or too long"]},
                             status_code=422)
     out = converse.converse(story, payload.get("language", "hi"),
-                            payload.get("revision", 1))
+                            payload.get("revision", 1),
+                            helpline_said=payload.get("helpline_said") is True)
     return JSONResponse(out, status_code=200 if out.get("ok") else 422)
 
 
@@ -91,7 +92,7 @@ async def propose_case(request: Request) -> JSONResponse:
     if not isinstance(payload, dict):
         errors = ["payload must be an object"]
     else:
-        allowed = {"file_action", "account_misuse", "money_lost"}
+        allowed = {"file_action", "account_misuse", "money_lost", "helpline_said"}
         errors += [f"extra field rejected: {k}" for k in payload if k not in allowed]
         errors += [f"missing field: {k}" for k in allowed if k not in payload]
         if payload.get("file_action") not in converse.FILE_ACTIONS:
@@ -105,7 +106,9 @@ async def propose_case(request: Request) -> JSONResponse:
               "account_misuse": payload["account_misuse"],
               "money_lost": payload["money_lost"], "ongoing_threat": "unknown",
               "credential_exposure": "unknown"}
-    return JSONResponse({"ok": True, "actions": converse.actions_for(result),
+    return JSONResponse({"ok": True,
+                         "actions": converse.actions_for(
+                             result, payload.get("helpline_said") is True),
                          "review_required": True})
 
 

@@ -237,3 +237,30 @@ test('prompt, workflow and KB carry the synced rules', () => {
   assert.match(prompt, /voice quality and pronunciation may vary/);
   assert.ok(!prompt.includes('1930 par call kariye'), 'spoken line uses English digits');
 });
+
+test('helpline said ONLY ONCE: action list never repeats it', () => {
+  const base = { ongoing_threat: 'no', money_lost: 'yes', credential_exposure: 'none',
+    file_action: 'received', account_misuse: 'no', access: 'available', helpline_said: false };
+  assert.ok(C.actionsFor(base).includes('call_1930_bank'), 'first time: said');
+  const said = C.markHelplineSaid(base);
+  assert.equal(said.helpline_said, true);
+  assert.ok(!C.actionsFor(said).includes('call_1930_bank'), 'later replies/plan: not repeated');
+  assert.ok(!C.actionsFor({ ...said, ongoing_threat: 'yes' }).includes('call_1930_bank'),
+    'summary/closing: still not repeated');
+  assert.equal(C.extract('500 kat gaye').helpline_said, false, 'fresh case starts unsaid');
+  /* genuinely new money-loss fact may say it once again */
+  const noLoss = { ...said, money_lost: 'no' };
+  const corrected = C.applyCorrection(noLoss, 'money_lost', 'yes');
+  assert.equal(corrected.helpline_said, false);
+  assert.ok(C.actionsFor(corrected).includes('call_1930_bank'));
+  const answered = C.applyAnswer({ ...said, money_lost: 'unknown' }, 'q_money', 'yes');
+  assert.equal(answered.helpline_said, false);
+  /* same fact re-confirmed does not reset */
+  assert.equal(C.applyCorrection(said, 'money_lost', 'yes').helpline_said, true);
+  const fs = require('fs');
+  for (const f of ['Incident_Agent_Prompt.txt', 'dograh/workflow.json', 'kb/01-money-1930-bank.md', 'kb/README.md']) {
+    const doc = fs.readFileSync(__dirname + '/../' + f, 'utf8');
+    assert.match(doc, /ONLY ONCE|only once|once only/i, f + ' carries once-only rule');
+    assert.match(doc, /never repeat/i, f + ' forbids repeats');
+  }
+});

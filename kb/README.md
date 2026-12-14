@@ -19,6 +19,6 @@ authority). This is general information, not legal advice.
 Rules synced everywhere: understand the case first (greet, ask, listen, recap);
 1930 only when money actually debited/lost or live threat/coercion, never upfront
 and never for file/harassment/link cases unless money emerges; spoken helpline is
-always "one nine three zero" (display may show 1930); reply in the user's language
+always "one nine three zero" (display may show 1930), said ONLY ONCE after fully understanding the whole case + recap, never repeated in later replies/summaries/closings unless the person asks again or a genuinely new money-loss fact emerges; reply in the user's language
 (Hindi/Hinglish/English/Marathi/Bengali/Tamil/Telugu/Kannada/Malayalam/Gujarati/
 Punjabi), switching with them, voice quality may vary.

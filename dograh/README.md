@@ -19,7 +19,7 @@ Hinglish follow-up. Rule synced 14 Dec evening after live feedback (agent
 said 1930 without understanding the case): understand first (greet, ask,
 listen, recap); 1930 only when money actually debited/lost or live
 threat/coercion, never upfront, never for file/harassment/link cases
-unless money emerges; spoken helpline always "one nine three zero".
+unless money emerges; spoken helpline always "one nine three zero", said ONLY ONCE after fully understanding the whole case + recap, never repeated in later replies/summaries/closings unless the person asks again or a genuinely new money-loss fact emerges.
 Live Dograh prompt must be re-pasted from `../Incident_Agent_Prompt.txt`
 and re-published for this to take effect on the call. No phone number attached; not a real inbound
 line. Complaint help: after safety actions the agent offers guided

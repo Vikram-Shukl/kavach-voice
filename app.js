@@ -1096,7 +1096,7 @@
         renderRecap(true); renderCallPlan();
         var emLine = state.money_lost === 'yes' ? t().emMoney
           : state.ongoing_threat === 'yes' ? t().emCoercion : t().emGeneral;
-        speak(emLine);
+        if (!state.helpline_said) { speak(emLine); state = C.markHelplineSaid(state); }
         return;
       }
       openEmergency(state, 'recap'); return;
@@ -1146,7 +1146,8 @@
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch('/api/converse', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ story: story, language: contentLang(), revision: myRevision }),
+      body: JSON.stringify({ story: story, language: contentLang(), revision: myRevision,
+        helpline_said: !!(state && state.helpline_said) }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (out) {
       if (timer) clearTimeout(timer);
@@ -1154,6 +1155,7 @@
       $('micStatus').textContent = '';
       if (out && out.mode === 'gemini_live' && out.result) {
         setMode('gemini_live'); mergeGemini(out.result);
+        if (out.helpline_said) state = C.markHelplineSaid(state);
       } else setMode('offline_deterministic');
       finishStory();
     }).catch(function () {
@@ -1174,6 +1176,9 @@
     if (st && st.credential_exposure === 'banking' && st.money_lost !== 'yes') lines.push(t().emCredential);
     if (!lines.length) lines.push(t().emGeneral);
     lines.forEach(function (line) { body.appendChild(el('p', null, line)); });
+    /* Once only: shown here, so the plan/speech never repeats it. */
+    if (st && state && (st.money_lost === 'yes' || st.ongoing_threat === 'yes'))
+      state = C.markHelplineSaid(state);
     show('emergency');
   }
   $('emResume').addEventListener('click', function () {
