@@ -1018,3 +1018,91 @@ legend{font-size:16px;color:#fff}
 .dock-honest{margin-left:4px}
 #screen-guide .check-list li,#proformaPrep li,#proformaAfter li{font-size:14.5px;line-height:1.65}
 .check-list{padding-left:20px}
+
+/* Lucide icons: one size per group (16 nav, 18 buttons), crisp strokes */
+.ic{flex:none}
+.btn .ic,.btn-link .ic{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-link{gap:6px}
+.side-item .ic,.new-call .ic{width:16px;height:16px}
+.sug-ic .ic{width:18px;height:18px}
+.composer-mic .ic{width:20px;height:20px}
+.composer-send .ic{width:18px;height:18px}
+.composer-call .ic{width:16px;height:16px}
+.hamburger .ic{width:20px;height:20px}
+.call-ctl .ic{width:26px;height:26px}
+.call-end .ic{width:28px;height:28px;transform:none}
+.drop-ic{width:28px;height:28px}
+.ticket-ic{width:18px;height:18px;color:#F2555A}
+.lang-ic{width:14px;height:14px;color:var(--tx-3);vertical-align:-2px;margin-right:6px}
+.copy-btn .ic{width:16px;height:16px}
+.tx-remove .ic{width:16px;height:16px}
+.choice-arrow{display:inline-flex;color:var(--tx-3)}
+.choice-arrow .ic{width:18px;height:18px}
+.orb-shield{width:34px;height:34px}
+.side-close{display:none;position:absolute;top:14px;right:12px;width:36px;height:36px;
+  align-items:center;justify-content:center;background:transparent;border:1px solid var(--hair-strong);
+  border-radius:9px;color:var(--tx-2);cursor:pointer}
+.side-close .ic{width:18px;height:18px}
+@media (max-width:900px){.side-close{display:inline-flex}}
+
+/* suggestion rows: title + plain sub-line */
+.sug-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sug-text strong{font-size:14px;font-weight:600;color:#fff;line-height:1.4}
+.sug-text small{font-size:12.5px;font-weight:400;color:var(--tx-3);line-height:1.45}
+.suggest{align-items:center}
+
+/* layout fix 1: composer visible above the fixed 1930 strip at 755px.
+   Reserve exactly the strip's space; tighten the home rhythm. */
+.main-col{padding-bottom:80px}
+.wrap{padding-top:20px}
+.greeting{padding-top:10px}
+.suggest-grid{margin-top:20px}
+.suggest{min-height:58px;padding:10px 18px}
+.composer-dock{padding-top:16px}
+.dock-honest{margin-top:7px}
+.footer{padding-top:14px}
+@media (max-height:840px) and (min-width:901px){
+  .wrap{padding-top:12px}
+  .greeting{padding-top:4px}
+  .greet-1{font-size:22px}
+  .greet-2{font-size:14.5px;margin-top:2px}
+  .greet-sub{margin-top:6px;font-size:13px;line-height:1.55}
+  .suggest-grid{margin-top:14px}
+  .suggest{min-height:52px;padding:8px 18px}
+  .composer-dock{padding-top:10px}
+  .footer{padding-top:8px;padding-bottom:4px}
+}
+@media (max-width:900px){
+  .main-col{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .suggest{min-height:56px;padding:10px 14px}
+  .sug-pill{display:none}
+}
+
+/* layout fix 2: sticky sidebar footer must be opaque, else nav rows
+   scroll under its divider line. */
+.side-foot{background:var(--panel);z-index:3;padding-bottom:2px;
+  box-shadow:0 -14px 14px -14px rgba(0,0,0,.8)}
+
+/* polish: language label icon inline, brand sub wraps, mobile placeholder */
+.lang-field{display:flex;flex-wrap:wrap;align-items:center}
+.lang-field .lang-select{flex:1 0 100%;margin-top:6px}
+.brand-sub{white-space:normal;overflow:visible;text-overflow:clip}
+.composer-pill textarea::placeholder{white-space:nowrap}
+@media (max-height:840px) and (min-width:901px){
+  .call-stage{padding-top:6px;gap:8px}
+  .call-orb,.call-orb-sm{width:92px;height:92px}
+  .orb-core,.call-orb-sm .orb-core{width:84px;height:84px}
+  .call-orb{margin-bottom:4px}
+  .call-controls{margin:14px 0 4px}
+  .call-honest{margin-top:8px}
+  .call-name{margin-top:2px}
+  .wave{margin:2px 0}
+  .captions{margin-top:2px}
+  .call-controls{margin-top:6px}
+}
+.lang-field{width:100%}
+.lang-field .lang-select{width:100%;min-width:0;flex:none}
+.composer-pill textarea{overflow:hidden}
+.lang-field{justify-content:flex-start;padding-left:10px;padding-right:2px}
+.lang-field{flex-direction:row}

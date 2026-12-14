@@ -47,7 +47,7 @@ test('component states and active nav, no AI tells in pro layer', () => {
 test('English is the default UI language', () => {
   assert.ok(html.includes('<html lang="en">'));
   assert.ok(html.includes('<option value="en" selected>English</option>'));
-  assert.ok(html.includes('>Namaste<') && html.includes('Talk to Kavach — what happened?'));
+  assert.ok(html.includes('>What happened?<') && html.includes('Tell it in your own words'));
   assert.ok(app.includes("var lang = 'en'; /* English is the default UI language */"));
   assert.ok(app.includes("localStorage.getItem('kavach-lang')"), 'saved choice respected');
   assert.ok(app.includes("localStorage.setItem('kavach-lang', lang)"), 'choice persisted');

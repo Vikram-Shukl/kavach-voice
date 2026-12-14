@@ -25,9 +25,9 @@ test('Gemini shell: sidebar, nayi call, nav, status + language at bottom', () =>
   assert.ok(app.includes("$('hamburger').addEventListener"));
 });
 
-test('home: Namaste greeting + 4 suggestion cards + composer pill with Call', () => {
-  assert.ok(html.includes('Namaste'));
-  assert.ok(html.includes('Talk to Kavach — what happened?'));
+test('home: What happened? heading + 4 suggestion rows + composer pill with Call', () => {
+  assert.ok(html.includes('>What happened?<'));
+  assert.ok(html.includes('Tell it in your own words. Kavach works out the first step.'));
   for (const id of ['sugFile', 'goEmergency', 'sugSafety', 'sugGuide']) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
@@ -60,9 +60,9 @@ test('call screen: connecting, timer, waveform, captions, controls', () => {
   assert.ok(app.includes("setCallState('speaking')"));
 });
 
-test('honest label: browser call demo, never a PSTN claim', () => {
-  assert.ok(html.includes('Browser call demo'));
-  assert.ok(app.includes('Browser call demo'));
+test('honest label: browser call, never a PSTN claim', () => {
+  assert.ok(html.includes('browser में चलती है, phone line पर नहीं'));
+  assert.ok(app.includes('This call runs in your browser, not on a phone line'));
   assert.ok(!html.includes('phone number par call karein'));
 });
 
