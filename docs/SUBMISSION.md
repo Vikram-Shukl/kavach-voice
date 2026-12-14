@@ -11,10 +11,11 @@ and gives one safe step at a time, starting with 1930 when money or coercion
 is involved.
 
 **Links:**
-- Live app: **NOT DEPLOYED YET — Render deploy pending** (Vikram's
-  `GEMINI_API_KEY` paste step). Expected URL once deployed:
-  `https://kavach-voice.onrender.com` — do not treat this as a live link
-  until the deploy is done and the “Gemini live” badge is verified on it.
+- Live app: **https://kavach-voice.onrender.com** — deployed and verified
+  14 Dec 2026 (homepage 200, badge “Gemini live”, `/health`:
+  `gemini_configured: true`, mode `gemini_live`, model `gemini-2.5-flash`).
+  Render free plan sleeps when idle, so the first open can take ~50s —
+  open the link a minute before demo.
 - GitHub repo (public, verified 14 Dec 2026 at commit `0fa7931`):
   https://github.com/Vikram-Shukl/kavach-voice
 - Pitch deck: `/deck.html` on the live app (printable, speaker notes included)
@@ -46,11 +47,11 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 | Piece | State |
 |---|---|
 | Browser voice conversation (SpeechRecognition + TTS) | Built; labelled browser/cloud, not a phone call; needs Chrome + mic permission to exercise |
-| Gemini understanding (`POST /api/converse`) | Live-verified on the build VM via Secure Vault connector (fictional stories, correct enums/recaps); on Render it needs `GEMINI_API_KEY` pasted by Vikram |
+| Gemini understanding (`POST /api/converse`) | **Live on Render since 14 Dec 2026** at https://kavach-voice.onrender.com (badge “Gemini live”, `/health` mode `gemini_live`, model `gemini-2.5-flash`); also live-verified on the build VM via Secure Vault connector (fictional stories, correct enums/recaps). Free-plan cold start ~50s after idle — open a minute before demo. |
 | Deterministic offline engine | Live, 21 tests |
 | Converse validation/scrubbing | Live, 10 tests |
 | Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
-| n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local: on Render the consent button honestly reports local generation unless a reachable n8n is configured. |
+| n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local and **not reachable from Render** (`/health` on the deployed app: `n8n_configured: false`), so on the live app the proforma generates locally and is labelled as such. |
 | Dograh agent (Cloud) | **Test Chat verified 13 Dec 2026**: agent “Kavach” (v2 Draft, not published) at https://app.dograh.com/workflow/16115?view=canvas, free credits: 471 of 500 left as of 14 Dec 2026 (no payment made), Hindi voice now “Anika” (Arushi first), Multilingual Hindi+English, Dograh default LLM (Gemini BYOK key not entered). Wedding-card story → correct recap + correction question; “bank mein 500 kate” → first-sentence 1930 + bank escalation with why/how-to-check. |
 | Dograh Test Audio (14 Dec 2026) | **Audible two-way voice VERIFIED on Vikram's phone browser.** Desktop Chrome produced no audible TTS (Arushi/Anika, YouTube fine) though STT heard him; phone worked. Feminine grammar fix live (greeting “main Kavach ki AI sahayak hoon”). Multilanguage verified: English story → English recap; Hinglish money-cut → first-sentence 1930 + Hinglish follow-up. Prompt flaw (OTP question before 1930) fixed with HARD RULE, re-verified. |
 | Dograh phone line | **Not attached**: no phone number or telephony, agent unpublished draft, no spend; not a real inbound line. |
@@ -61,7 +62,9 @@ is fictional; no real call, complaint or bank action is ever made by the app.
 
 ## Demo video script (60–90 seconds, exact clicks/lines)
 
-Setup: live URL open, Hindi default, badge visible. Fictional data only.
+Setup: open https://kavach-voice.onrender.com a minute early (free-plan
+cold start ~50s after idle), Hindi default, badge “Gemini live” visible.
+Fictional data only.
 Never dial 1930, never submit anything.
 
 1. **0:00 Home.** Say: “No category, no account. One question — आराम से

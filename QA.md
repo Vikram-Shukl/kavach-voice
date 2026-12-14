@@ -94,7 +94,7 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   `/health` → `gemini_configured:true, mode:gemini_live`;
   `POST /api/converse` → `mode:gemini_live` with validated result;
   `/` 200; `/server.py` 404 (static allowlist); propose_case extra field
-  rejected. Render deploy itself is **not** done — Vikram pastes the key.
+  rejected. (Render deploy was completed later, 14 Dec 2026 — see below.)
 - **Dograh Cloud Test Chat PASS (13 Dec 2026 evening, browser-verified,
   fictional data):** account created for Vikram (email/password, verified),
   free Credit Balance 500 at signup (1 credit = 1 cent; 471 of 500 left as of 14 Dec 2026), no payment/card/
@@ -157,8 +157,9 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   saving disabled (privacy). Optional Sheets/Gmail nodes disabled.
   Kavach server end-to-end verified in venv: no consent -> source local;
   consent + N8N_WEBHOOK_URL -> source n8n; secret -> 422; /health shows
-  n8n_configured. n8n is VM-local, so on Render the button honestly
-  reports local generation unless a reachable n8n is configured.
+  n8n_configured. n8n is VM-local and not reachable from Render
+  (deployed `/health`: `n8n_configured: false`), so on the live app the
+  proforma generates locally and is labelled as such.
 - `node --check app.js core.js`: syntax OK.
 - XSS: no `innerHTML`/`eval`/`document.write` anywhere; user and model text
   rendered with `textContent` only.
@@ -176,8 +177,12 @@ rejected. This proves the receiver contract only — **not** a Dograh call.
   published, on Dograh's default LLM stack — Gemini BYOK key not entered
   (Vikram pastes it himself in Dograh if he chooses). No phone number,
   telephony or payment; not a real inbound line.
-- Render deployment not done yet (Vikram's key-paste step); cold start and
-  deployed Gemini therefore unverified.
+- Render deployment **done and verified 14 Dec 2026**:
+  https://kavach-voice.onrender.com — homepage 200, badge “Gemini live”,
+  `/health` returns `gemini_configured: true`, mode `gemini_live`, model
+  `gemini-2.5-flash`, `n8n_configured: false` (proforma local on the
+  deployed app, labelled). Free-plan cold start ~50s after idle; open
+  the link a minute before demo.
 - No participant comprehension test (PRD target: 5 people, 4/5 correct
   first action within 30s). Curated phrases do not prove detection accuracy.
 
@@ -188,9 +193,13 @@ internal measure of how completely the planned build scope is implemented
 and tested — it is **not** a predicted or claimed judge score, and no event
 rubric was supplied. A mock-judge panel run on 14 Dec 2026 scored the
 submission **as it stands today** at **68 / 83 / 66 (average ≈72)**, mainly
-because the live URL, demo video and submission form are still pending —
-packaging a judge can actually open matters as much as the build. Read the
-two numbers together: build ≈97 complete, submission-as-is ≈72.
+because at that time the live URL, demo video and submission form were
+all pending — packaging a judge can actually open matters as much as the
+build. Update later on 14 Dec 2026: the live-URL fix is done (Render
+deployed and verified, badge “Gemini live”); demo video and submission
+form are still pending, so the ≈72 is already stale in Kavach's favour
+but no new panel score is claimed. Read the two numbers together:
+build ≈97 complete, submission-as-is ≈72 at panel time.
 
 | Area | /100 | Deductions |
 |---|---|---|
@@ -199,6 +208,6 @@ two numbers together: build ≈97 complete, submission-as-is ≈72.
 | Correction & blocked-step proof | 95 | −5 keyword engine will miss novel paraphrases |
 | Simplicity of UX | 95 | −5 guided one-question complaint flow added; visual QA pending |
 | Design (non-generic, DHAROHAR system) | 92 | −8 no screenshot/device proof in this session |
-| Technical completeness (tests, allowlist, offline) | 98 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deploy + deployed-key check pending |
-| Demo materials (deck, script, fictional data) | not scored | Deck + script exist, but demo video is not recorded and the live URL is not deployed — mock panel marked this down hard; calling it “95 ready” was wrong |
-| **Overall build-completeness (internal only)** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 78/78 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, Render deploy, demo video and 5-person test pending. A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |
+| Technical completeness (tests, allowlist, offline) | 98 | −3 audible Dograh voice verified on phone + multilanguage + n8n proforma live (VM-local); agent unpublished on default LLM (no Gemini BYOK yet), no real phone line; Render deployed + Gemini live verified 14 Dec 2026 |
+| Demo materials (deck, script, fictional data) | not scored | Deck + script exist and the live URL is now deployed/verified (14 Dec 2026, cold start ~50s — open a minute before demo), but the demo video is not recorded and the submission form is not filed — mock panel marked this down hard; calling it “95 ready” was wrong |
+| **Overall build-completeness (internal only)** | **≈97** | Audible Dograh voice + multilanguage verified (14 Dec), guided proforma + live n8n, local file checker (encrypted=unknown, no VirusTotal), women-safety flow and police-station guidance added 14 Dec, 78/78 tests. Remaining deductions: unpublished Dograh draft on default LLM (Gemini BYOK pending), no real phone number, demo video, submission form and 5-person test pending (Render live URL done 14 Dec 2026). A real judge, a deployed URL, a recorded demo and the 5-user test are what could move this toward 99 — or expose what we cannot see. Claiming 99+ today would be simulation, which this product exists to refuse. |

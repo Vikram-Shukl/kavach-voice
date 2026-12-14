@@ -45,7 +45,11 @@ website-learned design, never AI-generic, never claim a score not earned.
   never produced audible TTS), multilanguage proven; agent is still an
   unpublished draft on Dograh's default LLM (Gemini BYOK not entered),
   and no real phone number is attached. n8n proforma route is live but
-  VM-local; on Render it honestly falls back to local generation.
+  VM-local and not reachable from Render (`n8n_configured: false` on the
+  deployed app), so the live app at https://kavach-voice.onrender.com
+  (deployed and verified 14 Dec 2026, badge “Gemini live”; free-plan
+  cold start ~50s after idle — open a minute before demo) honestly
+  generates the proforma locally and labels it.
 - No real-user comprehension test yet (PRD target: 5 participants, 4/5 pick
   correct first action in 30s). Curated phrases ≠ fraud-detection accuracy.
 - Keyword engine will miss novel paraphrases a model might catch; the

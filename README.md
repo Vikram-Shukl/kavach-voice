@@ -4,6 +4,11 @@
 Deadline 17 Dec 2026 11:59 PM IST · Pitch 20 Dec · Solo: Vikram Kumar Shukla
 Submission package: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) · Deck: `deck.html`
 
+> **Live app (verified 14 Dec 2026):** https://kavach-voice.onrender.com
+> — badge **Gemini live** (`/health`: `gemini_configured: true`, mode
+> `gemini_live`, model `gemini-2.5-flash`). Render free plan sleeps when
+> idle: first open can take ~50s, so open the link a minute before demo.
+>
 > **Judge in 30 seconds:** open the app, tap **अपनी बात बताएँ**, tap the first
 > fictional example, submit. ₹5,000 demanded is *not* prefilled as lost.
 > Change फ़ाइल **ऐप डाला → सिर्फ़ मिली** and watch the plan change. The badge
@@ -82,12 +87,13 @@ Key comes only from `GEMINI_API_KEY` env (Render dashboard; see
 `render.yaml`, `sync: false`). On the local build VM, `GEMINI_CONNECTOR=1`
 uses the Muse Secure Vault surrogate helper — the key never enters the app.
 
-### Deploy (Render free plan)
-`render.yaml` is ready: build `pip install -r requirements.txt`, start
-`python server.py`, health `/health`. Vikram's 2-minute step: create the
-Render service from the GitHub repo and paste `GEMINI_API_KEY` in the
-dashboard. Free plan cold start can take ~50s — open the live URL before
-the demo and check the badge reads **Gemini live**.
+### Deployed (Render free plan, live 14 Dec 2026)
+Live at https://kavach-voice.onrender.com, verified 14 Dec 2026:
+homepage 200, badge **Gemini live**, `/health` returns
+`gemini_configured: true`, mode `gemini_live`, model `gemini-2.5-flash`.
+Free plan cold start after idle can take ~50s — open the link a minute
+before demo. n8n is not reachable from Render (`n8n_configured: false`),
+so the deployed proforma generates locally and says so honestly.
 
 ### Tests
 ```bat
@@ -138,9 +144,10 @@ malicious instruction inside a story is inert.
   recognition failures Kavach offers typing/buttons. Labelled honestly:
   browser service, may use cloud, **not a phone call**.
 - **Gemini brain:** live-verified on the build VM through the Secure Vault
-  connector with fictional stories (correct recap + enums, ~3s). On Render it
-  activates when Vikram pastes `GEMINI_API_KEY`; until then the badge reads
-  **Offline मदद** and nothing pretends otherwise.
+  connector with fictional stories (correct recap + enums, ~3s), and live
+  on Render since 14 Dec 2026 (https://kavach-voice.onrender.com, badge
+  **Gemini live**, `/health` mode `gemini_live`). If Gemini/network fails,
+  the badge reads **Offline मदद** and nothing pretends otherwise.
 - **Dograh Cloud agent:** created 13 Dec 2026, voice now **Anika**
   (Hindi female, feminine grammar). **Test Chat verified**; **audible
   two-way Test Audio verified on Vikram's phone browser 14 Dec**
@@ -150,7 +157,8 @@ malicious instruction inside a story is inert.
   471 left, no phone number attached. See `dograh/README.md`.
 - **Guided complaint + n8n:** one-question flow → portal-order proforma
   (Copy per field, checklist, website guide: preparation + 11 registration steps + 8 after-steps, NOT SUBMITTED).
-  n8n workflow live on the build VM (VM-local; consent-only forwarding,
+  n8n workflow live on the build VM (VM-local, not reachable from Render —
+  deployed app generates the proforma locally and labels it; consent-only forwarding,
   execution-data saving off, optional Sheets/Gmail nodes disabled).
   See `n8n/README.md`.
 - **Not wired:** real phone line / Gemini Live audio, local Vosk,

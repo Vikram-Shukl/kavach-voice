@@ -1,9 +1,10 @@
 # Kavach V4 — 2-minute demo script
 
-Setup: open the live URL (wake Render free plan ~1 min early) or
-`index.html` locally. Hindi default. Check the badge: **Gemini live** when
-the key is deployed, **Offline मदद** otherwise — say which one it is, out
-loud. Use only fictional examples. Never call 1930 or submit anything.
+Setup: open https://kavach-voice.onrender.com (live and verified
+14 Dec 2026) a minute early — Render free plan cold start is ~50s after
+idle — or `index.html` locally. Hindi default. Check the badge:
+**Gemini live** on the deployed app, **Offline मदद** if Gemini/network
+fails — say which one it is, out loud. Use only fictional examples. Never call 1930 or submit anything.
 60–90s video version: `docs/SUBMISSION.md`.
 
 **0:00–0:20 — One question.**
@@ -38,7 +39,9 @@ Tap **शिकायत तैयार करें**: answer a few one-per-sc
 allowed), land on the proforma in portal order — Copy per field, checklist,
 preparation + 11 website registration steps + 8 after-steps (acknowledgement is not an FIR, Zero FIR); same guide from home option 06. Edit the narrative, watch review invalidate, export
 TXT stamped **NOT SUBMITTED**. Point at cybercrime.gov.in handoff. If asked
-about n8n: same proforma via consent-only webhook, nothing stored.
+about n8n: same proforma via consent-only webhook on the build VM,
+nothing stored; n8n is not reachable from Render, so the deployed app
+generates locally and labels it.
 Close honestly: “Gemini understands, deterministic code decides, and the
 badge never lies about which mode you are in. 78/78 tests. This is a browser
 voice conversation, not a phone call. The same Kavach agent on Dograh Cloud
