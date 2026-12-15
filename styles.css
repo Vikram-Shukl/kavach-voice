@@ -1579,3 +1579,18 @@ html[data-theme="geist"] .brand-mark{border-radius:7px}
   .composer-pill{gap:6px}
   .composer-pill textarea{font-size:15px}
 }
+
+/* ===== Sidebar overlap fix (15 Dec, live Chrome) =====
+   The sticky .side-foot sat ON TOP of the last nav row (Complaint
+   form) whenever sidebar content was taller than the viewport, and
+   the Meteor shower button overlapped it. Structural fix, no tuning:
+   the sidebar itself never scrolls. Brand + New call + footer are
+   fixed-size flex rows; only the nav list scrolls, in the space
+   left between them. Footer is back in normal flow (not sticky),
+   so overlap is impossible at any height or font size. */
+.sidebar{overflow:hidden}
+.side-brand,.new-call,.side-foot{flex:none}
+.side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:thin;padding-right:2px}
+.side-foot{position:static;margin-top:0}
+.side-item{flex:none}

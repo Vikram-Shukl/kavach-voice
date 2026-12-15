@@ -66,3 +66,11 @@ test('bug: mobile composer placeholder ellipsises, not hard-clips', () => {
   const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.ok(css.includes('.composer-pill textarea{text-overflow:ellipsis}'));
 });
+
+test('bug: Meteor button overlapped Complaint form at short heights', () => {
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  const fix = css.slice(css.indexOf('Sidebar overlap fix'));
+  assert.ok(fix.includes('.sidebar{overflow:hidden}'), 'sidebar never scrolls');
+  assert.ok(fix.includes('overflow-y:auto'), 'nav list scrolls in its own region');
+  assert.ok(fix.includes('.side-foot{position:static'), 'footer not sticky over nav');
+});

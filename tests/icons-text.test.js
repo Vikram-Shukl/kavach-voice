@@ -80,8 +80,9 @@ test('layout: composer in flow, no strip to clear at short heights', () => {
   assert.ok(css.includes('.suggest{min-height:52px'));
 });
 
-test('layout fix 2: sticky sidebar footer is opaque over scrolling nav', () => {
-  const foot = css.slice(css.indexOf('layout fix 2'));
-  assert.ok(foot.includes('background:var(--panel)'));
-  assert.ok(foot.includes('z-index:3'));
+test('layout fix: sidebar footer in flow, nav scrolls alone (no overlap)', () => {
+  const fix = css.slice(css.indexOf('Sidebar overlap fix'));
+  assert.ok(fix.includes('.sidebar{overflow:hidden}'));
+  assert.ok(fix.includes('.side-nav{flex:1 1 auto;min-height:0;overflow-y:auto'));
+  assert.ok(fix.includes('.side-foot{position:static;margin-top:0}'));
 });

@@ -54,6 +54,9 @@ test('structural no-overlap: composer in flow, never fixed over cards', () => {
     'composer lives inside the main column flow');
   assert.ok(html.indexOf('class="composer-dock"') < html.indexOf('<footer'),
     'composer before footer, inside main-col');
-  assert.ok(css.includes('.sidebar{overflow-y:auto'), 'sidebar scrolls at short heights');
-  assert.ok(css.includes('.side-foot{position:sticky'), 'sidebar footer pinned visible');
+  assert.ok(css.includes('.sidebar{overflow:hidden}'), 'sidebar itself never scrolls');
+  assert.ok(css.includes('.side-nav{flex:1 1 auto;min-height:0;overflow-y:auto'),
+    'only the nav list scrolls, between brand and footer');
+  assert.ok(css.includes('.side-foot{position:static;margin-top:0}'),
+    'footer in normal flow, never sticky over nav rows');
 });
