@@ -45,12 +45,11 @@ one-question complaint preparation builds an NCRP-order proforma (Copy
 per field, editable narrative, checklist, filing guide, NOT SUBMITTED)
 and hands off to cybercrime.gov.in; an n8n workflow prepares the same
 proforma only on explicit consent. UI switches across 11 languages
-(English/Hindi full; others shell + key strings); voice is
-Hindi/Hinglish/English, other languages prompted, quality may vary.
+(English/Hindi full; others shell + key strings); voice replies in the user's own language/dialect across 16 prompted languages incl. Marwadi/Rajasthani, Bhojpuri and Haryanvi (quality may vary, not all verified); greeting matches the user's language with no OTP warning in the opening.
 Meteor shower breaks the UI and rebuilds it in Kole/Geist/Raycast/Linear
 themes. If Gemini or the network is unavailable, a deterministic engine
 runs the same journey and the badge honestly reads Offline instead of
-“Gemini live”. 130 automated tests pass (92 Node + 38 Python); all demo
+“Gemini live”. 148 automated tests pass (107 Node + 41 Python, verified 15 Dec 2026); all demo
 data is fictional; no real call, complaint or bank action is ever made
 by the app.
 
@@ -64,7 +63,7 @@ by the app.
 | Converse validation/scrubbing | Live, 10 tests |
 | Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
 | n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local and **not reachable from Render** (`/health` on the deployed app: `n8n_configured: false`), so on the live app the proforma generates locally and is labelled as such. |
-| Dograh agent (Cloud) | **Published v3, headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
+| Dograh agent (Cloud) | **Published v10 (strict language lock, 15 Dec 2026), headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec; 15 Dec fresh Test Chat replies were full language matches in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati. Pending vikram decision: v10 speaks 1930 digits in the caller language vs his earlier English "one nine three zero" rule. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
 | Dograh phone line | **Not attached**: no phone number or telephony, no spend; not a real inbound line. |
 | Local file checker | **Built 14 Dec 2026**: home row Check a file; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
 | Women safety / cyber bullying flow | **Built 14 Dec 2026**: home row Someone is troubling me; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
@@ -79,6 +78,8 @@ wedding-card story → correction changes advice → money-cut escalates to
 unknown, never safe) → proforma close stamped NOT SUBMITTED. Fictional
 data only; never dial 1930, never submit. Do not claim Anika connected
 unless diagnostics show connected.
+
+**Ad video v5 built 15 Dec 2026 (32.4s, 1920x1080, ~/workspace/kavach-ad/kavach-ad-v5.mp4, delivered, final approval pending):** opens directly on Kavach, Google AI Studio Puck voice only, no anime clip, no BGM, karaoke captions and scene transitions.
 
 ## Judge Q&A — hardest questions
 
@@ -123,7 +124,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-130 automated tests cover the PRD cases, negations, paraphrases, corrections
+148 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the

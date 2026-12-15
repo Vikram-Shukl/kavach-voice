@@ -802,10 +802,13 @@
       $('micStatus').textContent = '';
       onSaid(last[0].transcript);
     };
-    recog.onerror = function () { voiceFail(); };
+    var failed = false;
+    recog.onerror = function () { if (!failed) { failed = true; voiceFail(); } };
     recog.onend = function () {
       listening = false;
-      if (!got && voiceMode && !callMuted) voiceFail(); /* silence is never treated as "no" */
+      /* onerror is always followed by onend: count one failure once,
+         else the first mic error instantly exhausts both retries. */
+      if (!got && !failed && voiceMode && !callMuted) voiceFail(); /* silence is never treated as "no" */
     };
     try { recog.start(); } catch (e) { voiceFail(); }
   }

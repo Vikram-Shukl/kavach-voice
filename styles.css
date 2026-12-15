@@ -1571,3 +1571,11 @@ html[data-theme="linear"] .brand-mark{background:#FDF8F5;border-color:rgba(8,28,
 html[data-theme="geist"] .brand-mark{border-radius:7px}
 #screen-call .call-logo{width:46px;height:46px;object-fit:contain;border-radius:12px;
   margin:0 auto 8px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+
+/* bugfix 15 Dec: mobile composer placeholder was cut mid-word
+   ("Describe what happe") — ellipsis instead of hard clip. */
+.composer-pill textarea{text-overflow:ellipsis}
+@media (max-width:480px){
+  .composer-pill{gap:6px}
+  .composer-pill textarea{font-size:15px}
+}

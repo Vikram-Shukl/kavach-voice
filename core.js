@@ -28,7 +28,7 @@
     var re = /(?:₹|rs\.?|rupees?|रुपये|रुपया)?\s*(\d{2,7})(?:\s*(?:₹|rs\.?|rupees?|रुपये|रुपया))?/g, m;
     while ((m = re.exec(t)) !== null) {
       var ctx = t.slice(Math.max(0, m.index - 22), m.index + m[0].length + 22);
-      if (/₹|rs|rupee|रुपय|माँग|मांग|कट|भेज|debit|kat|bhej|manga|paid|sent|lost|गए|गये/.test(ctx)) {
+      if (/₹|rs|rupee|रुपय|माँग|मांग|कट|भेज|debit|deduct|kat|kate|bhej|manga|maange|paid|sent|lost|गए|गये/.test(ctx)) {
         out.push({ value: parseInt(m[1], 10), index: m.index });
       }
     }
@@ -58,23 +58,23 @@
       'asked for money','पैसे माँग','पैसे मांग','paise mang','रकम माँग'],
     notSent: ['भेजे नहीं','नहीं भेजे','नहीं भेजा','भेजा नहीं','bheje nahi','nahi bheje','did not send','didn\'t send',
       'not sent','पैसे नहीं गए','पैसे नहीं गये','paise nahi gaye','कोई कटौती नहीं','कटौती नहीं है','no debit','नहीं कटा','नहीं कटे'],
-    debit: ['कट गए','कट गये','कटे हैं','कटे दिख','कटौती दिख','कटौती हुई','कटौती है','kat gaye','kat gaya','debit ho',
+    debit: ['कट गए','कट गये','कटे हैं','कटे दिख','कटौती दिख','कटौती हुई','कटौती है','kat gaye','kat gaya','kate hain','kate hai','kat gya','paise kate','debit ho',
       'debited','बैंक में ₹','bank mein ₹','bank me ₹','पैसे कट','paise kat','amount deducted','deducted'],
     sentMoney: ['भेज दिए','भेज दिया','भेजे हैं','bhej diye','bhej diya','transfer kar diye','transfer kiya',
       'paid kar diya','पैसे भेज','paise bhej diye','sent the money','i paid','i sent','जमा कर दिए'],
     pending: ['pending','पेंडिंग','अटका है','atka hai','processing mein'],
-    installed: ['इंस्टॉल किया','इंस्टॉल कर','इंस्टॉल हो','install kiya','install ho gayi','install ho gaya','install ho gya','installed','ऐप डाल लिया','ऐप डाला','app dal liya','app daal liya',
+    installed: ['इंस्टॉल किया','इंस्टॉल कर','इंस्टॉल हो','install kiya','install kar liya','install kar diya','install kiya tha','install ho gayi','install ho gaya','install ho gya','installed','ऐप डाल लिया','ऐप डाला','app dal liya','app daal liya',
       'डाउनलोड करके खोला','download karke khola','apk','ऐप चला','app chala','permission de di','परमिशन दे दी'],
     notInstalled: ['ऐप नहीं डाला','नहीं डाला','nahi dala','nahi daala','did not install','didn\'t install','not installed','install nahi'],
     opened: ['खोला था','खोला','खोली','khola','opened','open kiya','open kar liya','सिर्फ़ खोला','सिर्फ खोला','bas khola','फ़ाइल खोली','file kholi'],
-    notOpened: ['खोला नहीं','नहीं खोला','khola nahi','nahi khola','did not open','didn\'t open','not opened','खोली नहीं'],
+    notOpened: ['खोला नहीं','नहीं खोला','khola nahi','nahi khola','kholi nahi','nahi kholi','file nahi kholi','open nahi kiya','open nahi','khola hi nahi','kholi hi nahi','did not open','didn\'t open','not opened','खोली नहीं','नहीं खोली'],
     received: ['मिला','मिली','आया','आयी','आया था','mila','mili','aaya','received','कार्ड आया','फ़ाइल आई','file aayi','मैसेज आया','message aaya','भेजा था','bheja tha'],
     accountMisuse: ['मेरे नंबर से','mere number se','मेरे अकाउंट से मैसेज','मेरे नाम से मैसेज','messages from my number',
       'message ja rahe','मैसेज जा रहे','फ़ाइल जा रही','file ja rahi','whatsapp hack','व्हाट्सएप हैक','account hack',
       'अकाउंट हैक','मेरे नंबर से भी','log keh rahe','लोग कह रहे हैं मेरे'],
     lockedOut: ['whatsapp नहीं खुल','व्हाट्सएप नहीं खुल','खुल ही नहीं रहा','khul hi nahi','lost access to whatsapp',
       'whatsapp open nahi','अकाउंट में घुस नहीं','login nahi ho raha','लॉगिन नहीं हो रहा','access chala gaya','एक्सेस चला गया'],
-    credential: ['otp बता दिया','otp दिया','otp bata diya','otp de diya','कोड बता दिया','code bata diya','code de diya',
+    credential: ['otp बता दिया','otp दिया','otp bata diya','otp de diya','otp bhi bata','otp bhi de diya','code bhi bata','code bhi de diya','pin bhi bata','password bhi bata','कोड बता दिया','code bata diya','code de diya',
       'pin बता','pin bata','password bata','पासवर्ड बता','password share','पासवर्ड दे दिया','banking code','बैंक का कोड',
       'shared the otp','shared my otp','otp share kar','cvv बता','cvv bata'],
     credentialNo: ['otp नहीं बताया','otp nahi bataya','कोड नहीं दिया','did not share','नहीं बताया','nahi bataya'],

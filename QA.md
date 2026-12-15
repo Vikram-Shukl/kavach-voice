@@ -4,6 +4,8 @@ Evidence classes kept separate: unit tests ≠ live calls ≠ participant
 feedback. No real malware, victims, calls or complaints were used. All data
 fictional. 1930 was never dialled; no complaint was submitted.
 
+**Update 15 Dec 2026 morning:** 138/138 tests pass (97 Node + 41 Python). Dograh agent published v10 with a strict language lock: fresh Test Chat replies were full language matches in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati, with no Hindi identity clause in non-Hindi replies. The fixed opening greeting is still Hindi because the caller's language is not known yet. One decision is pending with vikram: v10 speaks the 1930 digits in the caller's language, while his earlier rule was English "one nine three zero" in every language. Ad video v5 built (32.4s, 1920x1080, Puck voice only, no anime clip, no BGM, karaoke captions and transitions; delivered, final approval pending). Final submission form still pending, deadline 17 Dec 23:59 IST.
+
 ## Automated tests — 86/86 pass (54 Node + 32 Python)
 
 Command: `node --test "tests/*.test.js"` (Node 24, zero dependencies)

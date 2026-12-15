@@ -37,6 +37,7 @@ STATIC = {
     "/assets/logo-tile-192.png": "assets/logo-tile-192.png",
     "/assets/logo-tile-512.png": "assets/logo-tile-512.png",
     "/assets/favicon.ico": "assets/favicon.ico",
+    "/favicon.ico": "assets/favicon.ico",
     "/assets/favicon-16.png": "assets/favicon-16.png",
     "/assets/favicon-32.png": "assets/favicon-32.png",
     "/assets/favicon-48.png": "assets/favicon-48.png",

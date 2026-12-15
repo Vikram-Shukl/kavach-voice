@@ -113,7 +113,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-130 tests: 92 Node tests + 38 Python tests
+148 tests: 107 Node tests + 41 Python tests (verified 15 Dec 2026 bug hunt)
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
