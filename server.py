@@ -79,7 +79,8 @@ async def api_converse(request: Request) -> JSONResponse:
                             status_code=422)
     out = converse.converse(story, payload.get("language", "hi"),
                             payload.get("revision", 1),
-                            helpline_said=payload.get("helpline_said") is True)
+                            helpline_said=payload.get("helpline_said") is True,
+                            greeted=payload.get("greeted") is True)
     return JSONResponse(out, status_code=200 if out.get("ok") else 422)
 
 

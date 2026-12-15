@@ -139,3 +139,12 @@ class HelplineOnceOnlyTests(unittest.TestCase):
         p = converse.build_payload("kahani", "hi", helpline_said=True)
         self.assertIn("ALREADY been said once",
                       p["systemInstruction"]["parts"][0]["text"])
+
+class GreetingOnceTests(unittest.TestCase):
+    def test_greeting_only_first_turn_and_mirror_language(self):
+        p = converse.build_payload("file aayi hai", "hi", [], greeted=True)
+        text = p["systemInstruction"]["parts"][0]["text"]
+        self.assertIn("ALREADY been greeted", text)
+        self.assertIn("Do NOT greet again", text)
+        self.assertIn("Mirror the person exactly", text)
+        self.assertIn("short simple sentences", text)

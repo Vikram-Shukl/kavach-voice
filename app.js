@@ -556,8 +556,14 @@
   }
   /* Spoken greeting in the selected language (English: time of day, IST).
      No OTP/PIN warning in the greeting; that rule stays internal. */
+  var greetedOnce = false; /* greet only the first turn of a case */
   function voiceGreeting() {
     return (C && C.greetingFor) ? C.greetingFor(lang, new Date()) : t().voiceGreeting;
+  }
+  function greetOnceSpeak(done) {
+    if (greetedOnce) { if (done) done(); return; }
+    greetedOnce = true;
+    speak(voiceGreeting(), done);
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -837,7 +843,7 @@
   $('voiceBtn').addEventListener('click', function () {
     voiceMode = true; voiceFails = 0; voiceAskedMore = false;
     $('stopVoiceBtn').hidden = false;
-    speak(voiceGreeting(), function () { if (voiceMode) listenOnce(voiceSaid); });
+    greetOnceSpeak(function () { if (voiceMode) listenOnce(voiceSaid); });
   });
   $('micBtn').addEventListener('click', function () {
     if (listening && recog) { recog.stop(); return; }
@@ -999,7 +1005,7 @@
   }
   function startBrowserCall() {
     if (!SR) { callFallback(t().callNoMic); return; }
-    speak(voiceGreeting(), function () {
+    greetOnceSpeak(function () {
       if (callActive && !callMuted && !dograhMode) listenOnce(voiceSaid);
     });
   }
@@ -1012,7 +1018,7 @@
     $('capYouWrap').hidden = true; $('capYou').textContent = '';
     $('callMute').classList.remove('is-on');
     $('callMute').setAttribute('aria-pressed', 'false');
-    setCapKavach(voiceGreeting());
+    setCapKavach(greetedOnce ? '' : voiceGreeting());
     setCallState('connecting');
     show('call');
     if (callTimerId) clearInterval(callTimerId);
@@ -1098,6 +1104,7 @@
 
   /* ---------- story -> triage ---------- */
   function finishStory() {
+    greetedOnce = true; /* case started: never greet again */
     questionsLeft = C.clarifyingQuestions(state);
     if (C.isEmergency(state)) {
       if (callActive) {
@@ -1155,7 +1162,7 @@
     fetch('/api/converse', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ story: story, language: contentLang(), revision: myRevision,
-        helpline_said: !!(state && state.helpline_said) }),
+        helpline_said: !!(state && state.helpline_said), greeted: greetedOnce }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (out) {
       if (timer) clearTimeout(timer);

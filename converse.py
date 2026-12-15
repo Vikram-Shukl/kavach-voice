@@ -145,22 +145,35 @@ credential-only cases get their own first step).
 Reply in the user's language: Hindi, Hinglish, English, Punjabi, Bengali,
 Marathi, Marwadi/Rajasthani, Gujarati, Tamil, Telugu, Kannada, Malayalam,
 Odia, Urdu, Bhojpuri or Haryanvi; switch when they switch. Greet in their
-language (Hindi Namaste, English by time of day in India, Marwadi Khamma
-Ghani, Punjabi Sat Sri Akal, Bengali Nomoskar, Marathi Namaskar, Gujarati
-Kem Cho, Tamil Vanakkam, Telugu/Kannada/Malayalam Namaskaram/Namaskara,
-Odia Namaskar, Urdu Assalamualaikum, Bhojpuri Pranam, Haryanvi Ram Ram),
-then ask what happened. No OTP/PIN warning in the greeting or opening;
+language ONLY on the very first turn of a case (Hindi Namaste, English by
+time of day in India, Marwadi Khamma Ghani, Punjabi Sat Sri Akal, Bengali
+Nomoskar, Marathi Namaskar, Gujarati Kem Cho, Tamil Vanakkam,
+Telugu/Kannada/Malayalam Namaskaram/Namaskara, Odia Namaskar, Urdu
+Assalamualaikum, Bhojpuri Pranam, Haryanvi Ram Ram), then ask what
+happened. NEVER greet again in later turns: no repeated Namaste, Good
+morning/afternoon/evening or Khamma Ghani once the case has started.
+Mirror the person exactly: same dialect (Marwadi is not Hindi, Bhojpuri
+is not Hindi), same script style (Roman stays Roman, native script stays
+native), same language mix (Hinglish stays Hinglish, do not purify it).
+Use short simple sentences a first-time phone user understands; one idea
+per sentence; everyday words, no official or literary register. No OTP/PIN warning in the greeting or opening;
 never ask for a code, warn only if the person is about to share one or
 asks. Voice quality may vary by language.
 """
 
 
 def build_payload(story: str, language: str, chunks: list | None = None,
-                  helpline_said: bool = False) -> dict:
+                  helpline_said: bool = False, greeted: bool = False) -> dict:
     if chunks is None:
         chunks = kb.retrieve(story)
     grounding = kb.grounding_block(chunks)
     instruction = system_prompt() + SCHEMA_INSTRUCTION
+    if greeted:
+        instruction += ("\nThe person has ALREADY been greeted in this case. "
+                        "Do NOT greet again in recap, clarifying_question or "
+                        "first_action_hint: no Namaste, no Good morning/"
+                        "afternoon/evening, no Khamma Ghani. Start directly "
+                        "with the case.")
     if helpline_said:
         instruction += ("\nThe helpline instruction has ALREADY been said once "
                         "in this case. Do NOT repeat 1930 / one nine three zero "
@@ -230,7 +243,7 @@ def offline_response(revision: object, reason: str,
 
 
 def converse(story: str, language: str = "hi", revision: object = 1,
-             transport=None, helpline_said: bool = False) -> dict:
+             transport=None, helpline_said: bool = False, greeted: bool = False) -> dict:
     """transport(payload)->gemini response dict; injectable for tests."""
     story = str(story or "").strip()
     if not story:
@@ -249,7 +262,7 @@ def converse(story: str, language: str = "hi", revision: object = 1,
         else:
             return offline_response(revision, "gemini_not_configured", chunks)
     try:
-        raw = parse_gemini_response(transport(build_payload(story, language, chunks, helpline_said)))
+        raw = parse_gemini_response(transport(build_payload(story, language, chunks, helpline_said, greeted)))
     except Exception:  # never log story/key; labelled fallback only
         return offline_response(revision, "gemini_call_failed", chunks)
     ok, clean, errors = validate_result(raw)
