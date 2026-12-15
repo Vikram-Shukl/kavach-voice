@@ -61,3 +61,63 @@ test('honest fallback bubble when AI/network fails', () => {
   assert.match(app, /phone par hi bani hai/);
   assert.match(app, /made on your phone itself/);
 });
+
+/* Professional pass (15 Dec night, vikram: "chat section or thik kr"):
+   timestamps/ticks, grouping, themed bubbles, copy/read-aloud, retry,
+   starter chips, empty state, composer affordances, IME-safe Enter. */
+test('timestamps, ticks and grouping inside bubbles', () => {
+  assert.match(app, /chat-time/);
+  assert.match(app, /toLocaleTimeString/);
+  assert.match(app, /chat-ticks/);
+  assert.match(app, /is-grouped/);
+  assert.match(app, /grouped-next/);
+  assert.match(app, /chat-day/);
+});
+
+test('bubbles themed for all four designs', () => {
+  assert.match(css, /--chat-you-bg/);
+  for (const th of ['geist', 'raycast', 'linear'])
+    assert.match(css, new RegExp('html\\[data-theme="' + th + '"\\]\\{[^}]*--chat-you-bg'));
+  assert.match(css, /\.chat-you \.chat-bubble\{background:var\(--chat-you-bg\)/);
+  assert.match(css, /\.chat-kavach \.chat-bubble\{background:var\(--chat-kav-bg\)/);
+});
+
+test('copy and read aloud on every Kavach reply', () => {
+  assert.match(app, /chatActions\(text\)/);
+  assert.match(app, /navigator\.clipboard\.writeText/);
+  assert.match(app, /speak\(text, function \(\) \{[\s\S]*?\}, chatLang\)/);
+});
+
+test('retry re-asks AI without duplicating the message', () => {
+  assert.match(app, /function retryConverse\(failRow\)/);
+  assert.match(app, /\{ retry: true \}/);
+  assert.match(app, /converseFetch\(failRow\)/);
+  assert.match(app, /if \(failRow\) failRow\.remove\(\)/);
+});
+
+test('empty state and starter chips', () => {
+  assert.match(app, /function renderChatEmpty\(\)/);
+  assert.match(app, /chatStarterChips\(true\)/);
+  assert.match(app, /chatStarterChips\(false\)/);
+  assert.match(html, /id="homeStarters"/);
+  assert.match(css, /\.chat-empty/);
+  assert.match(css, /\.chat-chip/);
+});
+
+test('composer: attach, dictate, counter, IME-safe Enter, send state', () => {
+  assert.match(html, /id="followAttach"/);
+  assert.match(html, /id="followMic"/);
+  assert.match(html, /id="followTextCount"/);
+  assert.match(html, /id="homeStoryCount"/);
+  assert.match(app, /e\.isComposing/);
+  assert.match(app, /CHAT_MAX = 2000/);
+  assert.match(app, /function syncFollowSend\(\)/);
+  assert.match(app, /show\('filecheck'\)/);
+});
+
+test('smooth scroll to latest with jump button when scrolled up', () => {
+  assert.match(app, /function chatScrollLatest\(force\)/);
+  assert.match(app, /behavior: reduce \? 'auto' : 'smooth'/);
+  assert.match(html, /id="chatJump"/);
+  assert.match(app, /chatUnread\+\+/);
+});

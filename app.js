@@ -68,6 +68,15 @@
       voiceFail: 'आवाज़ साफ़ नहीं आई। नीचे लिखकर बताइए, या button इस्तेमाल कीजिए।',
       modeLive: 'Gemini live', modeOffline: 'Offline मदद',
       thinking: 'पढ़ रहे हैं…',
+      chatToday: 'आज', chatCopy: 'Copy करें', chatCopied: 'Copy हो गया',
+      chatRetry: 'फिर कोशिश करें', chatLatest: 'नया संदेश',
+      chatEmptyTitle: 'बात यहीं से शुरू होगी',
+      chatEmptySub: 'जो हुआ, अपने शब्दों में लिखिए। या नीचे से एक शुरुआत चुनिए।',
+      followPlaceholder: 'कुछ जोड़ें या सुधारें…',
+      attachFile: 'फ़ाइल जाँचें', dictate: 'बोलकर लिखें',
+      starterFile: 'WhatsApp पर शादी का कार्ड आया है, खोला नहीं है',
+      starterMoney: 'मेरे खाते से पैसे कट गए हैं',
+      starterTrouble: 'कोई मुझे बार-बार परेशान कर रहा है',
       hintPrefix: 'पहला कदम: ',
       micWarn: 'ध्यान दें: बोलकर लिखना आपके ब्राउज़र की सेवा है और आवाज़ क्लाउड पर जा सकती है। लिखना हमेशा इसी डिवाइस पर रहता है।',
       micListening: 'सुन रहे हैं… बोलिए। फिर से दबाकर रोकें।',
@@ -303,6 +312,15 @@
       voiceFail: 'I could not hear that. Type it below, or use the buttons.',
       modeLive: 'Gemini live', modeOffline: 'Offline help',
       thinking: 'Reading what you wrote…',
+      chatToday: 'Today', chatCopy: 'Copy', chatCopied: 'Copied',
+      chatRetry: 'Try again', chatLatest: 'New message',
+      chatEmptyTitle: 'Your conversation starts here',
+      chatEmptySub: 'Write what happened in your own words, or pick a starting point below.',
+      followPlaceholder: 'Add or correct something…',
+      attachFile: 'Check a file', dictate: 'Dictate',
+      starterFile: 'A wedding card file came on WhatsApp, I have not opened it',
+      starterMoney: 'Money was debited from my account',
+      starterTrouble: 'Someone keeps troubling me again and again',
       hintPrefix: 'First step: ',
       micWarn: 'Dictation is your browser\u2019s service. Your voice may go to the cloud. Typing stays on this device.',
       micListening: 'Listening. Tap again to stop.',
@@ -544,37 +562,219 @@
   var mode = 'offline_deterministic'; /* badge shows the REAL mode, always */
   var geminiRecap = null, geminiQuestion = null, geminiHint = '';
   var chatLang = null, chatPending = false, lastRecapShown = '', fullStory = '';
-  function chatBubble(who, text) {
+  var chatLastWho = null, chatLastAt = 0, chatLastDay = '', chatUnread = 0;
+  var chatSpeakingBtn = null;
+  function chatTime(d) {
+    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+  function chatNearBottom() {
+    var box = $('chatThread'); if (!box) return true;
+    var r = box.getBoundingClientRect();
+    return r.bottom < window.innerHeight + 260;
+  }
+  function chatScrollLatest(force) {
+    var box = $('chatThread'); if (!box) return;
+    var last = box.lastElementChild; if (!last) return;
+    if (force || chatNearBottom()) {
+      chatUnread = 0; updateChatJump();
+      var reduce = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      last.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' });
+    } else {
+      chatUnread++; updateChatJump();
+    }
+  }
+  function updateChatJump() {
+    var b = $('chatJump'); if (!b) return;
+    b.hidden = chatUnread < 1;
+    if (chatUnread >= 1)
+      b.querySelector('.chat-jump-text').textContent =
+        t().chatLatest + (chatUnread > 1 ? ' (' + chatUnread + ')' : '');
+  }
+  function chatIcon(paths) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.75');
+    s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ic');
+    paths.forEach(function (d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d); s.appendChild(p);
+    });
+    return s;
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* clipboard blocked */ }
+      ta.remove(); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function chatActions(text) {
+    var bar = el('div', 'chat-actions');
+    var copy = el('button', 'chat-act'); copy.type = 'button';
+    copy.setAttribute('aria-label', t().chatCopy); copy.title = t().chatCopy;
+    copy.appendChild(chatIcon(['M8 8h12v12H8z', 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2']));
+    copy.addEventListener('click', function () {
+      copyText(text, function () {
+        copy.classList.add('is-done');
+        copy.setAttribute('aria-label', t().chatCopied); copy.title = t().chatCopied;
+        setTimeout(function () {
+          copy.classList.remove('is-done');
+          copy.setAttribute('aria-label', t().chatCopy); copy.title = t().chatCopy;
+        }, 1600);
+      });
+    });
+    var read = el('button', 'chat-act'); read.type = 'button';
+    read.setAttribute('aria-label', t().readAloud); read.title = t().readAloud;
+    read.appendChild(chatIcon(['M11 5 6 9H3v6h3l5 4z', 'M15.5 8.5a5 5 0 0 1 0 7', 'M18.4 5.6a9 9 0 0 1 0 12.8']));
+    read.addEventListener('click', function () {
+      if (chatSpeakingBtn === read && window.speechSynthesis) {
+        speechSynthesis.cancel(); chatSpeakingBtn = null;
+        read.classList.remove('is-done'); return;
+      }
+      if (chatSpeakingBtn) chatSpeakingBtn.classList.remove('is-done');
+      chatSpeakingBtn = read; read.classList.add('is-done');
+      speak(text, function () {
+        if (chatSpeakingBtn === read) chatSpeakingBtn = null;
+        read.classList.remove('is-done');
+      }, chatLang);
+    });
+    bar.appendChild(copy); bar.appendChild(read);
+    return bar;
+  }
+  function chatStarterChips(sendNow) {
+    var wrap = el('div', 'chat-starters');
+    [['starterFile'], ['starterMoney'], ['starterTrouble']].forEach(function (k) {
+      var text = t()[k[0]];
+      var b = el('button', 'chat-chip', text); b.type = 'button';
+      b.addEventListener('click', function () {
+        if (sendNow) { $('storyText').value = text; submitStory(); }
+        else {
+          var ta = $('homeStory'); ta.value = text;
+          ta.dispatchEvent(new Event('input', { bubbles: true })); ta.focus();
+        }
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+  function renderChatEmpty() {
+    var box = $('chatThread'); if (!box) return;
+    box.textContent = '';
+    chatLastWho = null; chatLastAt = 0; chatLastDay = ''; chatUnread = 0;
+    updateChatJump();
+    var empty = el('div', 'chat-empty'); empty.id = 'chatEmpty';
+    var av = document.createElement('img');
+    av.src = 'assets/logo-tile-192.png'; av.alt = ''; av.className = 'chat-empty-logo';
+    empty.appendChild(av);
+    empty.appendChild(el('p', 'chat-empty-title', t().chatEmptyTitle));
+    empty.appendChild(el('p', 'chat-empty-sub', t().chatEmptySub));
+    empty.appendChild(chatStarterChips(true));
+    box.appendChild(empty);
+  }
+  function chatBubble(who, text, opts) {
     var box = $('chatThread'); if (!box || !text) return null;
-    var row = el('div', 'chat-row chat-' + who);
+    opts = opts || {};
+    var empty = $('chatEmpty'); if (empty) empty.remove();
+    var now = new Date();
+    var day = now.toDateString();
+    if (day !== chatLastDay) {
+      chatLastDay = day; chatLastWho = null;
+      var sep = el('div', 'chat-day');
+      sep.appendChild(el('span', null, t().chatToday));
+      box.appendChild(sep);
+    }
+    var grouped = who === chatLastWho && (now - chatLastAt) < 120000;
+    var prev = box.querySelector('.chat-row:last-of-type');
+    var row = el('div', 'chat-row chat-' + who + (grouped ? ' is-grouped' : ''));
     if (who === 'kavach') {
       var av = document.createElement('img');
       av.src = 'assets/logo-tile-192.png'; av.alt = ''; av.className = 'chat-avatar';
       row.appendChild(av);
+      if (grouped && prev) {
+        prev.classList.add('grouped-next');
+        var prevAv = prev.querySelector('.chat-avatar');
+        if (prevAv) prevAv.classList.add('is-hidden');
+      }
     }
-    row.appendChild(el('div', 'chat-bubble', text));
+    var col = el('div', 'chat-col');
+    var bubble = el('div', 'chat-bubble');
+    bubble.appendChild(el('span', 'chat-text', text));
+    var meta = el('span', 'chat-meta');
+    meta.appendChild(el('span', 'chat-time', chatTime(now)));
+    if (who === 'you') {
+      var ticks = el('span', 'chat-ticks' + (chatPending ? ' is-sending' : ''),
+        chatPending ? '✓' : '✓✓');
+      ticks.setAttribute('aria-hidden', 'true');
+      meta.appendChild(ticks);
+    }
+    bubble.appendChild(meta);
+    col.appendChild(bubble);
+    if (who === 'kavach') col.appendChild(chatActions(text));
+    if (opts.retry) {
+      var retry = el('button', 'chat-retry', t().chatRetry); retry.type = 'button';
+      retry.addEventListener('click', function () { retryConverse(row); });
+      col.appendChild(retry);
+    }
+    row.appendChild(col);
     box.appendChild(row);
-    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    chatLastWho = who; chatLastAt = now.getTime();
+    chatScrollLatest(who === 'you');
     return row;
   }
   function typingBubble(on) {
     var old = $('chatTyping'); if (old) old.remove();
     if (!on) return;
-    var row = el('div', 'chat-row chat-kavach'); row.id = 'chatTyping';
+    var empty = $('chatEmpty'); if (empty) empty.remove();
+    var box = $('chatThread');
+    var prev = box.querySelector('.chat-row:last-of-type');
+    var grouped = chatLastWho === 'kavach';
+    var row = el('div', 'chat-row chat-kavach' + (grouped ? ' is-grouped' : ''));
+    row.id = 'chatTyping';
     var av = document.createElement('img');
     av.src = 'assets/logo-tile-192.png'; av.alt = ''; av.className = 'chat-avatar';
     row.appendChild(av);
+    if (grouped && prev) {
+      var prevAv = prev.querySelector('.chat-avatar');
+      if (prevAv) prevAv.classList.add('is-hidden');
+    }
     var b = el('div', 'chat-bubble chat-typing');
     b.setAttribute('aria-label', t().thinking);
-    b.appendChild(el('span')); b.appendChild(el('span')); b.appendChild(el('span'));
-    row.appendChild(b); $('chatThread').appendChild(row);
-    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    var dots = el('span', 'chat-dots');
+    dots.appendChild(el('span')); dots.appendChild(el('span')); dots.appendChild(el('span'));
+    b.appendChild(dots);
+    b.appendChild(el('span', 'chat-typing-text', t().thinking));
+    row.appendChild(b); box.appendChild(row);
+    chatScrollLatest(true);
   }
   function setChatPending(on) {
     chatPending = on; typingBubble(on);
-    ['homeSend','storySubmit','followSend'].forEach(function(id){
+    if (on) {
+      var rows = document.querySelectorAll('.chat-you .chat-ticks');
+      var last = rows[rows.length - 1];
+      if (last) { last.classList.add('is-sending'); last.textContent = '✓'; }
+    }
+    if (!on) {
+      document.querySelectorAll('.chat-ticks.is-sending').forEach(function (tk) {
+        tk.classList.remove('is-sending'); tk.textContent = '✓✓';
+      });
+    }
+    ['homeSend','storySubmit'].forEach(function(id){
       if ($(id)) $(id).disabled = on;
     });
+    syncFollowSend();
+  }
+  function syncFollowSend() {
+    var ta = $('followText'), btn = $('followSend');
+    if (!ta || !btn) return;
+    btn.disabled = chatPending || !ta.value.trim();
   }
   var revision = 0, voiceMode = false, voiceFails = 0, voiceAskedMore = false;
   var callActive = false, callMuted = false, callTimerId = null, callSecs = 0, callConnectId = null;
@@ -651,6 +851,20 @@
     });
     $('storyText').placeholder = t().storyPlaceholder;
     if ($('homeStory')) $('homeStory').placeholder = t().composerPlaceholder;
+    if ($('followText')) $('followText').placeholder = t().followPlaceholder;
+    if ($('followAttach')) {
+      $('followAttach').setAttribute('aria-label', t().attachFile);
+      $('followAttach').title = t().attachFile;
+    }
+    if ($('followMic')) {
+      $('followMic').setAttribute('aria-label', t().dictate);
+      $('followMic').title = t().dictate;
+    }
+    if ($('homeStarters')) {
+      $('homeStarters').textContent = '';
+      $('homeStarters').appendChild(chatStarterChips(false));
+    }
+    if ($('chatEmpty')) renderChatEmpty();
     $('familyMsg').textContent = t().familyMsg;
     renderExamples(); setMode(mode);
     updateNarrativeHint(); updateReconcile(); renderTxLabels();
@@ -710,7 +924,9 @@
   }
   $('homeSend').addEventListener('click', homeSend);
   $('homeStory').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); homeSend(); }
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault(); homeSend();
+    }
   });
   $('homeMic').addEventListener('click', function () { startCall(); });
   $('goEmergency').addEventListener('click', function () { openEmergency(null, 'home'); });
@@ -1008,12 +1224,13 @@
     });
     return best;
   }
-  function speak(text, onDone) {
+  function speak(text, onDone, langOverride) {
     if (callActive) { setCapKavach(text); setCallState('speaking'); }
     if (!window.speechSynthesis) { if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(C && C.spokenText ? C.spokenText(text) : String(text).replace(/1930/g, 'one nine three zero')); /* caption keeps 1930, voice says one nine three zero */
-    u.lang = I18N.locale(lang); u.rate = 0.95; u.pitch = 1.0;
+    u.lang = I18N.locale(langOverride && I18N.isSupported(langOverride) ? langOverride : lang);
+    u.rate = 0.95; u.pitch = 1.0;
     var voice = bestVoice(u.lang);
     if (voice) u.voice = voice;
     u.onend = u.onerror = function () { if (onDone) onDone(); };
@@ -1265,7 +1482,7 @@
     if (!story) { $('storyText').focus(); return; }
     if (!isFollow) {
       fullStory = story; lastRecapShown = '';
-      if ($('chatThread')) $('chatThread').textContent = '';
+      renderChatEmpty();
     } else {
       fullStory = fullStory + '\nUpdate/correction: ' + story;
       $('storyText').value = fullStory;
@@ -1288,6 +1505,12 @@
     /* Show the chat at once with a typing bubble: never a silent wait. */
     if (!callActive) show('recap');
     setChatPending(true);
+    converseFetch(null);
+  }
+  /* One converse attempt. On failure the honest offline bubble carries a
+     Try again button; retrying re-asks the AI with the same story, it
+     never duplicates the person's message or the correction. */
+  function converseFetch(failRow) {
     var myRevision = revision;
     if (callActive) setCallState('thinking');
     var ctrl = window.AbortController ? new AbortController() : null;
@@ -1302,13 +1525,15 @@
       if (myRevision !== revision) return;
       setChatPending(false);
       if (out && out.mode === 'gemini_live' && out.result) {
+        if (failRow) failRow.remove();
         setMode('gemini_live'); mergeGemini(out.result);
         if (out.helpline_said) state = C.markHelplineSaid(state);
       } else {
         setMode('offline_deterministic');
-        chatBubble('kavach', chatLang === 'hi' || chatLang === 'hinglish'
+        if (!failRow) chatBubble('kavach', chatLang === 'hi' || chatLang === 'hinglish'
           ? 'Abhi AI se jawab nahi aaya, isliye ye samajh phone par hi bani hai.'
-          : 'The AI did not answer just now, so this understanding was made on your phone itself.');
+          : 'The AI did not answer just now, so this understanding was made on your phone itself.',
+          { retry: true });
       }
       finishStory();
     }).catch(function () {
@@ -1316,11 +1541,19 @@
       if (myRevision !== revision) return;
       setChatPending(false);
       setMode('offline_deterministic');
-      chatBubble('kavach', chatLang === 'hi' || chatLang === 'hinglish'
+      if (!failRow) chatBubble('kavach', chatLang === 'hi' || chatLang === 'hinglish'
         ? 'Net nahi chala, isliye ye samajh phone par hi bani hai.'
-        : 'The network did not work, so this understanding was made on your phone itself.');
+        : 'The network did not work, so this understanding was made on your phone itself.',
+        { retry: true });
       finishStory();
     });
+  }
+  function retryConverse(failRow) {
+    if (chatPending || !fullStory) return;
+    revision++;
+    geminiRecap = null; geminiQuestion = null; geminiHint = '';
+    setChatPending(true);
+    converseFetch(failRow);
   }
   $('storySubmit').addEventListener('click', function () { submitStory(); });
   if ($('followForm')) $('followForm').addEventListener('submit', function (e) {
@@ -1330,17 +1563,78 @@
     submitStory(v);
   });
   if ($('followText')) $('followText').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    /* Enter sends, Shift+Enter is a new line. Never send mid-IME-compose
+       (Indic keyboards use Enter to confirm a word). */
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
       e.preventDefault(); $('followForm').requestSubmit();
     }
   });
+  var CHAT_MAX = 2000;
   ['homeStory','followText'].forEach(function (id) {
     if (!$(id)) return;
-    $(id).addEventListener('input', function () {
+    var ta = $(id);
+    ta.setAttribute('maxlength', String(CHAT_MAX));
+    ta.addEventListener('input', function () {
       this.style.height = 'auto';
       this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+      var counter = $(id + 'Count');
+      if (counter) {
+        var left = CHAT_MAX - this.value.length;
+        counter.hidden = left > 400;
+        counter.textContent = left + ' / ' + CHAT_MAX;
+        counter.classList.toggle('is-low', left <= 50);
+      }
+      if (id === 'followText') syncFollowSend();
+      if (id === 'homeStory' && $('homeSend'))
+        $('homeSend').classList.toggle('is-empty', !this.value.trim());
+    });
+    ta.addEventListener('paste', function (e) {
+      var clip = e.clipboardData && e.clipboardData.getData('text');
+      if (!clip) return;
+      e.preventDefault();
+      var clean = clip.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n');
+      var room = CHAT_MAX - (this.value.length -
+        (this.selectionEnd - this.selectionStart));
+      this.setRangeText(clean.slice(0, Math.max(room, 0)),
+        this.selectionStart, this.selectionEnd, 'end');
+      this.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
+  syncFollowSend();
+  if ($('homeSend')) $('homeSend').classList.add('is-empty');
+  /* Follow-up composer affordances: attach opens the on-device file
+     checker, mic dictates into the box (browser speech service). */
+  if ($('followAttach')) $('followAttach').addEventListener('click', function () {
+    show('filecheck');
+  });
+  var followRecog = null;
+  if ($('followMic')) $('followMic').addEventListener('click', function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { $('followText').focus(); return; }
+    if (followRecog) { followRecog.stop(); return; }
+    var btn = this;
+    followRecog = new SR();
+    followRecog.lang = I18N.locale(lang);
+    followRecog.interimResults = false;
+    btn.classList.add('is-live');
+    followRecog.onresult = function (e) {
+      var said = e.results[0][0].transcript;
+      var ta = $('followText');
+      ta.value = (ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '') + said;
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      ta.focus();
+    };
+    followRecog.onend = followRecog.onerror = function () {
+      followRecog = null; btn.classList.remove('is-live');
+    };
+    followRecog.start();
+  });
+  if ($('chatJump')) $('chatJump').addEventListener('click', function () {
+    chatUnread = 0; updateChatJump(); chatScrollLatest(true);
+  });
+  window.addEventListener('scroll', function () {
+    if (chatUnread && chatNearBottom()) { chatUnread = 0; updateChatJump(); }
+  }, { passive: true });
 
   function openEmergency(st, returnTo) {
     emergencyReturn = returnTo || 'home';
@@ -2229,7 +2523,7 @@
     $('fcResult').hidden = true; $('fcStatus').textContent = '';
     $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
     $('recapText').textContent = ''; $('chipGroups').textContent = '';
-    if ($('chatThread')) $('chatThread').textContent = '';
+    renderChatEmpty();
     lastRecapShown = ''; fullStory = ''; chatLang = null; setChatPending(false);
     $('storyText').value = ''; if ($('homeStory')) $('homeStory').value = '';
     $('micStatus').textContent = ''; $('familyStatus').textContent = '';
@@ -2249,6 +2543,7 @@
     }
   });
 
+  renderChatEmpty();
   applyLang();
   show('home');
 })();
