@@ -44,11 +44,16 @@ not be checked. Unknown, never safe.”
 portal-order proforma with Copy buttons, export stamped **NOT SUBMITTED**.
 Close: “Gemini brain, grounded in our verified knowledge base. Code
 decides. n8n prepares the complaint workflow behind it. Kavach prepares;
-the citizen files on cybercrime.gov.in. 149 tests, fictional data only.”
+the citizen files on cybercrime.gov.in. 154 tests, fictional data only.”
 
-Optional one-liners if asked: UI switches across 11 languages; Dograh v10
-language lock tested full same-language replies in English, Punjabi,
-Marwadi, Hindi, Bengali, Tamil and Gujarati. Ad video v5 is 32.4s, Puck
+Optional one-liners if asked: UI switches across 11 languages; Dograh v13
+greet-only-once (English Test Chat 3 turns: 1 greeting, opening only) and
+stronger language mirror; earlier language lock tested full same-language
+replies in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati.
+Scam guides screen has 8 guides (UPI collect, digital arrest, fake KYC,
+loan app, sextortion, fake job/task, courier/parcel, QR code) with warning
+signs and what to do; money-loss flow has a Golden Hour first-60-minutes
+checklist (time-since chips, 5 tickable steps, progress). Ad video v5 is 32.4s, Puck
 voice only, no BGM, no anime clip;
 Meteor shower button breaks the UI and rebuilds it in Kole/Geist/Raycast/
 Linear themes; women-safety route is no-blame, evidence first, 112/181.

@@ -29,7 +29,7 @@ websites (Kole Jain, Gemini Live), never AI-generic, never claim a score not ear
 | 1 | Scope sprawl: Gemini Live + Dograh + Vosk + ClamAV + Firestore + FCM + QR pairing in one hackathon → half-working everything, simulation temptation | Shipped one complete no-key journey end-to-end first, then wired the two verifiable voice routes: browser voice + live Gemini, and a Dograh Cloud agent (**Test Chat verified 13 Dec; audible phone voice + multilanguage verified 14 Dec**; no phone number). Vosk/ClamAV/Firestore stayed out. Nothing simulated. |
 | 2 | Voice-first can exclude: noisy room, mic denied, cloud privacy unclear, elderly user | Text path is first-class and always works no-key. Browser speech button appears only if supported and is visibly labelled “may go to cloud”. Read-aloud (device TTS) for recap + action. |
 | 3 | Complexity creep: 7-stage conversation + worksheet with 15+ fields can overwhelm a simple person | Home = 1 question + 4 plain rows + composer + Start call. One step per screen, max 2 questions one at a time, one action at a time. Complaint prep is guided one-question-per-screen with skip/back, ending in a portal-order proforma; the long worksheet is optional. |
-| 4 | Keyword triage will miss paraphrases; PRD phrase set is curated (13 phrases) | Engine covers Hindi/Hinglish/English paraphrases: coercion without “digital arrest”, negations (“ऐप नहीं डाला, सिर्फ़ खोला”), Hindi number words, locked-out vs linked-device. 149 tests total (108 Node + 41 Python). Still honestly labelled deterministic, not “AI detection accuracy”. |
+| 4 | Keyword triage will miss paraphrases; PRD phrase set is curated (13 phrases) | Engine covers Hindi/Hinglish/English paraphrases: coercion without “digital arrest”, negations (“ऐप नहीं डाला, सिर्फ़ खोला”), Hindi number words, locked-out vs linked-device. 154 tests total (112 Node + 42 Python). Still honestly labelled deterministic, not “AI detection accuracy”. |
 | 5 | Amount handling: requested/debited/verified easily conflated; conflicting figures | Three separate fields; requested never prefills loss; reported debit never prefills verified; conflicts → disputed, never averaged/max-picked; worksheet reconciliation with mismatch warning. |
 | 6 | Helper-vs-victim confusion in recap and worksheet | Role detection + editable chip; recap uses उन्होंने for helper cases; worksheet relation prefilled as helper, narrative never auto-written in first person. |
 | 7 | Family pairing (QR, tokens, FCM) is heavy and privacy-risky for a prototype | Replaced with review screen + user-initiated share/copy of a generic “please call me” message. No transcript, amount or evidence can leak because none is in the message. Pairing deferred, stated openly. |
@@ -44,10 +44,16 @@ websites (Kole Jain, Gemini Live), never AI-generic, never claim a score not ear
 - Anika voice via published Dograh agent + headless widget in our call
   UI; **live website connection verification pending** (widget loads,
   automated test fell back to labelled browser voice). Gemini key inside
-  Dograh still to be entered by Vikram; no real phone number. Dograh v10
-  language lock tested 15 Dec: full same-language replies in English,
+  Dograh still to be entered by Vikram; no real phone number. Dograh v13
+  (15 Dec evening): greet-only-once rule, stronger dialect/script/mix
+  mirror; English Test Chat 3 turns had 1 greeting total, opening only.
+  Earlier language lock tested full same-language replies in English,
   Punjabi, Marwadi, Hindi, Bengali, Tamil, Gujarati; other languages
-  prompted, voice quality may vary. Ad video v5 (32.4s, Puck voice, no
+  prompted, voice quality may vary. Evening additions, live on Render
+  (deploy verified 15 Dec 20:48 IST): 8 scam guides with warning signs
+  and what to do (English+Hindi full, other languages nav name + English
+  body fallback) and a Golden Hour first-60-minutes checklist in the
+  money-loss flow (time-since chips, 5 tickable steps, progress). Ad video v5 (32.4s, Puck voice, no
   BGM, no anime clip) built, final approval pending. Bug hunt 15 Dec
   fixed negation/credential/debit parsing, voice double-fail, favicon,
   mobile placeholder, i18n parity, sidebar overlap;

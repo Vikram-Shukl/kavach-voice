@@ -46,9 +46,16 @@ and hands off to cybercrime.gov.in; an n8n workflow prepares the same
 proforma only on explicit consent. UI switches across 11 languages
 (English/Hindi full; others shell + key strings); voice replies in the user's own language/dialect across 16 prompted languages incl. Marwadi/Rajasthani, Bhojpuri and Haryanvi (quality may vary, not all verified); greeting matches the user's language with no OTP warning in the opening.
 Meteor shower breaks the UI and rebuilds it in Kole/Geist/Raycast/Linear
-themes. If Gemini or the network is unavailable, a deterministic engine
+themes. A scam guides screen covers 8 common scams (UPI collect, digital
+arrest, fake KYC, loan app, sextortion, fake job/task, courier/parcel,
+QR code) with warning signs and what to do (English+Hindi full; other
+languages nav name + English body fallback), and the money-loss flow has a
+Golden Hour checklist for the first 60 minutes (time-since chips, 5
+tickable steps, progress); both live on Render, deploy verified 15 Dec
+2026 20:48 IST. Greeting comes only on the first turn, and replies mirror
+the caller's dialect, script and language mix in simple sentences. If Gemini or the network is unavailable, a deterministic engine
 runs the same journey and the badge honestly reads Offline instead of
-“Gemini live”. 149 automated tests pass (108 Node + 41 Python, verified 15 Dec 2026); all demo
+“Gemini live”. 154 automated tests pass (112 Node + 42 Python, run 15 Dec 2026 evening); all demo
 data is fictional; no real call, complaint or bank action is ever made
 by the app.
 
@@ -62,7 +69,8 @@ by the app.
 | Converse validation/scrubbing | Live, 10 tests |
 | Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
 | n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local and **not reachable from Render** (`/health` on the deployed app: `n8n_configured: false`), so on the live app the proforma generates locally and is labelled as such. |
-| Dograh agent (Cloud) | **Published v10 (strict language lock, 15 Dec 2026), headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec; 15 Dec fresh Test Chat replies were full language matches in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati. Vikram decided 15 Dec: helpline digits spoken in the caller language. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
+| Dograh agent (Cloud) | **Published v13 (15 Dec 2026 evening: greet-only-once rule at prompt start, examples cleaned, multilingual mirroring strengthened), headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec; 15 Dec fresh Test Chat replies were full language matches in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati; v13 English Test Chat 3 turns: 1 greeting total (opening only), 0 in generated replies. Vikram decided 15 Dec: helpline digits spoken in the caller language. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
+| Scam guides + Golden Hour | **Live on Render, deploy verified 15 Dec 2026 20:48 IST.** 8 scam guides (UPI collect, digital arrest, fake KYC, loan app, sextortion, fake job/task, courier/parcel, QR code) with warning signs + what to do; English+Hindi full, other languages nav name + English body fallback. Golden Hour checklist in money-loss flow: first 60 minutes, time-since chips, 5 tickable steps, progress. Learned from alternatives Cyberakshak/DigiKavach. |
 | Dograh phone line | **Not attached**: no phone number or telephony, no spend; not a real inbound line. |
 | Local file checker | **Built 14 Dec 2026**: home row Check a file; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
 | Women safety / cyber bullying flow | **Built 14 Dec 2026**: home row Someone is troubling me; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
@@ -123,7 +131,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-149 automated tests cover the PRD cases, negations, paraphrases, corrections
+154 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the

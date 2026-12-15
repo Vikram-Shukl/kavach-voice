@@ -60,6 +60,13 @@ breaks the UI and rebuilds it in Kole/Geist/Raycast/Linear themes.
    inside the proforma print/download. Guidance checked 14 Dec 2026
    against cybercrime.gov.in and public sources; general information,
    not legal advice.
+5. **Scam guides** (sidebar, live on Render, verified 15 Dec 2026 evening
+   deploy): 8 guides — UPI collect, digital arrest, fake KYC, loan app,
+   sextortion, fake job/task, courier/parcel, QR code — each with warning
+   signs and what to do. English and Hindi full; other languages get the
+   nav name plus English body as fallback.
+6. **Golden Hour checklist** in the money-loss flow: first-60-minutes
+   steps, time-since chips, 5 tickable steps with progress shown.
 
 ## Run it (no key, no account, works offline after first load)
 
@@ -112,7 +119,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-149 tests: 108 Node tests + 41 Python tests (verified 15 Dec 2026 bug hunt)
+154 tests: 112 Node tests + 42 Python tests (run and verified 15 Dec 2026 evening)
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
@@ -164,7 +171,7 @@ malicious instruction inside a story is inert.
   **Gemini live**, `/health` mode `gemini_live`). If Gemini/network fails,
   the badge reads Offline and nothing pretends otherwise.
 - **Dograh Cloud agent:** voice **Anika** (Hindi female, feminine
-  grammar), agent **published (v10, strict language lock)**, headless widget embedded in our
+  grammar), agent **published (v13, greet-only-once rule + stronger language mirror)**, headless widget embedded in our
   Gemini Live-style call UI with the real embed token. Test Chat and
   audible phone voice verified 13–14 Dec; **live website connection
   verification pending** (widget loads; automated test could not connect,
@@ -173,6 +180,10 @@ malicious instruction inside a story is inert.
   15 Dec in Test Chat: full same-language replies in English, Punjabi,
   Marwadi, Hindi, Bengali, Tamil and Gujarati, helpline digits in the
   caller's language; other languages prompted, voice quality may vary.
+  Evening 15 Dec: greeting only on the first turn (website + converse),
+  stronger mirror of the caller's dialect, script and language mix, simple
+  sentences; Dograh v13 English Test Chat, 3 turns: 1 greeting total
+  (opening only), 0 greetings in generated replies.
   Ad video v5 (32.4s, Puck voice only, no BGM, no anime clip) built
   15 Dec, final approval pending. Bug hunt 15 Dec fixed negation/
   credential/debit parsing, voice double-fail, favicon route, mobile
