@@ -28,9 +28,9 @@ Change back and confirm; first safe step shows with why + how to check.
 
 **0:48–1:05 — Money cut.**
 Add: “Wait, ₹500 was debited from my bank.” After the recap, escalation
-leads: call **“one nine three zero”** and your bank.
+leads: call **1930** (digits spoken in the caller’s language) and your bank.
 Say: “Only when money is actually gone, or there is live threat, does
-Kavach escalate, and the number is spoken in English digits. We do not
+Kavach escalate, digits spoken in the caller's language, only once. We do not
 dial in the demo.”
 
 **1:05–1:20 — File-check verdict.**
@@ -44,9 +44,11 @@ not be checked. Unknown, never safe.”
 portal-order proforma with Copy buttons, export stamped **NOT SUBMITTED**.
 Close: “Gemini brain, grounded in our verified knowledge base. Code
 decides. n8n prepares the complaint workflow behind it. Kavach prepares;
-the citizen files on cybercrime.gov.in. 148 tests, fictional data only.”
+the citizen files on cybercrime.gov.in. 149 tests, fictional data only.”
 
-Optional one-liners if asked: UI switches across 11 languages (voice is
-Hindi/Hinglish/English, other languages prompted, quality may vary);
+Optional one-liners if asked: UI switches across 11 languages; Dograh v10
+language lock tested full same-language replies in English, Punjabi,
+Marwadi, Hindi, Bengali, Tamil and Gujarati. Ad video v5 is 32.4s, Puck
+voice only, no BGM, no anime clip;
 Meteor shower button breaks the UI and rebuilds it in Kole/Geist/Raycast/
 Linear themes; women-safety route is no-blame, evidence first, 112/181.

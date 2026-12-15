@@ -30,8 +30,7 @@ shower, mode badge, language switcher), heading “What happened? Tell it in
 your own words.”, four list rows (A file came on WhatsApp · Money left my
 account · Someone is troubling me · File the complaint), and a composer
 pill (“Describe what happened…”) with mic, send and **Start call**. No red
-banner; 1930 lives inside the money-loss flow and filing guide, spoken as
-“one nine three zero”. Call opens the Gemini Live-style call screen with
+banner; 1930 lives inside the money-loss flow and filing guide, spoken digit by digit in the caller’s language. Call opens the Gemini Live-style call screen with
 Anika's voice via the Dograh headless widget (published agent; live
 connection verification pending; labelled browser-voice fallback).
 End-to-end: Dograh voice + Gemini brain grounded in `kb/` + deterministic
@@ -113,7 +112,7 @@ so the deployed proforma generates locally and says so honestly.
 ```bat
 node --test "tests/*.test.js"
 ```
-148 tests: 107 Node tests + 41 Python tests (verified 15 Dec 2026 bug hunt)
+149 tests: 108 Node tests + 41 Python tests (verified 15 Dec 2026 bug hunt)
 (converse validation, Dograh webhook, complaint proforma, n8n structure;
 `python3 -m unittest discover -s tests`). See `QA.md`.
 
@@ -140,7 +139,7 @@ node --test "tests/*.test.js"
 
 Flow: **tell → check → one step → complaint**. Kavach first understands
 the case and recaps it; only money actually debited or live
-threat/coercion escalates to “one nine three zero” + bank as the next line. At most two clarifying questions, one
+threat/coercion escalates to 1930 (digits spoken in the caller’s language) + bank as the next line. At most two clarifying questions, one
 at a time. Every action has *why*, *how to check*, and buttons
 **कर लिया / यह नहीं हो पा रहा / बात सुधारें** — a blocked step always gets a
 *different* safe route, never a repeat.
@@ -165,14 +164,19 @@ malicious instruction inside a story is inert.
   **Gemini live**, `/health` mode `gemini_live`). If Gemini/network fails,
   the badge reads Offline and nothing pretends otherwise.
 - **Dograh Cloud agent:** voice **Anika** (Hindi female, feminine
-  grammar), agent **published (v3)**, headless widget embedded in our
+  grammar), agent **published (v10, strict language lock)**, headless widget embedded in our
   Gemini Live-style call UI with the real embed token. Test Chat and
   audible phone voice verified 13–14 Dec; **live website connection
   verification pending** (widget loads; automated test could not connect,
   honest browser-voice fallback shown). Gemini key inside Dograh still to
-  be entered by Vikram; no phone number attached. Voice scope:
-  Hindi/Hinglish/English; other Indian languages are prompted in the
-  agent, quality may vary. UI itself switches across 11 languages
+  be entered by Vikram; no phone number attached. Language lock tested
+  15 Dec in Test Chat: full same-language replies in English, Punjabi,
+  Marwadi, Hindi, Bengali, Tamil and Gujarati, helpline digits in the
+  caller's language; other languages prompted, voice quality may vary.
+  Ad video v5 (32.4s, Puck voice only, no BGM, no anime clip) built
+  15 Dec, final approval pending. Bug hunt 15 Dec fixed negation/
+  credential/debit parsing, voice double-fail, favicon route, mobile
+  placeholder, i18n parity and sidebar overlap. UI itself switches across 11 languages
   (English/Hindi full, others shell + key strings). See `dograh/README.md`.
 - **Guided complaint + n8n:** one-question flow → portal-order proforma
   (Copy per field, checklist, website guide: preparation + 11 registration steps + 8 after-steps, NOT SUBMITTED).

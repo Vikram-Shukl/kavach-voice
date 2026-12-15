@@ -9,7 +9,7 @@
 English “What happened?” on a Kole-dark dashboard (navy K logo), tap
 **Start call**, tell the story by voice, Kavach first understands and
 reflects it back for correction, then gives one safe step at a time —
-escalating to “one nine three zero” + bank only when money was actually
+escalating to 1930 (digits in the caller’s language) + bank only when money was actually
 debited or there is live threat — ending in a guided complaint proforma.
 
 **Links:**
@@ -34,8 +34,7 @@ pill) with Anika's voice through the Dograh headless widget inside our
 own UI; live connection verification is pending and any fallback to
 browser voice is labelled on screen. No red banner, no account, no OTP
 ever requested. Kavach first understands the case and recaps it; only
-money actually debited or live threat/coercion escalates, spoken as
-“one nine three zero” plus bank. Gemini 2.5 Flash is the brain, grounded
+money actually debited or live threat/coercion escalates, spoken digit by digit in the caller’s language plus bank. Gemini 2.5 Flash is the brain, grounded
 in a curated verified knowledge base (`kb/`, retrieved chunks cited as
 kb_sources), proposing a recap and structured case fields; deterministic
 code validates every field against a server allowlist, scrubs secrets,
@@ -49,7 +48,7 @@ proforma only on explicit consent. UI switches across 11 languages
 Meteor shower breaks the UI and rebuilds it in Kole/Geist/Raycast/Linear
 themes. If Gemini or the network is unavailable, a deterministic engine
 runs the same journey and the badge honestly reads Offline instead of
-“Gemini live”. 148 automated tests pass (107 Node + 41 Python, verified 15 Dec 2026); all demo
+“Gemini live”. 149 automated tests pass (108 Node + 41 Python, verified 15 Dec 2026); all demo
 data is fictional; no real call, complaint or bank action is ever made
 by the app.
 
@@ -63,7 +62,7 @@ by the app.
 | Converse validation/scrubbing | Live, 10 tests |
 | Guided complaint proforma + worksheet, family review, deck, demo script | Built; proforma logic tested (JS+Python), NCRP checklist checked 14 Dec 2026 |
 | n8n complaint workflow | **Live on build VM 14 Dec 2026**: `Kavach Complaint Proforma` id `GTlqvyylS8QVp5P0` ACTIVE, webhook tested with fictional data (200, source n8n; secret field 422), execution-data saving disabled, optional Sheets/Gmail nodes disabled. VM-local and **not reachable from Render** (`/health` on the deployed app: `n8n_configured: false`), so on the live app the proforma generates locally and is labelled as such. |
-| Dograh agent (Cloud) | **Published v10 (strict language lock, 15 Dec 2026), headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec; 15 Dec fresh Test Chat replies were full language matches in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati. Pending vikram decision: v10 speaks 1930 digits in the caller language vs his earlier English "one nine three zero" rule. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
+| Dograh agent (Cloud) | **Published v10 (strict language lock, 15 Dec 2026), headless widget embedded** in `index.html` with real embed token (config API 200 from allowed domain kavach-voice.onrender.com); Anika voice, own Gemini Live-style call UI. Test Chat verified 13 Dec, audible phone voice 14 Dec; 15 Dec fresh Test Chat replies were full language matches in English, Punjabi, Marwadi, Hindi, Bengali, Tamil and Gujarati. Vikram decided 15 Dec: helpline digits spoken in the caller language. **Live website connection verification pending**: widget loads, automated test stayed connecting and fell back to labelled browser voice. Gemini key inside Dograh still to be entered by Vikram. |
 | Dograh phone line | **Not attached**: no phone number or telephony, no spend; not a real inbound line. |
 | Local file checker | **Built 14 Dec 2026**: home row Check a file; static analysis entirely on-device (magic bytes vs extension, double extension, RTL name trick, APK manifest/dex + dangerous permissions, PDF JS/OpenAction, Office macros, script tricks, appended data, entropy, SHA-256). File never uploaded or executed; **no VirusTotal** — encrypted/password files return “unknown, never safe” because no scanner can inspect inside them. Synthetic demo fixtures in `demo-files/out/`. Honest limit: structure/name signs only, not an antivirus. |
 | Women safety / cyber bullying flow | **Built 14 Dec 2026**: home row Someone is troubling me; safety first (112 immediate danger, 181 women helpline, evidence before block, never pay under leak threat, no blame), guided questions, correct category mapping (bullying/stalking/sexting/fake profile → Other Cyber Crime > Online and Social Media Related Crime; Women/Children section is for sexual content CP/RGR where some categories are anonymous and untrackable), NCW route, BNS 78/79/351 as information only. |
@@ -74,7 +73,7 @@ by the app.
 
 Full script: `DEMO_SCRIPT.md`. Beats: call screen first → fictional
 wedding-card story → correction changes advice → money-cut escalates to
-“one nine three zero” → file-check verdict (strong signs; locked file
+1930 in the caller’s language → file-check verdict (strong signs; locked file
 unknown, never safe) → proforma close stamped NOT SUBMITTED. Fictional
 data only; never dial 1930, never submit. Do not claim Anika connected
 unless diagnostics show connected.
@@ -124,7 +123,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-148 automated tests cover the PRD cases, negations, paraphrases, corrections
+149 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the
