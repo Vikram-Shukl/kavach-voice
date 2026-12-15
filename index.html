@@ -200,7 +200,8 @@
   <section id="screen-recap" class="screen" aria-labelledby="recapTitle">
     <p class="kicker"><span class="mono">02</span> · <span data-i18n="step2">जाँचें</span></p>
     <h2 id="recapTitle" class="h2" data-i18n="recapTitle">क्या मैंने सही समझा?</h2>
-    <blockquote class="recap-box"><p id="recapText"></p></blockquote>
+    <div id="chatThread" class="chat-thread" aria-live="polite" aria-label="Conversation"></div>
+    <blockquote class="recap-box" hidden><p id="recapText"></p></blockquote>
     <button type="button" class="btn btn-ghost btn-small" id="readRecap"><svg class="lucide lucide-volume-2 ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg><span data-i18n="readAloud">सुनें</span></button>
     <p class="small-note" id="geminiHint" hidden></p>
 
@@ -217,6 +218,11 @@
     <p class="checksum" id="checksumLine"></p>
 
     <button type="button" class="btn btn-primary btn-big" id="recapConfirm"><span data-i18n="recapConfirm">हाँ, सही है — पहला कदम बताइए →</span><svg class="lucide lucide-arrow-right ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+    <form id="followForm" class="follow-composer">
+      <label class="sr-only" for="followText">Add or correct something</label>
+      <textarea id="followText" rows="1" autocomplete="off" placeholder="Add or correct something…"></textarea>
+      <button type="submit" class="composer-send" id="followSend" aria-label="Send"><svg class="lucide lucide-arrow-up ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+    </form>
     <button type="button" class="btn btn-link" data-back="story"><svg class="lucide lucide-arrow-left ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg><span data-i18n="backStory">← अपनी बात फिर लिखें</span></button>
   </section>
 

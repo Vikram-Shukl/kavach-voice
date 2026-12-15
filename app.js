@@ -543,6 +543,39 @@
   var emergencyReturn = 'recap';
   var mode = 'offline_deterministic'; /* badge shows the REAL mode, always */
   var geminiRecap = null, geminiQuestion = null, geminiHint = '';
+  var chatLang = null, chatPending = false, lastRecapShown = '', fullStory = '';
+  function chatBubble(who, text) {
+    var box = $('chatThread'); if (!box || !text) return null;
+    var row = el('div', 'chat-row chat-' + who);
+    if (who === 'kavach') {
+      var av = document.createElement('img');
+      av.src = 'assets/logo-tile-192.png'; av.alt = ''; av.className = 'chat-avatar';
+      row.appendChild(av);
+    }
+    row.appendChild(el('div', 'chat-bubble', text));
+    box.appendChild(row);
+    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return row;
+  }
+  function typingBubble(on) {
+    var old = $('chatTyping'); if (old) old.remove();
+    if (!on) return;
+    var row = el('div', 'chat-row chat-kavach'); row.id = 'chatTyping';
+    var av = document.createElement('img');
+    av.src = 'assets/logo-tile-192.png'; av.alt = ''; av.className = 'chat-avatar';
+    row.appendChild(av);
+    var b = el('div', 'chat-bubble chat-typing');
+    b.setAttribute('aria-label', t().thinking);
+    b.appendChild(el('span')); b.appendChild(el('span')); b.appendChild(el('span'));
+    row.appendChild(b); $('chatThread').appendChild(row);
+    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function setChatPending(on) {
+    chatPending = on; typingBubble(on);
+    ['homeSend','storySubmit','followSend'].forEach(function(id){
+      if ($(id)) $(id).disabled = on;
+    });
+  }
   var revision = 0, voiceMode = false, voiceFails = 0, voiceAskedMore = false;
   var callActive = false, callMuted = false, callTimerId = null, callSecs = 0, callConnectId = null;
 
@@ -1221,13 +1254,29 @@
       if (result[k] === 'yes' || state[k] === 'unknown') state[k] = result[k];
     });
     if (result.credential_exposure !== 'unknown') state.credential_exposure = result.credential_exposure;
-    geminiRecap = { hi: result.recap_hi, en: result.recap_en };
+    geminiRecap = { hi: result.recap_hi, en: result.recap_en, user: result.recap_user };
     geminiQuestion = result.clarifying_question || null;
     geminiHint = result.first_action_hint || '';
   }
-  function submitStory() {
-    var story = $('storyText').value.trim();
-    state = C.extract(story);
+  function submitStory(followText) {
+    if (chatPending) return;
+    var isFollow = typeof followText === 'string' && followText.trim();
+    var story = isFollow ? followText.trim() : $('storyText').value.trim();
+    if (!story) { $('storyText').focus(); return; }
+    if (!isFollow) {
+      fullStory = story; lastRecapShown = '';
+      if ($('chatThread')) $('chatThread').textContent = '';
+    } else {
+      fullStory = fullStory + '\nUpdate/correction: ' + story;
+      $('storyText').value = fullStory;
+    }
+    chatLang = C.detectLang ? C.detectLang(story) : contentLang();
+    chatBubble('you', story);
+    var prevState = state;
+    state = C.extract(fullStory);
+    if (isFollow && prevState && prevState.helpline_said &&
+        !(state.money_lost === 'yes' && prevState.money_lost !== 'yes'))
+      state.helpline_said = true;
     approved = false; plan = []; planIndex = 0; planStatus = {};
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     revision++;
@@ -1236,33 +1285,62 @@
       if (!/^https?:$/.test(location.protocol)) setMode('offline_deterministic');
       finishStory(); return;
     }
+    /* Show the chat at once with a typing bubble: never a silent wait. */
+    if (!callActive) show('recap');
+    setChatPending(true);
     var myRevision = revision;
-    $('micStatus').textContent = t().thinking;
     if (callActive) setCallState('thinking');
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch('/api/converse', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ story: story, language: contentLang(), revision: myRevision,
+      body: JSON.stringify({ story: fullStory, language: chatLang, revision: myRevision,
         helpline_said: !!(state && state.helpline_said), greeted: greetedOnce }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (out) {
       if (timer) clearTimeout(timer);
-      if (myRevision !== revision) return; /* stale callback discarded */
-      $('micStatus').textContent = '';
+      if (myRevision !== revision) return;
+      setChatPending(false);
       if (out && out.mode === 'gemini_live' && out.result) {
         setMode('gemini_live'); mergeGemini(out.result);
         if (out.helpline_said) state = C.markHelplineSaid(state);
-      } else setMode('offline_deterministic');
+      } else {
+        setMode('offline_deterministic');
+        chatBubble('kavach', chatLang === 'hi' || chatLang === 'hinglish'
+          ? 'Abhi AI se jawab nahi aaya, isliye ye samajh phone par hi bani hai.'
+          : 'The AI did not answer just now, so this understanding was made on your phone itself.');
+      }
       finishStory();
     }).catch(function () {
       if (timer) clearTimeout(timer);
       if (myRevision !== revision) return;
-      $('micStatus').textContent = '';
-      setMode('offline_deterministic'); finishStory();
+      setChatPending(false);
+      setMode('offline_deterministic');
+      chatBubble('kavach', chatLang === 'hi' || chatLang === 'hinglish'
+        ? 'Net nahi chala, isliye ye samajh phone par hi bani hai.'
+        : 'The network did not work, so this understanding was made on your phone itself.');
+      finishStory();
     });
   }
-  $('storySubmit').addEventListener('click', submitStory);
+  $('storySubmit').addEventListener('click', function () { submitStory(); });
+  if ($('followForm')) $('followForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('followText').value.trim(); if (!v || chatPending) return;
+    $('followText').value = ''; $('followText').style.height = 'auto';
+    submitStory(v);
+  });
+  if ($('followText')) $('followText').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault(); $('followForm').requestSubmit();
+    }
+  });
+  ['homeStory','followText'].forEach(function (id) {
+    if (!$(id)) return;
+    $(id).addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+    });
+  });
 
   function openEmergency(st, returnTo) {
     emergencyReturn = returnTo || 'home';
@@ -1293,7 +1371,14 @@
   function renderRecap(resetQuestions) {
     if (!state) return;
     if (resetQuestions) questionsLeft = C.clarifyingQuestions(state);
-    $('recapText').textContent = (geminiRecap && geminiRecap[contentLang()]) || C.recap(state, contentLang());
+    var recapLang = (chatLang === 'hi' || chatLang === 'hinglish') ? 'hi' : contentLang();
+    var recapShown = (geminiRecap && (geminiRecap.user || geminiRecap[recapLang])) ||
+      C.recap(state, recapLang);
+    $('recapText').textContent = recapShown;
+    if (recapShown && recapShown !== lastRecapShown) {
+      lastRecapShown = recapShown;
+      chatBubble('kavach', recapShown);
+    }
     var hint = $('geminiHint');
     hint.hidden = !geminiHint;
     if (geminiHint) hint.textContent = t().hintPrefix + geminiHint;
@@ -1311,11 +1396,13 @@
     if (!questionsLeft.length) { box.hidden = true; return; }
     var qid = questionsLeft[0];
     box.hidden = false;
-    $('questionText').textContent = geminiQuestion || t()[qid];
+    var qLang = (chatLang === 'hi' || chatLang === 'hinglish') ? T.hi : t();
+    $('questionText').textContent = geminiQuestion || qLang[qid];
     var btns = $('questionBtns'); btns.textContent = '';
     Q_OPTIONS[qid].forEach(function (opt) {
-      var b = el('button', 'seg-btn', t()[opt[1]]); b.type = 'button';
+      var b = el('button', 'seg-btn', qLang[opt[1]] || t()[opt[1]]); b.type = 'button';
       b.addEventListener('click', function () {
+        chatBubble('you', t()[opt[1]]);
         state = C.applyAnswer(state, qid, opt[0]);
         geminiQuestion = null;
         approved = false;
@@ -1346,6 +1433,7 @@
         b.setAttribute('aria-pressed', String(state[field] === opt[0]));
         b.addEventListener('click', function () {
           if (state[field] === opt[0]) return;
+          chatBubble('you', t()[chip[1]] + ': ' + t()[opt[1]]);
           state = C.applyCorrection(state, field, opt[0]);
           geminiRecap = null; geminiQuestion = null; geminiHint = '';
           approved = false; plan = []; planIndex = 0; planStatus = {};
@@ -2141,6 +2229,8 @@
     $('fcResult').hidden = true; $('fcStatus').textContent = '';
     $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
     $('recapText').textContent = ''; $('chipGroups').textContent = '';
+    if ($('chatThread')) $('chatThread').textContent = '';
+    lastRecapShown = ''; fullStory = ''; chatLang = null; setChatPending(false);
     $('storyText').value = ''; if ($('homeStory')) $('homeStory').value = '';
     $('micStatus').textContent = ''; $('familyStatus').textContent = '';
     form.reset();

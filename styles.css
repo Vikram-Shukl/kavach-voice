@@ -1628,3 +1628,31 @@ html[data-theme="geist"] .brand-mark{border-radius:7px}
   .golden-hour{padding:var(--space-4)}
   .gh-when .seg-btn{flex:1 1 100%}
 }
+
+/* Chat thread: bubbles, typing, follow-up composer (Kole panels) */
+.chat-thread{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
+.chat-row{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.chat-you{align-self:flex-end;flex-direction:row-reverse}
+.chat-kavach{align-self:flex-start}
+.chat-avatar{width:26px;height:26px;border-radius:8px;flex:0 0 auto}
+.chat-bubble{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.55;
+  white-space:pre-wrap;word-break:break-word;border:1px solid rgba(255,255,255,.08)}
+.chat-you .chat-bubble{background:#1f6f5b;color:#fff;border-bottom-right-radius:6px}
+.chat-kavach .chat-bubble{background:rgba(255,255,255,.06);border-bottom-left-radius:6px}
+.chat-typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.chat-typing span{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;
+  animation:chatBlink 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:.2s}
+.chat-typing span:nth-child(3){animation-delay:.4s}
+@keyframes chatBlink{0%,80%,100%{opacity:.25}40%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.chat-typing span{animation:none}}
+.follow-composer{display:flex;gap:8px;align-items:flex-end;margin:18px 0 8px;
+  padding:8px;border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  background:rgba(255,255,255,.04);position:sticky;bottom:10px}
+.follow-composer textarea{flex:1;background:transparent;border:0;outline:0;resize:none;
+  color:inherit;font:inherit;font-size:16px;line-height:1.45;padding:8px 6px;max-height:140px}
+.follow-composer .composer-send{flex:0 0 auto}
+.follow-composer .composer-send:disabled,.composer-send:disabled{opacity:.45}
+@media (max-width:640px){.chat-row{max-width:94%}.chat-bubble{font-size:15px}}
+#screen-recap{padding-bottom:96px}
+.follow-composer{background:#141414;box-shadow:0 8px 28px rgba(0,0,0,.45);z-index:5}

@@ -655,7 +655,26 @@
     var n = JSON.parse(JSON.stringify(s || {})); n.helpline_said = true; return n;
   }
 
-  return { extract: extract, actionsFor: actionsFor, isEmergency: isEmergency,
+  /* Detect the language the person actually wrote in, so the reply
+     matches them, not the UI switcher. Script first, then Roman Hindi. */
+  function detectLang(text) {
+    var x = String(text || '');
+    var scripts = [[/[\u0900-\u097F]/,'hi'],[/[\u0980-\u09FF]/,'bn'],
+      [/[\u0A00-\u0A7F]/,'pa'],[/[\u0A80-\u0AFF]/,'gu'],
+      [/[\u0B00-\u0B7F]/,'or'],[/[\u0B80-\u0BFF]/,'ta'],
+      [/[\u0C00-\u0C7F]/,'te'],[/[\u0C80-\u0CFF]/,'kn'],
+      [/[\u0D00-\u0D7F]/,'ml'],[/[\u0600-\u06FF]/,'ur']];
+    for (var i=0;i<scripts.length;i++) if (scripts[i][0].test(x)) return scripts[i][1];
+    var low = ' ' + x.toLowerCase().replace(/[^a-z ]/g,' ') + ' ';
+    var hindi = [' mera ',' meri ',' mere ',' mujhe ',' maine ',' nahi ',' hai ',' hain ',
+      ' gaya ',' gayi ',' aaya ',' aayi ',' paisa ',' paise ',' rupaye ',' khola ',
+      ' kholi ',' bheja ',' bhej ',' kya ',' karu ',' kaise ',' phone par ',' whatsapp par '];
+    var hits = hindi.filter(function(w){ return low.indexOf(w) > -1; }).length;
+    if (hits >= 2) return 'hinglish';
+    return 'en';
+  }
+
+  return { extract: extract, detectLang: detectLang, actionsFor: actionsFor, isEmergency: isEmergency,
     markHelplineSaid: markHelplineSaid,
     spokenText: spokenText, SPOKEN_HELPLINE: SPOKEN_HELPLINE,
     greetingFor: greetingFor, GREETINGS: GREETINGS,
