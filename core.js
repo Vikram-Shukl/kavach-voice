@@ -484,6 +484,89 @@
       "source": "Checked 14 Dec 2026; the live form on cybercrime.gov.in is the final authority. This is general information, not legal advice."
     }
   };
+  /* Scam guides (learned from Cyberakshak-style guide libraries):
+     8 common scams, red flags + what to do. English + Hindi;
+     other UI languages fall back to English body text. */
+  var SCAM_GUIDES = [
+    { id: 'upi-collect',
+      en: { title: 'UPI collect request', flags: ['Someone sends a collect request and says “approve to receive money”', 'A QR code is sent for “refund” or “prize”', 'You are asked to enter your UPI PIN to get money'],
+        do: ['Reject the request. PIN is only for sending money, never for receiving.', 'If money left, call 1930 and your bank at once.', 'Block the number and save screenshots.'] },
+      hi: { title: 'UPI collect request', flags: ['कोई collect request भेजकर कहता है “approve करो, पैसे मिलेंगे”', '“Refund” या “इनाम” के लिए QR भेजा जाता है', 'पैसे पाने के लिए UPI PIN डालने को कहा जाता है'],
+        do: ['Request reject करें। PIN सिर्फ़ पैसे भेजने पर लगता है, पाने पर कभी नहीं।', 'पैसे कट गए हों तो तुरंत 1930 और बैंक को कॉल करें।', 'नंबर block करें और screenshot संभालकर रखें।'] } },
+    { id: 'digital-arrest',
+      en: { title: 'Digital arrest', flags: ['A “police/CBI officer” on video call says you are under digital arrest', 'You are told not to disconnect or tell family', 'Money is demanded to “clear your name”'],
+        do: ['Disconnect the call. Real police never arrest on video call or demand money.', 'Do not pay. Tell a family member.', 'If money was sent, call 1930 and your bank. Report on cybercrime.gov.in.'] },
+      hi: { title: 'Digital arrest', flags: ['Video call पर “पुलिस/CBI अधिकारी” कहता है आप digital arrest में हैं', 'Call काटने और परिवार को बताने से मना किया जाता है', '“नाम साफ़ करने” के लिए पैसे माँगे जाते हैं'],
+        do: ['Call काट दें। असली पुलिस video call पर गिरफ़्तार नहीं करती, पैसे नहीं माँगती।', 'पैसे न भेजें। परिवार को बताएँ।', 'पैसे गए हों तो 1930 और बैंक को कॉल करें। cybercrime.gov.in पर शिकायत करें।'] } },
+    { id: 'kyc',
+      en: { title: 'Fake KYC update', flags: ['SMS/call says account will close today, update KYC now', 'A link or app download is sent for KYC', 'OTP, PIN or full card number is asked'],
+        do: ['Do not open the link. Banks never ask OTP/PIN for KYC.', 'Open your bank app yourself or visit the branch.', 'If you shared a code, call your bank at once and change passwords.'] },
+      hi: { title: 'फ़र्ज़ी KYC update', flags: ['SMS/call आता है कि खाता आज बंद होगा, KYC अभी update करो', 'KYC के लिए link या app download भेजा जाता है', 'OTP, PIN या पूरा card नंबर माँगा जाता है'],
+        do: ['Link न खोलें। बैंक KYC के लिए OTP/PIN कभी नहीं माँगता।', 'खुद बैंक का app खोलें या शाखा जाएँ।', 'कोड बता दिया हो तो तुरंत बैंक को कॉल करें और password बदलें।'] } },
+    { id: 'loan-app',
+      en: { title: 'Loan app trap', flags: ['Instant loan with no documents, money arrives before you agree', 'App asks contacts/photos access', 'Threats and morphed photos when you refuse to repay many times more'],
+        do: ['Do not pay extra. Save chats, numbers and screenshots.', 'Report on cybercrime.gov.in and to your bank; call 1930 if money was taken.', 'Tell family. If threatened, call 112.'] },
+      hi: { title: 'Loan app का जाल', flags: ['बिना कागज़ instant loan, हाँ कहने से पहले पैसे आ जाते हैं', 'App contacts/photos की permission माँगता है', 'कई गुना वसूली पर धमकी और morphed photo भेजे जाते हैं'],
+        do: ['अतिरिक्त पैसे न दें। Chat, नंबर और screenshot संभालकर रखें।', 'cybercrime.gov.in और बैंक में शिकायत करें; पैसे कटे हों तो 1930 कॉल करें।', 'परिवार को बताएँ। धमकी हो तो 112 कॉल करें।'] } },
+    { id: 'sextortion',
+      en: { title: 'Sextortion / blackmail', flags: ['A stranger video-calls and records you', 'Money is demanded or the video will be sent to contacts', 'Demands keep rising after every payment'],
+        do: ['Do not pay. Payment never stops it.', 'Save proof (screenshots, profile link, number), then block and report.', 'Report on cybercrime.gov.in; women can call 181, danger means 112.'] },
+      hi: { title: 'Sextortion / blackmail', flags: ['अनजान व्यक्ति video call करके recording कर लेता है', 'पैसे न दिए तो video contacts को भेजने की धमकी मिलती है', 'हर payment के बाद माँग बढ़ती जाती है'],
+        do: ['पैसे न दें। Payment से यह कभी नहीं रुकता।', 'सबूत संभालें (screenshot, profile link, नंबर), फिर block और report करें।', 'cybercrime.gov.in पर शिकायत करें; महिला हेल्पलाइन 181, खतरा हो तो 112।'] } },
+    { id: 'fake-job',
+      en: { title: 'Fake job / task scam', flags: ['Easy online job, small payment first to “unlock” earnings', 'Registration or training fee before any interview', 'Salary screenshots in a Telegram/WhatsApp group'],
+        do: ['Real employers do not take fees from candidates. Stop paying.', 'Save chats and payment proofs.', 'If money went, call 1930 and your bank; report on cybercrime.gov.in.'] },
+      hi: { title: 'फ़र्ज़ी नौकरी / task scam', flags: ['आसान online job, कमाई “unlock” करने को पहले छोटा payment', 'Interview से पहले registration या training fee', 'Telegram/WhatsApp group में salary के screenshot'],
+        do: ['असली कंपनी उम्मीदवार से fee नहीं लेती। Payment रोक दें।', 'Chat और payment के सबूत संभालकर रखें।', 'पैसे गए हों तो 1930 और बैंक को कॉल करें; cybercrime.gov.in पर शिकायत करें।'] } },
+    { id: 'courier',
+      en: { title: 'Courier / parcel scam', flags: ['“Your parcel has drugs/illegal items” call from fake customs/police', 'You are kept on call and told to transfer money for verification', 'A fake courier link asks payment for redelivery'],
+        do: ['Disconnect. Customs/police do not settle on phone calls.', 'Check parcel status only on the courier’s official site/app, typed by you.', 'If money was sent, call 1930 and your bank.'] },
+      hi: { title: 'Courier / parcel scam', flags: ['फ़र्ज़ी customs/पुलिस का call: “आपके parcel में drugs/ग़ैरकानूनी सामान है”', 'Call पर रखकर verification के नाम पर पैसे transfer कराए जाते हैं', 'फ़र्ज़ी courier link redelivery के पैसे माँगता है'],
+        do: ['Call काट दें। Customs/पुलिस phone पर मामला नहीं निपटाते।', 'Parcel की जानकारी खुद टाइप करके courier की आधिकारिक site/app पर देखें।', 'पैसे गए हों तो 1930 और बैंक को कॉल करें।'] } },
+    { id: 'qr',
+      en: { title: 'QR code scam', flags: ['Buyer sends QR and says scan to receive payment', 'Scanning shows your PIN screen', 'QR pasted over a shop’s real QR'],
+        do: ['Scanning a QR and entering PIN always sends money. Refuse.', 'Check the name shown before any payment.', 'If money left, call 1930 and your bank at once.'] },
+      hi: { title: 'QR code scam', flags: ['ख़रीदार QR भेजकर कहता है scan करो, payment मिलेगा', 'Scan करते ही PIN डालने की screen आती है', 'दुकान के असली QR पर दूसरा QR चिपकाया होता है'],
+        do: ['QR scan करके PIN डालना हमेशा पैसे भेजना होता है। मना कर दें।', 'Payment से पहले screen पर दिखा नाम जाँचें।', 'पैसे कट गए हों तो तुरंत 1930 और बैंक को कॉल करें।'] } }
+  ];
+  function scamGuides(lang) {
+    var hi = lang === 'hi';
+    return SCAM_GUIDES.map(function (g) {
+      var d = hi ? g.hi : g.en;
+      return { id: g.id, title: d.title, flags: d.flags.slice(), do: d.do.slice() };
+    });
+  }
+
+  /* Golden Hour (learned from DigiKavach-style SOS): the first
+     60 minutes after a debit matter most for freezing money. */
+  var GOLDEN_HOUR = {
+    en: { title: 'Golden Hour — first 60 minutes',
+      within: 'You are inside the first hour. Every minute counts for freezing the money — do these now, in order.',
+      after: 'The first hour has passed. Recovery is harder, not impossible — still do every step now.',
+      unknown: 'If money left within the last hour, treat this as the Golden Hour and move fast.',
+      steps: ['Call 1930 from a trusted phone and note the acknowledgement number.',
+        'Call your bank: ask to freeze/block the transaction and raise a dispute.',
+        'Save proof: bank SMS, UTR/transaction ID, screenshots, the scammer’s number.',
+        'Do not delete chats or call logs.',
+        'File on cybercrime.gov.in with the same acknowledgement ID.'] },
+    hi: { title: 'Golden Hour — पहला 1 घंटा',
+      within: 'आप पहले घंटे के अंदर हैं। पैसे freeze कराने में हर मिनट कीमती है — ये कदम अभी, इसी क्रम में करें।',
+      after: 'पहला घंटा निकल गया। पैसे वापस मिलना कठिन है, नामुमकिन नहीं — फिर भी सारे कदम अभी करें।',
+      unknown: 'पैसे पिछले एक घंटे में गए हों तो इसे Golden Hour मानकर तेज़ी से आगे बढ़ें।',
+      steps: ['किसी सुरक्षित फ़ोन से 1930 पर कॉल करें और acknowledgement नंबर लिख लें।',
+        'बैंक को कॉल करें: transaction freeze/block और dispute दर्ज कराएँ।',
+        'सबूत संभालें: बैंक SMS, UTR/transaction ID, screenshot, ठग का नंबर।',
+        'Chat या call log न मिटाएँ।',
+        'उसी acknowledgement ID से cybercrime.gov.in पर शिकायत करें।'] }
+  };
+  function goldenHour(lang, minutesSinceDebit) {
+    var g = lang === 'hi' ? GOLDEN_HOUR.hi : GOLDEN_HOUR.en;
+    var phase = 'unknown';
+    if (typeof minutesSinceDebit === 'number' && isFinite(minutesSinceDebit) && minutesSinceDebit >= 0)
+      phase = minutesSinceDebit <= 60 ? 'within' : 'after';
+    return { title: g.title, phase: phase, message: g[phase], steps: g.steps.slice() };
+  }
+
   function websiteGuide(lang) { return lang === 'en' ? WEBSITE_GUIDE.en : WEBSITE_GUIDE.hi; }
   function buildProforma(a, lang) {
     var hi = lang !== 'en';
@@ -578,6 +661,7 @@
     greetingFor: greetingFor, GREETINGS: GREETINGS,
     validateComplaint: validateComplaint, draftNarrative: draftNarrative,
     buildProforma: buildProforma, proformaText: proformaText, websiteGuide: websiteGuide,
+    scamGuides: scamGuides, goldenHour: goldenHour,
     clarifyingQuestions: clarifyingQuestions, applyAnswer: applyAnswer, applyCorrection: applyCorrection,
     recap: recap, validateProposeCase: validateProposeCase,
     checksumWords: checksumWords, decodeChecksum: decodeChecksum, reconcile: reconcile,

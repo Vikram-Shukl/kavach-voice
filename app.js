@@ -30,7 +30,13 @@
       greet1: 'क्या हुआ?', greet2: 'अपने शब्दों में बताइए। पहला कदम कवच निकाल देगा।',
       navNewCall: 'नई call', navCall: 'Call करें', navFile: 'फ़ाइल जाँचें',
       navSafety: 'महिला सुरक्षा', navGuide: 'शिकायत guide', navLink: 'Link जाँचें',
-      navComplaint: 'शिकायत form',
+      navComplaint: 'शिकायत form', navGuides: 'Scam guides',
+      guidesKicker: 'Scam guides', guidesTitle: 'चाल पहचानें, फँसने से पहले',
+      guidesLede: 'आठ आम ठगी। किसी एक को खोलकर खतरे के संकेत और क्या करना है, देखें। आपके साथ हो चुका है तो कवच को बताएँ — पहला कदम पहले।',
+      guideFlags: 'खतरे के संकेत', guideDo: 'क्या करें',
+      ghWhenQ: 'पैसे कब गए?', ghWithin: '1 घंटे के अंदर', ghDay: '1–24 घंटे पहले',
+      ghMore: 'एक दिन से ज़्यादा', ghUnknown: 'पता नहीं',
+      ghProgress: function (a, b) { return a + ' / ' + b + ' कदम हो गए'; },
       sugFile: 'WhatsApp पर फ़ाइल आई है', sugMoney: 'खाते से पैसे गए हैं',
       sugSafety: 'कोई परेशान कर रहा है', sugGuide: 'शिकायत दर्ज करें',
       sugFileSub: 'खोलने से पहले जाँच लें', sugMoneySub: 'पहले 1930 पर call करें',
@@ -259,7 +265,13 @@
       greet1: 'What happened?', greet2: 'Tell it in your own words. Kavach works out the first step.',
       navNewCall: 'New call', navCall: 'Call', navFile: 'Check a file',
       navSafety: 'Women safety', navGuide: 'Filing guide', navLink: 'Check a link',
-      navComplaint: 'Complaint form',
+      navComplaint: 'Complaint form', navGuides: 'Scam guides',
+      guidesKicker: 'Scam guides', guidesTitle: 'Know the trick before it reaches you',
+      guidesLede: 'Eight common scams. Open one to see the warning signs and what to do. If it already happened to you, tell Kavach instead — first step first.',
+      guideFlags: 'Warning signs', guideDo: 'What to do',
+      ghWhenQ: 'When did the money leave?', ghWithin: 'Within 1 hour', ghDay: '1–24 hours ago',
+      ghMore: 'More than a day', ghUnknown: 'Don’t know',
+      ghProgress: function (a, b) { return a + ' / ' + b + ' steps done'; },
       sugFile: 'A file came on WhatsApp', sugMoney: 'Money left my account',
       sugSafety: 'Someone is troubling me', sugGuide: 'File the complaint',
       sugFileSub: 'Check it before you open it', sugMoneySub: 'Call 1930 first',
@@ -613,6 +625,8 @@
     if (typeof fcResult !== 'undefined' && fcResult && $('screen-filecheck').classList.contains('is-on')) renderFileCheck();
     if ($('screen-safety').classList.contains('is-on')) renderSafety();
     renderGuide();
+    if ($('screen-guides').classList.contains('is-on')) renderGuides();
+    if (!$('goldenHour').hidden) renderGoldenHour();
     if (plan.length) renderAction();
     if (guidedQueue.length && $('screen-guided').classList.contains('is-on')) renderGuided();
     if (currentProforma && $('screen-proforma').classList.contains('is-on') && guidedAnswers) {
@@ -625,10 +639,10 @@
   });
 
   /* ---------- screens ---------- */
-  var STEP_OF = { home: 1, call: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4, linkcheck: 2 };
+  var STEP_OF = { home: 1, call: 1, story: 1, emergency: 1, recap: 2, action: 3, after: 4, family: 4, worksheet: 4, guided: 4, proforma: 4, filecheck: 2, safety: 1, guide: 4, linkcheck: 2, guides: 1 };
   function show(name) {
     document.body.setAttribute('data-screen', name);
-    ['home', 'call', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide', 'linkcheck'].forEach(function (s) {
+    ['home', 'call', 'story', 'emergency', 'recap', 'action', 'after', 'family', 'worksheet', 'guided', 'proforma', 'filecheck', 'safety', 'guide', 'linkcheck', 'guides'].forEach(function (s) {
       $('screen-' + s).classList.toggle('is-on', s === name);
     });
     var step = STEP_OF[name];
@@ -640,7 +654,7 @@
     var NAV_OF = { home: 'navCall', call: 'navCall', story: 'navCall', emergency: 'navCall',
       recap: 'navCall', action: 'navCall', after: 'navComplaint', family: 'navComplaint',
       worksheet: 'navComplaint', guided: 'navComplaint', proforma: 'navComplaint',
-      filecheck: 'goFileCheck', safety: 'goSafety', guide: 'goGuide', linkcheck: 'goLinkCheck' };
+      filecheck: 'goFileCheck', safety: 'goSafety', guide: 'goGuide', linkcheck: 'goLinkCheck', guides: 'goScamGuides' };
     document.querySelectorAll('.side-item').forEach(function (b) {
       var on = b.id === NAV_OF[name];
       b.classList.toggle('is-active', on);
@@ -712,6 +726,74 @@
   $('sugSafety').addEventListener('click', function () { renderSafety(); show('safety'); });
   $('sugGuide').addEventListener('click', function () { openGuide('home'); });
   $('goLinkCheck').addEventListener('click', function () { show('linkcheck'); });
+  /* scam guides: 8 cards, expandable, textContent only */
+  function renderGuides() {
+    var box = $('guidesList'); if (!box || !C.scamGuides) return;
+    box.textContent = '';
+    C.scamGuides(contentLang()).forEach(function (g, i) {
+      var card = el('details', 'guide-card');
+      var sum = el('summary', 'guide-sum');
+      sum.appendChild(el('span', 'guide-no mono', '0' + (i + 1)));
+      sum.appendChild(el('span', 'guide-name', g.title));
+      card.appendChild(sum);
+      var body = el('div', 'guide-body');
+      body.appendChild(el('h3', 'h3', t().guideFlags));
+      var ul = el('ul', 'check-list');
+      g.flags.forEach(function (f) { ul.appendChild(el('li', null, f)); });
+      body.appendChild(ul);
+      body.appendChild(el('h3', 'h3', t().guideDo));
+      var ol = el('ol', 'plan-list guide-steps');
+      g.do.forEach(function (d) { ol.appendChild(el('li', null, d)); });
+      body.appendChild(ol);
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+  }
+  $('goScamGuides').addEventListener('click', function () { renderGuides(); show('guides'); });
+
+  /* Golden Hour checklist in the money-loss emergency flow */
+  var ghMinutes = null, ghDone = {};
+  function renderGoldenHour() {
+    var box = $('goldenHour'); if (!box || !C.goldenHour) return;
+    var g = C.goldenHour(contentLang(), ghMinutes);
+    $('ghTitle').textContent = g.title;
+    $('ghWhenQ').textContent = t().ghWhenQ;
+    var labels = [t().ghWithin, t().ghDay, t().ghMore, t().ghUnknown];
+    box.querySelectorAll('[data-gh-min]').forEach(function (b, i) {
+      b.textContent = labels[i];
+      var v = b.getAttribute('data-gh-min');
+      b.classList.toggle('is-on', (v === '' && ghMinutes === null) ||
+        (v !== '' && Number(v) === ghMinutes));
+    });
+    $('ghMsg').textContent = g.message;
+    var list = $('ghSteps'); list.textContent = '';
+    g.steps.forEach(function (step, i) {
+      var li = el('li', 'gh-step' + (ghDone[i] ? ' is-done' : ''));
+      var lab = el('label', 'gh-check');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = !!ghDone[i];
+      cb.setAttribute('aria-label', step);
+      cb.addEventListener('change', function () {
+        ghDone[i] = cb.checked;
+        li.classList.toggle('is-done', cb.checked);
+        var done = g.steps.filter(function (_, j) { return ghDone[j]; }).length;
+        $('ghProgress').textContent = t().ghProgress(done, g.steps.length);
+      });
+      lab.appendChild(cb);
+      lab.appendChild(el('span', null, step));
+      li.appendChild(lab);
+      list.appendChild(li);
+    });
+    var done = g.steps.filter(function (_, i) { return ghDone[i]; }).length;
+    $('ghProgress').textContent = t().ghProgress(done, g.steps.length);
+  }
+  document.querySelectorAll('[data-gh-min]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-gh-min');
+      ghMinutes = v === '' ? null : Number(v);
+      renderGoldenHour();
+    });
+  });
   $('lcToStory').addEventListener('click', function () { show('story'); });
 
   /* link/number/UPI structural check — local only, link never opened */
@@ -1191,6 +1273,12 @@
     if (st && st.credential_exposure === 'banking' && st.money_lost !== 'yes') lines.push(t().emCredential);
     if (!lines.length) lines.push(t().emGeneral);
     lines.forEach(function (line) { body.appendChild(el('p', null, line)); });
+    var gh = $('goldenHour');
+    if (gh) {
+      var moneyFlow = !st || st.money_lost === 'yes';
+      gh.hidden = !moneyFlow;
+      if (moneyFlow) renderGoldenHour();
+    }
     /* Once only: shown here, so the plan/speech never repeats it. */
     if (st && state && (st.money_lost === 'yes' || st.ongoing_threat === 'yes'))
       state = C.markHelplineSaid(state);

@@ -34,6 +34,7 @@
     <button type="button" class="side-item" id="goFileCheck"><svg class="lucide lucide-file-search ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg><span data-i18n="navFile">Check a file</span></button>
     <button type="button" class="side-item" id="goSafety"><svg class="lucide lucide-heart-handshake ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg><span data-i18n="navSafety">Women safety</span><span class="nav-badge">New</span></button>
     <button type="button" class="side-item" id="goGuide"><svg class="lucide lucide-book-open ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span data-i18n="navGuide">Filing guide</span><span class="nav-badge nav-badge-count">11</span></button>
+    <button type="button" class="side-item" id="goScamGuides"><svg class="lucide lucide-file-warning ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><span data-i18n="navGuides">Scam guides</span><span class="nav-badge nav-badge-count">8</span></button>
     <button type="button" class="side-item" id="goLinkCheck"><svg class="lucide lucide-link-2 ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></svg><span data-i18n="navLink">Check a link</span></button>
     <button type="button" class="side-item" id="goWorksheet"><svg class="lucide lucide-file-text ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span data-i18n="navComplaint">Complaint form</span></button>
   </nav>
@@ -173,6 +174,19 @@
     <p class="kicker kicker-red" data-i18n="emKicker">पहले यह · बाकी बात बाद में</p>
     <h2 id="emTitle" class="h2" data-i18n="emTitle">अभी यह कीजिए</h2>
     <div id="emBody" class="em-body"></div>
+    <div id="goldenHour" class="golden-hour" hidden>
+      <h3 class="h3" id="ghTitle">Golden Hour — first 60 minutes</h3>
+      <p class="small-note" id="ghWhenQ">When did the money leave?</p>
+      <div class="segmented gh-when" role="group" aria-label="When did the money leave">
+        <button type="button" class="seg-btn" data-gh-min="30">Within 1 hour</button>
+        <button type="button" class="seg-btn" data-gh-min="720">1–24 hours ago</button>
+        <button type="button" class="seg-btn" data-gh-min="2880">More than a day</button>
+        <button type="button" class="seg-btn" data-gh-min="">Don’t know</button>
+      </div>
+      <p class="gh-msg" id="ghMsg" role="status"></p>
+      <ol id="ghSteps" class="gh-steps"></ol>
+      <p class="small-note" id="ghProgress" role="status"></p>
+    </div>
     <a class="btn btn-emergency btn-big" href="tel:1930">
       <svg class="lucide lucide-phone-call ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2a9 9 0 0 1 9 9" /><path d="M13 6a5 5 0 0 1 5 5" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>
       <span data-i18n="call1930">1930 पर कॉल करें</span>
@@ -515,6 +529,15 @@
     <a class="btn btn-secondary btn-big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer"><svg class="lucide lucide-external-link ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span data-i18n="handoffBtn">cybercrime.gov.in खोलें ↗</span></a>
     <p class="small-note" data-i18n="guideTypeNote">बेहतर है browser में खुद cybercrime.gov.in टाइप करके खोलें, ताकि नाम पक्का रहे।</p>
     <button type="button" class="btn btn-link" id="guideBack"><svg class="lucide lucide-arrow-left ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg><span data-i18n="back">← वापस</span></button>
+  </section>
+
+  <!-- SCAM GUIDES: 8 common scams, red flags + what to do -->
+  <section id="screen-guides" class="screen" aria-labelledby="guidesTitle">
+    <p class="kicker"><span class="mono">08</span> · <span data-i18n="guidesKicker">Scam guides</span></p>
+    <h2 id="guidesTitle" class="h2" data-i18n="guidesTitle">Know the trick before it reaches you</h2>
+    <p class="lede" data-i18n="guidesLede">Eight common scams. Open one to see the warning signs and what to do. If it already happened to you, tell Kavach instead — first step first.</p>
+    <div id="guidesList" class="guides-list"></div>
+    <button type="button" class="btn btn-link" data-back="home"><svg class="lucide lucide-arrow-left ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg><span data-i18n="back">← वापस</span></button>
   </section>
 
   <!-- LINK / NUMBER CHECK: local heuristics, honest limits -->
