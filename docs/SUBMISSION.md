@@ -55,7 +55,7 @@ tickable steps, progress); both live on Render, deploy verified 15 Dec
 2026 20:48 IST. The typed chat is a real thread: bubbles with history, typing indicator, follow-up and correction composer, replies in the writer's language, timestamps and copy/read-aloud on Kavach replies (live on Render, commit fd9dc86). Greeting comes only on the first turn, and replies mirror
 the caller's dialect, script and language mix in simple sentences. If Gemini or the network is unavailable, a deterministic engine
 runs the same journey and the badge honestly reads Offline instead of
-“Gemini live”. 168 automated tests pass (126 Node + 42 Python, run 15 Dec 2026 evening); all demo
+“Gemini live”. 187 automated tests pass (138 Node + 49 Python, run 15 Dec 2026 evening); all demo
 data is fictional; no real call, complaint or bank action is ever made
 by the app.
 
@@ -131,7 +131,7 @@ exports are stamped NOT SUBMITTED. The optional n8n route runs only on
 explicit consent and stores nothing by default.
 
 **“How accurate is the detection?”**
-168 automated tests cover the PRD cases, negations, paraphrases, corrections
+187 automated tests cover the PRD cases, negations, paraphrases, corrections
 validation attacks and the Dograh rehearsal webhook (auth/expiry/replay/
 allowlist), and live Gemini was verified on fictional stories.
 That is not a detection-accuracy claim. The honest next evidence is the

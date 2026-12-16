@@ -23,13 +23,30 @@
     'bees':20,'pachaas':50,'pachas':50 };
   var MULT = { 'सौ':100,'हज़ार':1000,'हजार':1000,'लाख':100000,'sau':100,'hazaar':1000,'hazar':1000,'lakh':100000,'thousand':1000,'hundred':100 };
 
+  /* Strict amount for typed fields (worksheet/complaint): plain digits
+     with optional Indian/Western comma grouping and up to 2 decimals.
+     Letters, signs, exponents, double dots are rejected, never salvaged
+     by stripping characters ("1e5" must not become 15, "-500" not 500). */
+  function parseAmountStrict(v) {
+    if (typeof v === 'number') return (isFinite(v) && v >= 0 && v <= 100000000) ? v : null;
+    var s = String(v == null ? '' : v).trim().replace(/^(?:₹|rs\.?)\s*/i, '');
+    if (!s) return null;
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$/.test(s)) return null;
+    var n = parseFloat(s.replace(/,/g, ''));
+    return (isFinite(n) && n >= 0 && n <= 100000000) ? n : null;
+  }
+
   function extractAmounts(t) {
     var out = [];
-    var re = /(?:₹|rs\.?|rupees?|रुपये|रुपया)?\s*(\d{2,7})(?:\s*(?:₹|rs\.?|rupees?|रुपये|रुपया))?/g, m;
+    /* Digit boundaries: never carve an "amount" out of a phone number,
+       UTR or account number (10-12 digit runs). */
+    var re = /(?:₹|rs\.?|rupees?|रुपये|रुपया)?\s*(?<!\d)(\d{2,7}(?:\.\d{1,2})?)(?!\d)(?:\s*(?:₹|rs\.?|rupees?|रुपये|रुपया))?/g, m;
     while ((m = re.exec(t)) !== null) {
+      var before = t.slice(Math.max(0, m.index - 22), m.index);
+      if (/(utr|ref|reference|account|a\/c|phone|mobile|number|नंबर|खाता)\D{0,6}$/.test(before)) continue;
       var ctx = t.slice(Math.max(0, m.index - 22), m.index + m[0].length + 22);
       if (/₹|rs|rupee|रुपय|माँग|मांग|कट|भेज|debit|deduct|kat|kate|bhej|manga|maange|paid|sent|lost|गए|गये/.test(ctx)) {
-        out.push({ value: parseInt(m[1], 10), index: m.index });
+        out.push({ value: parseFloat(m[1]), index: m.index });
       }
     }
     var words = t.split(/[^a-z\u0900-\u097F]+/).filter(Boolean);
@@ -238,6 +255,8 @@
     return q.slice(0, 2);
   }
 
+  var ANSWER_FIELD = { q_money: 'money_lost', q_file: 'file_action',
+    q_account: 'account_misuse', q_credential: 'credential_exposure' };
   function applyAnswer(s, qid, value) {
     var n = JSON.parse(JSON.stringify(s)); n.revision = (s.revision || 1) + 1;
     if (qid === 'q_money') {
@@ -247,6 +266,46 @@
     if (qid === 'q_file') n.file_action = value;
     if (qid === 'q_account') { n.account_misuse = value; if (value === 'yes' && n.access === 'unknown') n.access = 'available'; }
     if (qid === 'q_credential') n.credential_exposure = value;
+    /* A button answer is the person's own word: mark it confirmed so a
+       later follow-up re-extraction cannot silently undo it (F01). */
+    var field = ANSWER_FIELD[qid];
+    if (field) {
+      n.confirmed_fields = n.confirmed_fields || [];
+      if (n.confirmed_fields.indexOf(field) === -1) n.confirmed_fields.push(field);
+    }
+    return n;
+  }
+
+  /* F01: follow-up messages re-extract the whole story, which used to
+     wipe chip corrections and button answers. Confirmed fields survive
+     unless the follow-up text itself clearly states a different fact
+     (a genuinely new fact still wins, e.g. "500 rupaye kat gaye"). */
+  function preserveCorrections(prev, next, followText) {
+    if (!prev || !next) return next;
+    var n = JSON.parse(JSON.stringify(next));
+    var confirmed = (prev.confirmed_fields || []).slice();
+    if (!confirmed.length && !prev.helpline_said) return n;
+    var follow = extract(followText || '');
+    var definite = function (field, v) {
+      if (v == null || v === 'unknown') return false;
+      if (field === 'ongoing_threat') return v === 'yes';
+      return true;
+    };
+    confirmed.forEach(function (field) {
+      if (definite(field, follow[field]) && follow[field] !== prev[field]) {
+        n[field] = follow[field]; /* new fact stated by the person */
+      } else {
+        n[field] = prev[field];
+      }
+    });
+    n.confirmed_fields = confirmed;
+    if (n.money_lost === 'no') { n.reported_debit_inr = null; n.verified_total_inr = null; }
+    if (n.account_misuse === 'no' && confirmed.indexOf('account_misuse') !== -1) n.access = 'unknown';
+    /* Helpline once-only survives follow-ups; only a brand-new
+       money-loss fact (was not yes, now yes) may say it once more. */
+    if (prev.helpline_said &&
+        !(n.money_lost === 'yes' && prev.money_lost !== 'yes'))
+      n.helpline_said = true;
     return n;
   }
 
@@ -331,14 +390,18 @@
 
   /* ---------- worksheet reconciliation ---------- */
   function reconcile(transactions, verifiedTotal) {
-    var sum = 0, count = 0;
+    var sum = 0, count = 0, invalid = 0;
     (transactions || []).forEach(function (tx) {
-      var v = parseFloat(String(tx && tx.amount != null ? tx.amount : '').replace(/[^0-9.]/g, ''));
-      if (!isNaN(v) && v > 0) { sum += v; count++; }
+      var raw = tx && tx.amount != null ? String(tx.amount).trim() : '';
+      if (!raw) return;
+      var v = parseAmountStrict(raw);
+      if (v == null) { invalid++; return; }
+      if (v > 0) { sum += v; count++; }
     });
-    var verified = verifiedTotal == null || verifiedTotal === '' ? null : parseFloat(String(verifiedTotal).replace(/[^0-9.]/g, ''));
-    if (verified != null && isNaN(verified)) verified = null;
+    var verifiedRaw = verifiedTotal == null ? '' : String(verifiedTotal).trim();
+    var verified = verifiedRaw ? parseAmountStrict(verifiedRaw) : null;
     return { sum: Math.round(sum * 100) / 100, count: count, verified: verified,
+             invalid: invalid, verified_invalid: !!verifiedRaw && verified == null,
              mismatch: verified != null && count > 0 && Math.abs(sum - verified) > 0.005,
              difference: verified != null ? Math.round((sum - verified) * 100) / 100 : null };
   }
@@ -371,16 +434,30 @@
     if (['call','whatsapp','sms','email','app','social','website','other',''].indexOf(a.channel) === -1) errors.push('invalid channel');
     if (['financial','account','attempt','harassment','women_children','other',''].indexOf(a.category) === -1) errors.push('invalid category');
     if (['yes','no','unknown',''].indexOf(a.money_lost) === -1) errors.push('invalid money_lost');
+    if (a.contact_mobile) {
+      var mob = a.contact_mobile.replace(/[\s-]/g, '').replace(/^\+91/, '').replace(/^0/, '');
+      if (!/^[6-9]\d{9}$/.test(mob)) errors.push('invalid contact_mobile');
+    }
+    ['incident_date'].forEach(function (k) {
+      if (a[k] && !validPastDate(a[k])) errors.push('invalid ' + k);
+    });
+    if (a.verified_total && parseAmountStrict(a.verified_total) == null)
+      errors.push('invalid verified_total');
     var txs = payload.transactions || [];
     if (!Array.isArray(txs) || txs.length > 20) { errors.push('invalid transactions'); txs = []; }
-    a.transactions = txs.map(function (tx) {
+    a.transactions = txs.map(function (tx, i) {
       Object.keys(tx || {}).forEach(function (k) {
         if (isSecretKey(k)) errors.push('secret field rejected: transactions.' + k);
       });
       tx = tx || {};
+      var amount = String(tx.amount || '').trim();
+      if (amount && parseAmountStrict(amount) == null)
+        errors.push('invalid transaction amount: ' + (i + 1));
+      var txDate = String(tx.date || '').trim();
+      if (txDate && !validPastDate(txDate)) errors.push('invalid transaction date: ' + (i + 1));
       return { bank: String(tx.bank || '').trim(), method: String(tx.method || '').trim(),
-        ref: String(tx.ref || '').trim(), date: String(tx.date || '').trim(),
-        amount: String(tx.amount || '').trim() };
+        ref: String(tx.ref || '').trim(), date: txDate,
+        amount: amount };
     });
     var ev = payload.evidence || [];
     var kinds = ['screenshot','bank_statement','chat','call_recording','sms','email_copy','receipt','url','other'];
@@ -389,7 +466,15 @@
     a.consent_n8n = payload.consent_n8n === true;
     return errors.length ? { ok: false, errors: errors } : { ok: true, errors: [], answers: a };
   }
-  function amt(v) { var n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; }
+  function amt(v) { var n = parseAmountStrict(v); return n == null ? 0 : n; }
+  function validPastDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+    if (!m) return false;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return false;
+    var today = new Date(); today.setHours(23, 59, 59, 999);
+    return d <= today;
+  }
   function draftNarrative(a, lang) {
     var hi = lang !== 'en', parts = [];
     if (a.what_happened) parts.push(a.what_happened.replace(/[.।]+$/, ''));
@@ -682,6 +767,8 @@
     buildProforma: buildProforma, proformaText: proformaText, websiteGuide: websiteGuide,
     scamGuides: scamGuides, goldenHour: goldenHour,
     clarifyingQuestions: clarifyingQuestions, applyAnswer: applyAnswer, applyCorrection: applyCorrection,
+    preserveCorrections: preserveCorrections, parseAmountStrict: parseAmountStrict,
+    validPastDate: validPastDate,
     recap: recap, validateProposeCase: validateProposeCase,
     checksumWords: checksumWords, decodeChecksum: decodeChecksum, reconcile: reconcile,
     extractAmounts: function (s) { return extractAmounts(norm(s)); },

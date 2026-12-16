@@ -172,7 +172,7 @@
       wsGuidedNote: 'सवाल-जवाब में कवच एक-एक सवाल पूछेगा और अंत में पोर्टल के क्रम में तैयार proforma देगा।',
       proformaKicker: 'आपका form', proformaTitle: 'Portal में copy करने के लिए तैयार',
       proformaLede: 'हर खाना पोर्टल के उसी क्रम में है। Copy दबाकर पोर्टल के उसी खाने में paste करें। खाली खाना मतलब जानकारी नहीं है — कुछ बनाया नहीं गया है।',
-      copyBtn: 'Copy', copied: 'कॉपी हो गया', emptyField: '— खाली (पता नहीं)',
+      copyBtn: 'Copy', copied: 'कॉपी हो गया', copyFail: 'Copy नहीं हुआ — text चुनकर खुद copy करें', emptyField: '— खाली (पता नहीं)',
       narrativeEditT: 'विवरण बदलें', narrativeApply: 'Form update करें',
       checklistT: 'यह तैयार रखें',
       portalStepsT: 'cybercrime.gov.in पर शिकायत',
@@ -416,7 +416,7 @@
       wsGuidedNote: 'One question at a time. At the end you get the form in the same order as the portal.',
       proformaKicker: 'Your form', proformaTitle: 'Ready to copy into the portal',
       proformaLede: 'Every field is in the portal\u2019s order. Tap Copy and paste into the same field on the portal. An empty field means the information is not known — nothing was invented.',
-      copyBtn: 'Copy', copied: 'Copied', emptyField: '— blank (not known)',
+      copyBtn: 'Copy', copied: 'Copied', copyFail: 'Copy failed — select the text and copy it yourself', emptyField: '— blank (not known)',
       narrativeEditT: 'Edit the description', narrativeApply: 'Update the form',
       checklistT: 'Keep these ready',
       portalStepsT: 'Filing on cybercrime.gov.in',
@@ -603,14 +603,19 @@
     });
     return s;
   }
-  function copyText(text, done) {
+  /* F13: honest clipboard. done() fires only when a copy actually
+     succeeded; otherwise fail() so the UI never claims "Copied". */
+  function copyText(text, done, fail) {
+    fail = fail || function () {};
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text; ta.setAttribute('readonly', '');
       ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (e) { /* clipboard blocked */ }
-      ta.remove(); done();
+      var ok = false;
+      try { ok = document.execCommand('copy') === true; } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) done(); else fail();
     }
     if (navigator.clipboard && navigator.clipboard.writeText)
       navigator.clipboard.writeText(text).then(done, fallback);
@@ -629,6 +634,11 @@
           copy.classList.remove('is-done');
           copy.setAttribute('aria-label', t().chatCopy); copy.title = t().chatCopy;
         }, 1600);
+      }, function () {
+        copy.setAttribute('aria-label', t().copyFail); copy.title = t().copyFail;
+        setTimeout(function () {
+          copy.setAttribute('aria-label', t().chatCopy); copy.title = t().chatCopy;
+        }, 2600);
       });
     });
     var read = el('button', 'chat-act'); read.type = 'button';
@@ -1465,14 +1475,21 @@
   }
   function mergeGemini(result) {
     /* Gemini proposes; deterministic state keeps amounts and any stronger
-       local signal. User correction chips remain the final word. */
-    if (result.file_action !== 'unknown') state.file_action = result.file_action;
+       local signal. Fields the person confirmed with chips/buttons are
+       never overwritten by the model (F01). */
+    var confirmed = (state && state.confirmed_fields) || [];
+    function maySet(k) { return confirmed.indexOf(k) === -1; }
+    if (maySet('file_action') && result.file_action !== 'unknown') state.file_action = result.file_action;
     ['account_misuse', 'money_lost', 'ongoing_threat'].forEach(function (k) {
-      if (result[k] === 'yes' || state[k] === 'unknown') state[k] = result[k];
+      if (maySet(k) && (result[k] === 'yes' || state[k] === 'unknown')) state[k] = result[k];
     });
-    if (result.credential_exposure !== 'unknown') state.credential_exposure = result.credential_exposure;
+    if (maySet('credential_exposure') && result.credential_exposure !== 'unknown')
+      state.credential_exposure = result.credential_exposure;
     geminiRecap = { hi: result.recap_hi, en: result.recap_en, user: result.recap_user };
-    geminiQuestion = result.clarifying_question || null;
+    /* F02: the model's free-text question is never paired with the
+       deterministic answer buttons — they may not match. The question
+       shown is always the deterministic one for those buttons. */
+    geminiQuestion = null;
     geminiHint = result.first_action_hint || '';
   }
   function submitStory(followText) {
@@ -1491,9 +1508,9 @@
     chatBubble('you', story);
     var prevState = state;
     state = C.extract(fullStory);
-    if (isFollow && prevState && prevState.helpline_said &&
-        !(state.money_lost === 'yes' && prevState.money_lost !== 'yes'))
-      state.helpline_said = true;
+    /* F01: chip corrections / button answers survive follow-ups. */
+    if (isFollow && prevState && C.preserveCorrections)
+      state = C.preserveCorrections(prevState, state, story);
     approved = false; plan = []; planIndex = 0; planStatus = {};
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     revision++;
@@ -1691,7 +1708,9 @@
     var qid = questionsLeft[0];
     box.hidden = false;
     var qLang = (chatLang === 'hi' || chatLang === 'hinglish') ? T.hi : t();
-    $('questionText').textContent = geminiQuestion || qLang[qid];
+    /* F02 guard: question text and buttons always come from the same
+       deterministic qid, so they can never mismatch. */
+    $('questionText').textContent = qLang[qid];
     var btns = $('questionBtns'); btns.textContent = '';
     Q_OPTIONS[qid].forEach(function (opt) {
       var b = el('button', 'seg-btn', qLang[opt[1]] || t()[opt[1]]); b.type = 'button';
@@ -1792,10 +1811,9 @@
     } else $('familyStatus').textContent = t().familyShareFail;
   });
   $('familyCopy').addEventListener('click', function () {
-    var msg = t().familyMsg;
-    function done() { $('familyStatus').textContent = t().familyCopied; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, done);
-    else done();
+    copyText(t().familyMsg,
+      function () { $('familyStatus').textContent = t().familyCopied; },
+      function () { $('familyStatus').textContent = t().copyFail; });
   });
 
   /* ---------- worksheet ---------- */
@@ -2004,6 +2022,23 @@
     renderGuided(); show('guided');
   }
   function guidedTotal() { return guidedQueue.length; }
+  /* Which transaction block the question at idx belongs to: number of
+     tx_more questions before it. Saving by block index (not push)
+     means Back-then-forward can never duplicate a transaction. */
+  function txBlockIndex(idx) {
+    var n = 0;
+    for (var i = 0; i < idx && i < guidedQueue.length; i++)
+      if (guidedQueue[i].key === 'tx_more') n++;
+    return n;
+  }
+  function isTxQuestion(q) { return q && q.key.indexOf('tx_') === 0; }
+  /* Drop every transaction question after position pos (stale blocks
+     left behind when money_lost changes yes -> no, or tx_more yes -> no). */
+  function removeTxBlocksAfter(pos) {
+    guidedQueue = guidedQueue.filter(function (q, i) {
+      return i <= pos || !isTxQuestion(q);
+    });
+  }
   function renderGuided() {
     var q = guidedQueue[guidedIndex];
     if (!q) { finishGuided(); return; }
@@ -2013,7 +2048,11 @@
     $('guidedHint').textContent = (contentLang() === 'hi' ? q.hintHi : q.hintEn) || '';
     $('guidedStatus').textContent = '';
     var box = $('guidedInput'); box.textContent = '';
-    var cur = guidedAnswers[q.key];
+    /* Transaction fields live in transactions[block], not on the top
+       object, so Back/forward shows what was typed (F09). */
+    var cur = q.key.indexOf('tx_') === 0
+      ? ((guidedAnswers.transactions[txBlockIndex(guidedIndex)] || {})[q.key.slice(3)] || '')
+      : guidedAnswers[q.key];
     if (q.type === 'select') {
       var seg = el('div', 'guided-options'); seg.setAttribute('role', 'group');
       q.options.forEach(function (opt) {
@@ -2072,29 +2111,63 @@
     return f ? f.value.trim() : '';
   }
   function saveGuided(q, value) {
-    if (q.key.indexOf('tx_') === 0) {
-      guidedAnswers._tx = guidedAnswers._tx || {};
-      if (q.key !== 'tx_more') guidedAnswers._tx[q.key.slice(3)] = value;
+    if (isTxQuestion(q)) {
+      if (q.key === 'tx_more') return;
+      var idx = txBlockIndex(guidedIndex);
+      guidedAnswers.transactions[idx] = guidedAnswers.transactions[idx] || {};
+      guidedAnswers.transactions[idx][q.key.slice(3)] = value;
       return;
     }
     guidedAnswers[q.key] = value;
   }
+  /* F10: validate the answer on this screen; a bad amount/mobile/date
+     stops here with a plain message instead of reaching the proforma. */
+  function guidedValueError(q, value) {
+    var hi = contentLang() === 'hi';
+    if (q.key === 'tx_amount' && value && C.parseAmountStrict(value) == null)
+      return hi ? 'रकम सिर्फ़ अंकों में लिखें, जैसे 5000 या 5,000।' : 'Write the amount in digits only, like 5000 or 5,000.';
+    if (q.key === 'contact_mobile' && value) {
+      var mob = value.replace(/[\s-]/g, '').replace(/^\+91/, '').replace(/^0/, '');
+      if (!/^[6-9]\d{9}$/.test(mob))
+        return hi ? 'मोबाइल नंबर 10 अंकों का होना चाहिए। जाँचकर फिर लिखें, या छोड़ दें।'
+                  : 'The mobile number should be 10 digits. Check it, or skip.';
+    }
+    if ((q.key === 'incident_date' || q.key === 'tx_date') && value && !C.validPastDate(value))
+      return hi ? 'तारीख़ आज या उससे पहले की चुनें।' : 'Pick a date today or earlier.';
+    return '';
+  }
   function advanceGuided(skipped) {
     var q = guidedQueue[guidedIndex];
     var value = skipped ? (q.type === 'multi' ? [] : '') : readGuided(q);
+    if (!skipped) {
+      var err = guidedValueError(q, value);
+      if (err) { $('guidedStatus').textContent = err; return; }
+    }
     saveGuided(q, value);
-    if (q.key === 'money_lost' && value === 'yes' &&
-        !guidedQueue.some(function (x) { return x.key === 'tx_bank'; })) {
-      guidedQueue = guidedQueue.slice(0, guidedIndex + 1)
-        .concat(TX_Q, guidedQueue.slice(guidedIndex + 1));
+    if (q.key === 'money_lost') {
+      if (value === 'yes') {
+        if (!guidedQueue.some(function (x) { return x.key === 'tx_bank'; })) {
+          guidedQueue = guidedQueue.slice(0, guidedIndex + 1)
+            .concat(TX_Q, guidedQueue.slice(guidedIndex + 1));
+        }
+      } else {
+        /* Changed mind (or skipped): no stale transaction questions
+           or amounts may survive into the proforma. */
+        removeTxBlocksAfter(guidedIndex);
+        guidedAnswers.transactions = [];
+      }
     }
     if (q.key === 'tx_more') {
-      var tx = guidedAnswers._tx || {};
-      if (tx.bank || tx.amount || tx.ref) guidedAnswers.transactions.push(tx);
-      guidedAnswers._tx = {};
+      var idx = txBlockIndex(guidedIndex);
       if (value === 'yes') {
-        guidedQueue = guidedQueue.slice(0, guidedIndex + 1)
-          .concat(TX_Q, guidedQueue.slice(guidedIndex + 1));
+        var next = guidedQueue[guidedIndex + 1];
+        if (!next || next.key !== 'tx_bank') {
+          guidedQueue = guidedQueue.slice(0, guidedIndex + 1)
+            .concat(TX_Q, guidedQueue.slice(guidedIndex + 1));
+        }
+      } else {
+        removeTxBlocksAfter(guidedIndex);
+        guidedAnswers.transactions = guidedAnswers.transactions.slice(0, idx + 1);
       }
     }
     guidedIndex++;
@@ -2104,17 +2177,39 @@
   $('guidedNext').addEventListener('click', function () { advanceGuided(false); });
   $('guidedSkip').addEventListener('click', function () { advanceGuided(true); });
   $('guidedBack').addEventListener('click', function () {
-    if (guidedIndex > 0) { guidedIndex--; renderGuided(); }
+    if (guidedIndex <= 0) return;
+    /* F09: save what is on screen before going back, so typed answers
+       (including transaction fields) are still there on return. */
+    var q = guidedQueue[guidedIndex];
+    saveGuided(q, readGuided(q));
+    guidedIndex--; renderGuided();
   });
   function finishGuided() {
     var a = guidedAnswers;
     delete a._tx;
+    /* No stale duplicates/empties: drop blank blocks, and if money was
+       not lost, no transaction may ride along. */
+    a.transactions = (a.transactions || []).filter(function (tx) {
+      return tx && (tx.bank || tx.amount || tx.ref || tx.date || tx.method);
+    });
+    if (a.money_lost !== 'yes') a.transactions = [];
+    if (a.money_lost === 'no' && a.category === 'financial') a.category = 'attempt';
     if (!a.category) a.category = a.money_lost === 'yes' ? 'financial'
       : a.money_lost === 'no' ? 'attempt' : '';
     a.language = contentLang();
-    answersToForm(a);
     var v = C.validateComplaint(a);
-    currentProforma = C.buildProforma(v.ok ? v.answers : a, contentLang());
+    if (!v.ok) {
+      /* Stay on the guided screen with the reason; never build a
+         proforma from answers that failed validation. */
+      guidedIndex = Math.max(0, guidedQueue.length - 1);
+      renderGuided();
+      $('guidedStatus').textContent = (contentLang() === 'hi'
+        ? 'कुछ जानकारी ठीक नहीं है, पीछे जाकर जाँचें: ' : 'Some answers need fixing, go back and check: ') +
+        v.errors.join(', ');
+      return;
+    }
+    answersToForm(a);
+    currentProforma = C.buildProforma(v.answers, contentLang());
     renderProforma(currentProforma);
     show('proforma');
   }
@@ -2195,13 +2290,15 @@
         var cpLabel = el('span', null, t().copyBtn);
         cp.appendChild(icon('copy')); cp.appendChild(cpLabel);
         cp.addEventListener('click', function () {
-          function done() { cpLabel.textContent = t().copied;
+          copyText(fld.value, function () {
+            cpLabel.textContent = t().copied;
             cp.replaceChild(icon('check'), cp.firstChild);
             setTimeout(function () { cpLabel.textContent = t().copyBtn;
-              cp.replaceChild(icon('copy'), cp.firstChild); }, 1500); }
-          if (navigator.clipboard && navigator.clipboard.writeText)
-            navigator.clipboard.writeText(fld.value).then(done, done);
-          else done();
+              cp.replaceChild(icon('copy'), cp.firstChild); }, 1500);
+          }, function () {
+            cpLabel.textContent = t().copyFail;
+            setTimeout(function () { cpLabel.textContent = t().copyBtn; }, 2600);
+          });
         });
         row.appendChild(cp);
       }
@@ -2262,9 +2359,14 @@
   $('wsGuided').addEventListener('click', startGuided);
   $('wsProforma').addEventListener('click', function () {
     var a = answersFromForm();
-    guidedAnswers = a;
     var v = C.validateComplaint(a);
-    renderProforma(C.buildProforma(v.ok ? v.answers : a, contentLang()));
+    if (!v.ok) {
+      $('reviewHint').textContent = (contentLang() === 'hi'
+        ? 'कुछ जानकारी ठीक नहीं है: ' : 'Some answers need fixing: ') + v.errors.join(', ');
+      return;
+    }
+    guidedAnswers = a;
+    renderProforma(C.buildProforma(v.answers, contentLang()));
     show('proforma');
   });
   var n8nArmed = false, n8nTimer = null;
@@ -2515,23 +2617,73 @@
     disarmReset();
     if (callActive) endCall('home');
     stopVoice(); revision++;
+    /* F07/S06 comprehensive reset: every case-scoped variable and every
+       piece of rendered case data is cleared. Only the person's own
+       preferences survive (UI language, theme). */
+    greetedOnce = false; voiceFails = 0; voiceAskedMore = false;
+    emergencyReturn = 'recap'; guideReturn = 'home';
     geminiRecap = null; geminiQuestion = null; geminiHint = '';
     state = null; approved = false; plan = []; planIndex = 0; planStatus = {}; questionsLeft = [];
     guidedAnswers = null; guidedQueue = []; guidedIndex = 0; currentProforma = null;
     fcResult = null; fcHash = ''; fcInstalled = null;
     sfAnswers = { what: [] };
+    ghMinutes = null; ghDone = {};
+    if ($('goldenHour')) $('goldenHour').hidden = true;
+    if (followRecog) { try { followRecog.stop(); } catch (e) {} followRecog = null; }
+    if ($('followMic')) $('followMic').classList.remove('is-live');
+    chatSpeakingBtn = null;
+    n8nArmed = false;
+    if (n8nTimer) { clearTimeout(n8nTimer); n8nTimer = null; }
+    $('n8nBtn').textContent = t().n8nBtn; $('n8nStatus').textContent = '';
+    /* rendered case data */
     $('fcResult').hidden = true; $('fcStatus').textContent = '';
-    $('proformaFields').textContent = ''; $('proformaNarrative').value = '';
+    $('fcBar').hidden = true; $('fcBarFill').style.width = '0%';
+    $('fcVerdict').textContent = ''; $('fcFileLine').textContent = '';
+    $('fcHashLine').textContent = ''; $('fcSignals').textContent = '';
+    $('lcInput').value = ''; $('lcResult').hidden = true;
+    $('lcVerdict').textContent = ''; $('lcSignals').textContent = '';
+    ['proformaFields','proformaChecklist','proformaPrep','proformaSteps','proformaAfter']
+      .forEach(function (id) { $(id).textContent = ''; });
+    $('proformaNarrative').value = ''; $('proformaNarrativeHint').textContent = '';
+    $('proformaStamp').textContent = ''; $('proformaSource').textContent = '';
+    $('proformaGuideSource').textContent = ''; $('proformaSuspectNote').textContent = '';
+    $('proformaReview').checked = false;
+    $('guidedInput').textContent = ''; $('guidedTitle').textContent = '';
+    $('guidedHint').textContent = ''; $('guidedStatus').textContent = '';
+    $('guidedProgress').textContent = ''; $('guidedBarFill').style.width = '0%';
     $('recapText').textContent = ''; $('chipGroups').textContent = '';
+    $('checksumLine').textContent = '';
+    $('geminiHint').hidden = true; $('geminiHint').textContent = '';
+    $('questionBox').hidden = true; $('questionText').textContent = '';
+    $('questionBtns').textContent = '';
+    $('actionProgress').textContent = ''; $('actionTitle').textContent = '';
+    $('actionWhy').textContent = ''; $('actionCheck').textContent = '';
+    $('planList').textContent = ''; $('blockedBox').hidden = true;
+    $('blockedText').textContent = '';
+    $('emBody').textContent = '';
+    $('capYou').textContent = ''; $('capYouWrap').hidden = true;
+    $('capKavach').textContent = ''; $('callPlan').hidden = true;
+    $('callPlan').textContent = ''; $('callFallback').hidden = true;
+    $('callFallback').textContent = ''; $('callTimer').textContent = '00:00';
     renderChatEmpty();
     lastRecapShown = ''; fullStory = ''; chatLang = null; setChatPending(false);
-    $('storyText').value = ''; if ($('homeStory')) $('homeStory').value = '';
+    $('storyText').value = ''; $('storyText').style.height = 'auto';
+    if ($('homeStory')) { $('homeStory').value = ''; $('homeStory').style.height = 'auto'; }
+    if ($('followText')) { $('followText').value = ''; $('followText').style.height = 'auto'; }
+    ['homeStoryCount','followTextCount'].forEach(function (id) {
+      if ($(id)) { $(id).hidden = true; $(id).textContent = ''; }
+    });
+    if ($('homeSend')) $('homeSend').classList.add('is-empty');
+    syncFollowSend();
     $('micStatus').textContent = ''; $('familyStatus').textContent = '';
+    $('reviewHint').textContent = ''; $('reconcileLine').textContent = '';
     form.reset();
+    $('wsReview').checked = false;
     $('txRows').textContent = ''; $('txRows').appendChild(txRow());
     $('printArea').textContent = '';
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (recog && listening) recog.stop();
+    renderSafety();
     updateReconcile(); updateNarrativeHint();
     show('home');
   }

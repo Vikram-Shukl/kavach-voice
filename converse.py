@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -40,6 +41,30 @@ ACTION_ORDER = [
 _SECRET_WORD = re.compile(
     r"(?i)\b(otp|pin|cvv|password|passcode|पासवर्ड)\b\s*(?:is|hai|है|:|=|-)?\s*(?=[A-Za-z0-9@#._-]*\d)[A-Za-z0-9@#._-]{3,}")
 _LONG_DIGITS = re.compile(r"(?<!\d)(?:\d[\s-]?){6,}\d(?!\d)")
+
+# S01: scrub BEFORE anything leaves for Gemini. The model needs the
+# shape of the story, never the secret itself.
+_STORY_SECRET = re.compile(
+    r"(?i)\b(otp|pin|cvv|password|passcode|code|पासवर्ड|कोड)\b"
+    r"(\s*(?:is|hai|है|:|=|-)?\s*)[A-Za-z0-9@#._-]{3,}")
+_CARD_GROUPS = re.compile(r"(?<!\d)(?:\d{4}[\s-]){3}\d{4}(?!\d)")
+_AADHAAR_GROUPS = re.compile(r"(?<!\d)\d{4}[\s-]\d{4}[\s-]\d{4}(?!\d)")
+_PHONE_IN = re.compile(r"(?<!\d)(?:\+91[\s-]?|91[\s-]|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
+_LONG_RUN = re.compile(r"(?<!\d)(?:\d[\s-]?){8,}\d(?!\d)")  # 9+ digits: account/UTR
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+
+
+def scrub_story(text: object) -> str:
+    """Remove secrets/identifiers from the story before it is sent to
+    Gemini or used for KB retrieval. Amounts (<=8 digits) survive."""
+    s = str(text or "")
+    s = _EMAIL.sub("[hidden]", s)
+    s = _CARD_GROUPS.sub("[hidden]", s)
+    s = _AADHAAR_GROUPS.sub("[hidden]", s)
+    s = _STORY_SECRET.sub(lambda m: m.group(1) + m.group(2) + "[hidden]", s)
+    s = _PHONE_IN.sub("[hidden]", s)
+    s = _LONG_RUN.sub("[hidden]", s)
+    return s
 
 
 def scrub_secrets(text: object, limit: int = 600) -> str:
@@ -166,6 +191,7 @@ asks. Voice quality may vary by language.
 
 def build_payload(story: str, language: str, chunks: list | None = None,
                   helpline_said: bool = False, greeted: bool = False) -> dict:
+    story = scrub_story(story)  # S01: nothing secret leaves for Gemini
     if chunks is None:
         chunks = kb.retrieve(story)
     grounding = kb.grounding_block(chunks)
@@ -255,6 +281,7 @@ def converse(story: str, language: str = "hi", revision: object = 1,
         return {"ok": False, "mode": "offline_deterministic",
                 "errors": ["story too long"], "revision": revision}
     language = language if language in ("hi", "en", "hinglish", "mr", "bn", "ta", "te", "kn", "ml", "gu", "pa", "or", "ur") else "hi"
+    story = scrub_story(story)  # S01: scrub before KB + Gemini
     chunks = kb.retrieve(story)
     if transport is None:
         if os.getenv("GEMINI_API_KEY", "").strip():
@@ -291,15 +318,24 @@ def converse(story: str, language: str = "hi", revision: object = 1,
 
 
 class RateLimiter:
+    """S02: per-client sliding window. Thread-safe (the endpoint runs in
+    a threadpool) and self-pruning so the dict cannot grow unbounded."""
+
     def __init__(self, limit: int = 20, window: float = 60.0):
         self.limit, self.window, self.hits = limit, window, {}
+        self._lock = threading.Lock()
 
     def allow(self, key: str, now: float | None = None) -> bool:
         now = time.time() if now is None else now
-        bucket = [t for t in self.hits.get(key, []) if now - t < self.window]
-        if len(bucket) >= self.limit:
+        with self._lock:
+            if len(self.hits) > 4096:  # prune expired buckets wholesale
+                self.hits = {k: [t for t in v if now - t < self.window]
+                             for k, v in self.hits.items()}
+                self.hits = {k: v for k, v in self.hits.items() if v}
+            bucket = [t for t in self.hits.get(key, []) if now - t < self.window]
+            if len(bucket) >= self.limit:
+                self.hits[key] = bucket
+                return False
+            bucket.append(now)
             self.hits[key] = bucket
-            return False
-        bucket.append(now)
-        self.hits[key] = bucket
-        return True
+            return True

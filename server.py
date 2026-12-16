@@ -12,12 +12,15 @@ local VM from GEMINI_CONNECTOR=1 (Secure Vault surrogate helper). Nothing
 here submits a complaint, calls a bank, or logs story text.
 Run: pip install -r requirements.txt && python server.py
 """
+import asyncio
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 
 import complaint
@@ -26,6 +29,19 @@ import converse
 ROOT = Path(__file__).parent
 app = FastAPI(title="Kavach Voice", docs_url=None, redoc_url=None)
 _limiter = converse.RateLimiter(limit=20, window=60)
+# S02: cap simultaneous Gemini calls; extra requests get the labelled
+# offline fallback at once instead of queueing behind a slow model.
+_converse_slots = asyncio.Semaphore(4)
+
+
+def _client_key(request: Request) -> str:
+    """Per-client rate-limit key. Behind Render's proxy every request
+    shares the proxy address, so use the first X-Forwarded-For entry
+    when it looks like an IP (basic fairness, not a security boundary)."""
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    if re.fullmatch(r"[0-9a-fA-F:.]{3,45}", fwd or ""):
+        return fwd
+    return request.client.host if request.client else "unknown"
 
 # Static allowlist: never serve source, docs or env files.
 STATIC = {
@@ -59,7 +75,7 @@ async def api_converse(request: Request) -> JSONResponse:
     if int(request.headers.get("content-length") or 0) > 16384:
         return JSONResponse({"ok": False, "errors": ["payload too large"]},
                             status_code=413)
-    client = request.client.host if request.client else "unknown"
+    client = _client_key(request)
     if not _limiter.allow(client):
         return JSONResponse(
             {"ok": True, "mode": "offline_deterministic",
@@ -77,10 +93,22 @@ async def api_converse(request: Request) -> JSONResponse:
     if not isinstance(story, str) or len(story) > converse.MAX_STORY_CHARS:
         return JSONResponse({"ok": False, "errors": ["story missing or too long"]},
                             status_code=422)
-    out = converse.converse(story, payload.get("language", "hi"),
-                            payload.get("revision", 1),
-                            helpline_said=payload.get("helpline_said") is True,
-                            greeted=payload.get("greeted") is True)
+    try:
+        await asyncio.wait_for(_converse_slots.acquire(), timeout=0.01)
+    except (asyncio.TimeoutError, TimeoutError):
+        return JSONResponse(
+            {"ok": True, "mode": "offline_deterministic", "reason": "busy",
+             "result": None, "review_required": True}, status_code=429)
+    try:
+        # Sync Gemini call runs in a threadpool: one slow model reply
+        # must not block health checks or other visitors.
+        out = await run_in_threadpool(
+            converse.converse, story, payload.get("language", "hi"),
+            payload.get("revision", 1),
+            helpline_said=payload.get("helpline_said") is True,
+            greeted=payload.get("greeted") is True)
+    finally:
+        _converse_slots.release()
     return JSONResponse(out, status_code=200 if out.get("ok") else 422)
 
 

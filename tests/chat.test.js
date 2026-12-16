@@ -46,7 +46,7 @@ test('history: user, answer and correction become bubbles', () => {
 
 test('follow-up: correction appends and re-runs, helpline once kept', () => {
   assert.match(app, /Update\/correction: /);
-  assert.match(app, /prevState\.helpline_said/);
+  assert.match(app, /preserveCorrections\(prevState, state, story\)/);
   assert.match(app, /submitStory\(v\)/);
 });
 

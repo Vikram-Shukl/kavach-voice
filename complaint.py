@@ -63,18 +63,34 @@ def validate_answers(payload):
         errors.append("invalid money_lost")
     if a["payment_context"] not in ("unauthorized", "deceived", "unclear", ""):
         errors.append("invalid payment_context")
+    if a["contact_mobile"]:
+        mob = re.sub(r"[\s-]", "", a["contact_mobile"])
+        mob = re.sub(r"^\+91", "", mob)
+        mob = re.sub(r"^0", "", mob)
+        if not re.fullmatch(r"[6-9]\d{9}", mob):
+            errors.append("invalid contact_mobile")
+    if a["incident_date"] and not _valid_past_date(a["incident_date"]):
+        errors.append("invalid incident_date")
+    if a["verified_total"] and parse_amount_strict(a["verified_total"]) is None:
+        errors.append("invalid verified_total")
     txs = payload.get("transactions") or []
     if not isinstance(txs, list) or len(txs) > 20:
         errors.append("invalid transactions")
         txs = []
     a["transactions"] = []
-    for tx in txs:
+    for i, tx in enumerate(txs, 1):
         if not isinstance(tx, dict):
             errors.append("invalid transaction")
             continue
         for k in tx:
             if any(p in str(k).lower() for p in SECRET_KEY_PARTS):
                 errors.append(f"secret field rejected: transactions.{k}")
+        amt = _clean(tx.get("amount", ""), 30)
+        if amt and parse_amount_strict(amt) is None:
+            errors.append(f"invalid transaction amount: {i}")
+        tx_date = _clean(tx.get("date", ""), 30)
+        if tx_date and not _valid_past_date(tx_date):
+            errors.append(f"invalid transaction date: {i}")
         a["transactions"].append({
             "bank": _clean(tx.get("bank", ""), 200),
             "method": _clean(tx.get("method", ""), 100),
@@ -91,11 +107,35 @@ def validate_answers(payload):
     return (None if errors else a), errors
 
 
-def _amount(v):
+_AMOUNT_RE = re.compile(
+    r"^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$")
+
+
+def parse_amount_strict(v):
+    """F12: typed amounts are digits with optional comma grouping and
+    up to 2 decimals. Letters/signs/exponents are rejected, never
+    salvaged by stripping characters. Returns None when invalid."""
+    if isinstance(v, (int, float)):
+        return float(v) if 0 <= v <= 100_000_000 else None
+    s = re.sub(r"^(?:₹|rs\.?)\s*", "", str(v or "").strip(), flags=re.I)
+    if not s or not _AMOUNT_RE.match(s):
+        return None
+    n = float(s.replace(",", ""))
+    return n if 0 <= n <= 100_000_000 else None
+
+
+def _valid_past_date(s):
+    import datetime
     try:
-        return float(re.sub(r"[^0-9.]", "", str(v)) or 0)
+        d = datetime.date.fromisoformat(str(s).strip())
     except ValueError:
-        return 0.0
+        return False
+    return d <= datetime.date.today()
+
+
+def _amount(v):
+    n = parse_amount_strict(v)
+    return n if n is not None else 0.0
 
 
 def draft_narrative(a, lang="hi"):
