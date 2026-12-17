@@ -61,8 +61,9 @@ test('Dograh callbacks, error surfacing, diagnostics (docs timing rule)', () => 
     assert.ok(app.includes(cb), cb);
   }
   assert.ok(app.includes("window.addEventListener('load', registerDograh)"));
-  assert.ok(app.includes("' Dograh: ' + reason"), 'actual error surfaced');
-  assert.ok(app.includes('widget not loaded'), 'not-loaded reason surfaced');
+  assert.ok(!app.includes("' Dograh: '"), 'no Dograh label shown to user');
+  assert.ok(!/callWidgetFail: 'Dograh/.test(app), 'fallback text uses Anika wording');
+  assert.ok(html.includes('id="callDiag" hidden'), 'diagnostics hidden from UI');
   assert.ok(html.includes('id="callDiag"'), 'diagnostics line');
   assert.ok(app.includes('function dograhDiag()'));
   /* start() synchronous in click path: no await before it */

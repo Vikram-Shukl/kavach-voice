@@ -47,11 +47,11 @@
       callSpeaking: 'Bol raha hai',
       dograhRow: 'Anika voice ready · browser fallback',
       callDograh: 'Anika jud gayi hai — boliye, kya hua?',
-      callWidgetFail: 'Dograh voice nahi jud payi, isliye browser ki awaaz se baat ho rahi hai.',
-      callMuteNA: 'Dograh call mein mute ka button nahi hai. Baat rokni ho to call khatm kijiye.'
+      callWidgetFail: 'Anika voice nahi jud payi, isliye browser ki awaaz se baat ho rahi hai.',
+      callMuteNA: 'Anika call mein mute ka button nahi hai. Baat rokni ho to call khatm kijiye.'
     },
     mr: {
-      meteorBtn:'Meteor shower',callThinking:'विचार करत आहे…',callListening:'ऐकत आहे — बोला',callSpeaking:'बोलत आहे',dograhRow:'Anika आवाज तयार · browser fallback',callDograh:'Anika जोडली गेली — बोला, काय झालं?',callWidgetFail:'Dograh आवाज जोडली गेली नाही, म्हणून browser च्या आवाजाने बोलत आहे.',callMuteNA:'Dograh कॉलमध्ये mute बटण नाही. थांबायचं असेल तर कॉल संपवा.',
+      meteorBtn:'Meteor shower',callThinking:'विचार करत आहे…',callListening:'ऐकत आहे — बोला',callSpeaking:'बोलत आहे',dograhRow:'Anika आवाज तयार · browser fallback',callDograh:'Anika जोडली गेली — बोला, काय झालं?',callWidgetFail:'Anika आवाज जोडली गेली नाही, म्हणून browser च्या आवाजाने बोलत आहे.',callMuteNA:'Anika कॉलमध्ये mute बटण नाही. थांबायचं असेल तर कॉल संपवा.',
       brandSub: 'सायबर प्रथम मदत · सरकारी सेवा नाही',
       navNewCall: 'नवीन कॉल', navCall: 'कॉल करा', navFile: 'फाइल तपासा',
       navSafety: 'महिला सुरक्षा', navGuide: 'तक्रार मार्गदर्शन',
@@ -81,7 +81,7 @@
       sugGuidePill: '11 टप्पे'
     },
     bn: {
-      meteorBtn:'Meteor shower',callThinking:'ভাবছে…',callListening:'শুনছে — বলুন',callSpeaking:'বলছে',dograhRow:'Anika ভয়েস তৈরি · browser fallback',callDograh:'Anika যুক্ত হয়েছে — বলুন, কী হয়েছে?',callWidgetFail:'Dograh ভয়েস যুক্ত হয়নি, তাই browser-এর ভয়েসে কথা হচ্ছে।',callMuteNA:'Dograh কলে mute বোতাম নেই। থামাতে কল শেষ করুন।',
+      meteorBtn:'Meteor shower',callThinking:'ভাবছে…',callListening:'শুনছে — বলুন',callSpeaking:'বলছে',dograhRow:'Anika ভয়েস তৈরি · browser fallback',callDograh:'Anika যুক্ত হয়েছে — বলুন, কী হয়েছে?',callWidgetFail:'Anika ভয়েস যুক্ত হয়নি, তাই browser-এর ভয়েসে কথা হচ্ছে।',callMuteNA:'Anika কলে mute বোতাম নেই। থামাতে কল শেষ করুন।',
       brandSub: 'সাইবার প্রাথমিক সাহায্য · সরকারি পরিষেবা নয়',
       navNewCall: 'নতুন কল', navCall: 'কল করুন', navFile: 'ফাইল যাচাই করুন',
       navSafety: 'মহিলা সুরক্ষা', navGuide: 'অভিযোগ গাইড',
@@ -111,7 +111,7 @@
       sugGuidePill: '11টি ধাপ'
     },
     ta: {
-      meteorBtn:'Meteor shower',callThinking:'யோசிக்கிறது…',callListening:'கேட்கிறது — சொல்லுங்கள்',callSpeaking:'பேசுகிறது',dograhRow:'Anika குரல் தயார் · browser fallback',callDograh:'Anika இணைந்துவிட்டார் — சொல்லுங்கள், என்ன நடந்தது?',callWidgetFail:'Dograh குரல் இணையவில்லை, எனவே browser குரலில் பேசுகிறது.',callMuteNA:'Dograh அழைப்பில் mute பொத்தான் இல்லை. நிறுத்த அழைப்பை முடிக்கவும்.',
+      meteorBtn:'Meteor shower',callThinking:'யோசிக்கிறது…',callListening:'கேட்கிறது — சொல்லுங்கள்',callSpeaking:'பேசுகிறது',dograhRow:'Anika குரல் தயார் · browser fallback',callDograh:'Anika இணைந்துவிட்டார் — சொல்லுங்கள், என்ன நடந்தது?',callWidgetFail:'Anika குரல் இணையவில்லை, எனவே browser குரலில் பேசுகிறது.',callMuteNA:'Anika அழைப்பில் mute பொத்தான் இல்லை. நிறுத்த அழைப்பை முடிக்கவும்.',
       brandSub: 'சைபர் முதலுதவி · அரசு சேவை அல்ல',
       navNewCall: 'புதிய அழைப்பு', navCall: 'அழைக்கவும்', navFile: 'கோப்பைச் சரிபாருங்கள்',
       navSafety: 'பெண்கள் பாதுகாப்பு', navGuide: 'புகார் வழிகாட்டி',
@@ -141,7 +141,7 @@
       sugGuidePill: '11 படிகள்'
     },
     te: {
-      meteorBtn:'Meteor shower',callThinking:'ఆలోచిస్తోంది…',callListening:'వింటోంది — చెప్పండి',callSpeaking:'మాట్లాడుతోంది',dograhRow:'Anika వాయిస్ సిద్ధం · browser fallback',callDograh:'Anika కనెక్ట్ అయ్యారు — చెప్పండి, ఏమైంది?',callWidgetFail:'Dograh వాయిస్ కనెక్ట్ కాలేదు, అందుకే browser వాయిస్‌తో మాట్లాడుతోంది.',callMuteNA:'Dograh కాల్‌లో mute బటన్ లేదు. ఆపాలంటే కాల్ ముగించండి.',
+      meteorBtn:'Meteor shower',callThinking:'ఆలోచిస్తోంది…',callListening:'వింటోంది — చెప్పండి',callSpeaking:'మాట్లాడుతోంది',dograhRow:'Anika వాయిస్ సిద్ధం · browser fallback',callDograh:'Anika కనెక్ట్ అయ్యారు — చెప్పండి, ఏమైంది?',callWidgetFail:'Anika వాయిస్ కనెక్ట్ కాలేదు, అందుకే browser వాయిస్‌తో మాట్లాడుతోంది.',callMuteNA:'Anika కాల్‌లో mute బటన్ లేదు. ఆపాలంటే కాల్ ముగించండి.',
       brandSub: 'సైబర్ ప్రథమ సహాయం · ప్రభుత్వ సేవ కాదు',
       navNewCall: 'కొత్త కాల్', navCall: 'కాల్ చేయండి', navFile: 'ఫైల్ తనిఖీ చేయండి',
       navSafety: 'మహిళా భద్రత', navGuide: 'ఫిర్యాదు గైడ్',
@@ -171,7 +171,7 @@
       sugGuidePill: '11 దశలు'
     },
     kn: {
-      meteorBtn:'Meteor shower',callThinking:'ಯೋಚಿಸುತ್ತಿದೆ…',callListening:'ಕೇಳುತ್ತಿದೆ — ಹೇಳಿ',callSpeaking:'ಮಾತನಾಡುತ್ತಿದೆ',dograhRow:'Anika ಧ್ವನಿ ಸಿದ್ಧ · browser fallback',callDograh:'Anika ಸಂಪರ್ಕಗೊಂಡಿದ್ದಾರೆ — ಹೇಳಿ, ಏನಾಯಿತು?',callWidgetFail:'Dograh ಧ್ವನಿ ಸಂಪರ್ಕಗೊಳ್ಳಲಿಲ್ಲ, ಆದ್ದರಿಂದ browser ಧ್ವನಿಯಲ್ಲಿ ಮಾತನಾಡುತ್ತಿದೆ.',callMuteNA:'Dograh ಕರೆಯಲ್ಲಿ mute ಬಟನ್ ಇಲ್ಲ. ನಿಲ್ಲಿಸಲು ಕರೆ ಮುಗಿಸಿ.',
+      meteorBtn:'Meteor shower',callThinking:'ಯೋಚಿಸುತ್ತಿದೆ…',callListening:'ಕೇಳುತ್ತಿದೆ — ಹೇಳಿ',callSpeaking:'ಮಾತನಾಡುತ್ತಿದೆ',dograhRow:'Anika ಧ್ವನಿ ಸಿದ್ಧ · browser fallback',callDograh:'Anika ಸಂಪರ್ಕಗೊಂಡಿದ್ದಾರೆ — ಹೇಳಿ, ಏನಾಯಿತು?',callWidgetFail:'Anika ಧ್ವನಿ ಸಂಪರ್ಕಗೊಳ್ಳಲಿಲ್ಲ, ಆದ್ದರಿಂದ browser ಧ್ವನಿಯಲ್ಲಿ ಮಾತನಾಡುತ್ತಿದೆ.',callMuteNA:'Anika ಕರೆಯಲ್ಲಿ mute ಬಟನ್ ಇಲ್ಲ. ನಿಲ್ಲಿಸಲು ಕರೆ ಮುಗಿಸಿ.',
       brandSub: 'ಸೈಬರ್ ಪ್ರಥಮ ಸಹಾಯ · ಸರ್ಕಾರಿ ಸೇವೆಯಲ್ಲ',
       navNewCall: 'ಹೊಸ ಕರೆ', navCall: 'ಕರೆ ಮಾಡಿ', navFile: 'ಫೈಲ್ ಪರಿಶೀಲಿಸಿ',
       navSafety: 'ಮಹಿಳಾ ಸುರಕ್ಷತೆ', navGuide: 'ದೂರು ಮಾರ್ಗದರ್ಶಿ',
@@ -201,7 +201,7 @@
       sugGuidePill: '11 ಹಂತಗಳು'
     },
     ml: {
-      meteorBtn:'Meteor shower',callThinking:'ചിന്തിക്കുന്നു…',callListening:'കേൾക്കുന്നു — പറയൂ',callSpeaking:'സംസാരിക്കുന്നു',dograhRow:'Anika ശബ്ദം തയ്യാർ · browser fallback',callDograh:'Anika കണക്റ്റ് ചെയ്തു — പറയൂ, എന്ത് സംഭവിച്ചു?',callWidgetFail:'Dograh ശബ്ദം കണക്റ്റ് ആയില്ല, അതിനാൽ browser ശബ്ദത്തിൽ സംസാരിക്കുന്നു.',callMuteNA:'Dograh കോളിൽ mute ബട്ടൺ ഇല്ല. നിർത്താൻ കോൾ അവസാനിപ്പിക്കുക.',
+      meteorBtn:'Meteor shower',callThinking:'ചിന്തിക്കുന്നു…',callListening:'കേൾക്കുന്നു — പറയൂ',callSpeaking:'സംസാരിക്കുന്നു',dograhRow:'Anika ശബ്ദം തയ്യാർ · browser fallback',callDograh:'Anika കണക്റ്റ് ചെയ്തു — പറയൂ, എന്ത് സംഭവിച്ചു?',callWidgetFail:'Anika ശബ്ദം കണക്റ്റ് ആയില്ല, അതിനാൽ browser ശബ്ദത്തിൽ സംസാരിക്കുന്നു.',callMuteNA:'Anika കോളിൽ mute ബട്ടൺ ഇല്ല. നിർത്താൻ കോൾ അവസാനിപ്പിക്കുക.',
       brandSub: 'സൈബർ പ്രഥമ സഹായം · സർക്കാർ സേവനമല്ല',
       navNewCall: 'പുതിയ കോൾ', navCall: 'കോൾ ചെയ്യുക', navFile: 'ഫയൽ പരിശോധിക്കൂ',
       navSafety: 'വനിതാ സുരക്ഷ', navGuide: 'പരാതി ഗൈഡ്',
@@ -231,7 +231,7 @@
       sugGuidePill: '11 ഘട്ടങ്ങൾ'
     },
     gu: {
-      meteorBtn:'Meteor shower',callThinking:'વિચારી રહ્યું છે…',callListening:'સાંભળી રહ્યું છે — બોલો',callSpeaking:'બોલી રહ્યું છે',dograhRow:'Anika અવાજ તૈયાર · browser fallback',callDograh:'Anika જોડાઈ ગઈ છે — બોલો, શું થયું?',callWidgetFail:'Dograh અવાજ જોડાયો નથી, તેથી browser ના અવાજથી વાત થાય છે.',callMuteNA:'Dograh કૉલમાં mute બટન નથી. રોકવું હોય તો કૉલ પૂરો કરો.',
+      meteorBtn:'Meteor shower',callThinking:'વિચારી રહ્યું છે…',callListening:'સાંભળી રહ્યું છે — બોલો',callSpeaking:'બોલી રહ્યું છે',dograhRow:'Anika અવાજ તૈયાર · browser fallback',callDograh:'Anika જોડાઈ ગઈ છે — બોલો, શું થયું?',callWidgetFail:'Anika અવાજ જોડાયો નથી, તેથી browser ના અવાજથી વાત થાય છે.',callMuteNA:'Anika કૉલમાં mute બટન નથી. રોકવું હોય તો કૉલ પૂરો કરો.',
       brandSub: 'સાયબર પ્રથમ મદદ · સરકારી સેવા નથી',
       navNewCall: 'નવો કૉલ', navCall: 'કૉલ કરો', navFile: 'ફાઇલ તપાસો',
       navSafety: 'મહિલા સુરક્ષા', navGuide: 'ફરિયાદ માર્ગદર્શિકા',
@@ -261,7 +261,7 @@
       sugGuidePill: '11 પગલાં'
     },
     pa: {
-      meteorBtn:'Meteor shower',callThinking:'ਸੋਚ ਰਿਹਾ ਹੈ…',callListening:'ਸੁਣ ਰਿਹਾ ਹੈ — ਬੋਲੋ',callSpeaking:'ਬੋਲ ਰਿਹਾ ਹੈ',dograhRow:'Anika ਆਵਾਜ਼ ਤਿਆਰ · browser fallback',callDograh:'Anika ਜੁੜ ਗਈ ਹੈ — ਬੋਲੋ, ਕੀ ਹੋਇਆ?',callWidgetFail:'Dograh ਆਵਾਜ਼ ਨਹੀਂ ਜੁੜੀ, ਇਸ ਲਈ browser ਦੀ ਆਵਾਜ਼ ਨਾਲ ਗੱਲ ਹੋ ਰਹੀ ਹੈ।',callMuteNA:'Dograh ਕਾਲ ਵਿੱਚ mute ਬਟਨ ਨਹੀਂ ਹੈ। ਰੋਕਣਾ ਹੋਵੇ ਤਾਂ ਕਾਲ ਖਤਮ ਕਰੋ।',
+      meteorBtn:'Meteor shower',callThinking:'ਸੋਚ ਰਿਹਾ ਹੈ…',callListening:'ਸੁਣ ਰਿਹਾ ਹੈ — ਬੋਲੋ',callSpeaking:'ਬੋਲ ਰਿਹਾ ਹੈ',dograhRow:'Anika ਆਵਾਜ਼ ਤਿਆਰ · browser fallback',callDograh:'Anika ਜੁੜ ਗਈ ਹੈ — ਬੋਲੋ, ਕੀ ਹੋਇਆ?',callWidgetFail:'Anika ਆਵਾਜ਼ ਨਹੀਂ ਜੁੜੀ, ਇਸ ਲਈ browser ਦੀ ਆਵਾਜ਼ ਨਾਲ ਗੱਲ ਹੋ ਰਹੀ ਹੈ।',callMuteNA:'Anika ਕਾਲ ਵਿੱਚ mute ਬਟਨ ਨਹੀਂ ਹੈ। ਰੋਕਣਾ ਹੋਵੇ ਤਾਂ ਕਾਲ ਖਤਮ ਕਰੋ।',
       brandSub: 'ਸਾਈਬਰ ਪਹਿਲੀ ਮਦਦ · ਸਰਕਾਰੀ ਸੇਵਾ ਨਹੀਂ',
       navNewCall: 'ਨਵੀਂ ਕਾਲ', navCall: 'ਕਾਲ ਕਰੋ', navFile: 'ਫਾਈਲ ਜਾਂਚੋ',
       navSafety: 'ਮਹਿਲਾ ਸੁਰੱਖਿਆ', navGuide: 'ਸ਼ਿਕਾਇਤ ਗਾਈਡ',

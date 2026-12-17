@@ -27,18 +27,35 @@ import complaint
 import converse
 
 ROOT = Path(__file__).parent
-app = FastAPI(title="Kavach Voice", docs_url=None, redoc_url=None)
+app = FastAPI(title="Kavach Voice", docs_url=None, redoc_url=None, openapi_url=None)
 _limiter = converse.RateLimiter(limit=20, window=60)
 # S02: cap simultaneous Gemini calls; extra requests get the labelled
 # offline fallback at once instead of queueing behind a slow model.
 _converse_slots = asyncio.Semaphore(4)
 
 
+def _too_large(request: Request, cap: int) -> bool:
+    try:
+        return int(request.headers.get("content-length") or 0) > cap
+    except ValueError:
+        return True
+
+
+@app.middleware("http")
+async def _security_headers(request: Request, call_next):
+    resp = await call_next(request)
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    resp.headers.setdefault("Permissions-Policy", "microphone=(self), camera=(), geolocation=()")
+    return resp
+
+
 def _client_key(request: Request) -> str:
     """Per-client rate-limit key. Behind Render's proxy every request
     shares the proxy address, so use the first X-Forwarded-For entry
     when it looks like an IP (basic fairness, not a security boundary)."""
-    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()  # last hop = trusted proxy appended
     if re.fullmatch(r"[0-9a-fA-F:.]{3,45}", fwd or ""):
         return fwd
     return request.client.host if request.client else "unknown"
@@ -72,7 +89,7 @@ def health() -> dict:
 
 @app.post("/api/converse")
 async def api_converse(request: Request) -> JSONResponse:
-    if int(request.headers.get("content-length") or 0) > 16384:
+    if _too_large(request, 16384):
         return JSONResponse({"ok": False, "errors": ["payload too large"]},
                             status_code=413)
     client = _client_key(request)
@@ -147,7 +164,7 @@ async def complaint_proforma(request: Request) -> JSONResponse:
     """Guided answers -> NCRP-order proforma. Local by default; forwards to
     n8n only when N8N_WEBHOOK_URL is set AND the user explicitly consented
     (consent_n8n=true from the labelled UI button). Nothing is stored."""
-    if int(request.headers.get("content-length") or 0) > 32768:
+    if _too_large(request, 32768):
         return JSONResponse({"ok": False, "errors": ["payload too large"]},
                             status_code=413)
     try:

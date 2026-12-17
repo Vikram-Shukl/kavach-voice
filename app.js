@@ -21,8 +21,8 @@
       callSpeaking: 'बोल रहा है', callMuted: 'Mute है — mic बंद है', callThinking: 'सोच रहा है…',
       dograhRow: 'Anika आवाज़ तैयार · browser fallback',
       callDograh: 'Anika जुड़ गई है — बोलिए, क्या हुआ?',
-      callWidgetFail: 'Dograh voice नहीं जुड़ पाई, इसलिए browser की आवाज़ से बात हो रही है।',
-      callMuteNA: 'Dograh call में mute का button नहीं है। बात रोकनी हो तो call खत्म कीजिए।',
+      callWidgetFail: 'Anika voice नहीं जुड़ पाई, इसलिए browser की आवाज़ से बात हो रही है।',
+      callMuteNA: 'Anika call में mute का button नहीं है। बात रोकनी हो तो call खत्म कीजिए।',
       callEnded: 'Call खत्म हो गई',
       callNoMic: 'यहाँ mic नहीं मिल रहा। नीचे लिखकर बताइए, वही काफी है।',
       callPlanT: 'पहला कदम', callSeeSteps: 'कदम देखें',
@@ -265,8 +265,8 @@
       callSpeaking: 'Speaking', callMuted: 'Muted — mic is off', callThinking: 'Thinking…',
       dograhRow: 'Anika voice ready · browser fallback',
       callDograh: 'Anika is connected — go ahead, what happened?',
-      callWidgetFail: 'Dograh voice could not connect, so this call is using the browser voice.',
-      callMuteNA: 'There is no mute button in a Dograh call. End the call to stop.',
+      callWidgetFail: 'Anika voice could not connect, so this call is using the browser voice.',
+      callMuteNA: 'There is no mute button in a Anika call. End the call to stop.',
       callEnded: 'Call ended',
       callNoMic: 'The mic is not available here. Type below instead — it works the same.',
       callPlanT: 'Your first step', callSeeSteps: 'See the steps',
@@ -909,8 +909,8 @@
       li.classList.toggle('is-done', n < step);
     });
     var NAV_OF = { home: 'navCall', call: 'navCall', story: 'navCall', emergency: 'navCall',
-      recap: 'navCall', action: 'navCall', after: 'navComplaint', family: 'navComplaint',
-      worksheet: 'navComplaint', guided: 'navComplaint', proforma: 'navComplaint',
+      recap: 'navCall', action: 'navCall', after: 'goWorksheet', family: 'goWorksheet',
+      worksheet: 'goWorksheet', guided: 'goWorksheet', proforma: 'goWorksheet',
       filecheck: 'goFileCheck', safety: 'goSafety', guide: 'goGuide', linkcheck: 'goLinkCheck', guides: 'goScamGuides' };
     document.querySelectorAll('.side-item').forEach(function (b) {
       var on = b.id === NAV_OF[name];
@@ -1283,7 +1283,7 @@
   }
   function dograhDiag() {
     var d = $('callDiag'); if (!d) return;
-    d.textContent = 'Dograh widget: ' + (dograhWidget() ? 'loaded' : 'not loaded') +
+    d.textContent = 'Anika voice: ' + (dograhWidget() ? 'loaded' : 'not loaded') +
       ' \u00b7 status: ' + dograhStatus +
       (dograhError ? ' \u00b7 error: ' + dograhError : '');
   }
@@ -1341,7 +1341,7 @@
     if (dograhTimerId) { clearTimeout(dograhTimerId); dograhTimerId = null; }
     var f = $('callFallback'); f.hidden = false;
     f.textContent = t().callWidgetFail +
-      (reason ? ' Dograh: ' + reason : '');
+      '';
     dograhDiag();
     startBrowserCall();
   }
@@ -1385,7 +1385,7 @@
       return;
     }
     var f2 = $('callFallback'); f2.hidden = false;
-    f2.textContent = t().callWidgetFail + ' Dograh: widget not loaded.';
+    f2.textContent = t().callWidgetFail;
     if (callConnectId) clearTimeout(callConnectId);
     callConnectId = setTimeout(function () {
       if (!callActive) return;
