@@ -36,7 +36,7 @@ test('golden hour phases and steps', () => {
   assert.equal(C.goldenHour('en', -5).phase, 'unknown');
   const hi = C.goldenHour('hi', 10);
   assert.ok(hi.steps[0].includes('1930'));
-  assert.equal(hi.steps.length, 5);
+  assert.equal(hi.steps.length, 4);
   assert.ok(C.goldenHour('en', 10).message.includes('first hour'));
 });
 

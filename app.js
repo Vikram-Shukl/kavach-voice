@@ -1673,6 +1673,7 @@
       state = C.markHelplineSaid(state);
     show('emergency');
   }
+  $('emPrepareReport').addEventListener('click', function () { startGuided(); });
   $('emResume').addEventListener('click', function () {
     if (emergencyReturn === 'recap' && state) { renderRecap(true); show('recap'); }
     else show('home');

@@ -632,8 +632,7 @@
       steps: ['Call 1930 from a trusted phone and note the acknowledgement number.',
         'Call your bank: ask to freeze/block the transaction and raise a dispute.',
         'Save proof: bank SMS, UTR/transaction ID, screenshots, the scammer’s number.',
-        'Do not delete chats or call logs.',
-        'File on cybercrime.gov.in with the same acknowledgement ID.'] },
+        'Do not delete chats or call logs.'] },
     hi: { title: 'Golden Hour — पहला 1 घंटा',
       within: 'आप पहले घंटे के अंदर हैं। पैसे freeze कराने में हर मिनट कीमती है — ये कदम अभी, इसी क्रम में करें।',
       after: 'पहला घंटा निकल गया। पैसे वापस मिलना कठिन है, नामुमकिन नहीं — फिर भी सारे कदम अभी करें।',
@@ -641,8 +640,7 @@
       steps: ['किसी सुरक्षित फ़ोन से 1930 पर कॉल करें और acknowledgement नंबर लिख लें।',
         'बैंक को कॉल करें: transaction freeze/block और dispute दर्ज कराएँ।',
         'सबूत संभालें: बैंक SMS, UTR/transaction ID, screenshot, ठग का नंबर।',
-        'Chat या call log न मिटाएँ।',
-        'उसी acknowledgement ID से cybercrime.gov.in पर शिकायत करें।'] }
+        'Chat या call log न मिटाएँ।'] }
   };
   function goldenHour(lang, minutesSinceDebit) {
     var g = lang === 'hi' ? GOLDEN_HOUR.hi : GOLDEN_HOUR.en;
