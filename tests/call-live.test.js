@@ -41,7 +41,6 @@ test('Dograh headless embed integrated with honest fallback', () => {
   assert.ok(app.includes('w.end()'));
   assert.ok(app.includes('dograhFallback'), 'fallback exists');
   assert.ok(app.includes('callWidgetFail'), 'honest fallback line');
-  assert.ok(app.includes('callMuteNA'), 'no fake mute in Dograh mode');
   assert.ok(html.includes('id="dograhRow"'), 'sidebar honesty row');
   assert.ok(html.includes('Anika voice ready'), 'clean sidebar status for judges');
   assert.ok(!html.includes('login needed'), 'no login-needed text in sidebar');

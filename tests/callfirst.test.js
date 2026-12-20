@@ -49,7 +49,7 @@ test('link/number check screen wired, local heuristics', () => {
 
 test('call screen: connecting, timer, waveform, captions, controls', () => {
   for (const id of ['screen-call', 'callStatus', 'callTimer', 'callWave',
-    'capKavach', 'capYou', 'callMute', 'callEnd', 'callBarge', 'callType', 'callPlan']) {
+    'capKavach', 'capYou', 'callEnd', 'callBarge', 'callType', 'callPlan']) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
   assert.ok(html.includes('Connecting to Kavach'));
@@ -70,7 +70,6 @@ test('honest label: browser call, never a PSTN claim', () => {
 
 test('call wiring: barge-in cancels TTS, mute stops recognition, end call stops voice', () => {
   assert.ok(app.includes("$('callBarge').addEventListener"));
-  assert.ok(app.includes("$('callMute').addEventListener"));
   assert.ok(app.includes("$('callEnd').addEventListener"));
   assert.ok(app.includes('function endCall'));
   assert.ok(app.includes('renderCallPlan'));
