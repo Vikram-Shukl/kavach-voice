@@ -1989,18 +1989,18 @@
       hi: 'आपका संपर्क मोबाइल नंबर?', en: 'Your contact mobile number?',
       hintHi: 'पोर्टल का OTP इसी नंबर पर आएगा। OTP किसी को न बताएँ।',
       hintEn: 'The portal OTP will come to this number. Tell it to no one.' },
-    { key: 'state', type: 'text', hi: 'आप किस राज्य में हैं?', en: 'Which state are you in?' },
-    { key: 'district', type: 'text', hi: 'आपका ज़िला कौन सा है?', en: 'Which district?' },
-    { key: 'place', type: 'text', hi: 'जगह या शहर?', en: 'Place or city?' }
+    { key: 'state', type: 'text', hi: 'आप किस राज्य में हैं?', en: 'Which state are you in?', hintHi: 'जहाँ आप रहते हैं, वही राज्य।', hintEn: 'The state where you live.' },
+    { key: 'district', type: 'text', hi: 'आपका ज़िला कौन सा है?', en: 'Which district?', hintHi: 'आपके शहर का ज़िला।', hintEn: 'District of your city.' },
+    { key: 'place', type: 'text', hi: 'जगह या शहर?', en: 'Place or city?', hintHi: 'जहाँ घटना हुई, वह शहर।', hintEn: 'City where it happened.' }
   ];
   var TX_Q = [
-    { key: 'tx_bank', type: 'text', hi: 'पैसे किस बैंक या वॉलेट से गए?', en: 'Which bank or wallet did the money go from?' },
+    { key: 'tx_bank', type: 'text', hi: 'पैसे किस बैंक या वॉलेट से गए?', en: 'Which bank or wallet did the money go from?', hintHi: 'Bank SMS में बैंक का नाम दिखेगा।', hintEn: 'Bank name is in the bank SMS.' },
     { key: 'tx_amount', type: 'decimal', hi: 'कितनी रकम कटी या गई? (₹)', en: 'How much was debited or lost? (₹)',
       hintHi: 'बैंक रिकॉर्ड देखकर लिखें।', hintEn: 'Write it from your bank record.' },
     { key: 'tx_ref', type: 'text', hi: 'Transaction ID या UTR क्या है?', en: 'What is the Transaction ID or UTR?',
       hintHi: 'कहाँ मिलेगा: 1) बैंक SMS में UTR/Ref No. 2) UPI app में History → उस payment पर tap → UTR. आमतौर पर 12 अंक। न मिले तो छोड़ दें।',
       hintEn: 'Where to find it: 1) Bank SMS, UTR/Ref No. 2) UPI app, History, tap that payment, UTR. Usually 12 digits. Skip if not found.' },
-    { key: 'tx_date', type: 'date', hi: 'लेन-देन की तारीख़?', en: 'Date of the transaction?' },
+    { key: 'tx_date', type: 'date', hi: 'लेन-देन की तारीख़?', en: 'Date of the transaction?', hintHi: 'Bank SMS की तारीख़।', hintEn: 'Date in the bank SMS.' },
     { key: 'tx_method', type: 'select', hi: 'पैसे कैसे गए?', en: 'How did the money go?',
       options: [['UPI','UPI','UPI'],['card','कार्ड','Card'],['netbanking','नेट बैंकिंग','Net banking'],
         ['wallet','वॉलेट','Wallet'],['other','अन्य','Other']] },
