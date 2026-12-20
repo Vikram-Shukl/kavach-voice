@@ -477,7 +477,7 @@
   }
   function draftNarrative(a, lang) {
     var hi = lang !== 'en', parts = [];
-    if (a.what_happened) parts.push(a.what_happened.replace(/[.।]+$/, ''));
+    if (a.what_happened) parts.push((hi ? 'Ghatna ka vivaran: ' : 'Incident details: ') + a.what_happened.trim().replace(/[.।]+$/, ''));
     var when = [a.incident_date, a.incident_time].filter(Boolean).join(' ');
     if (when) parts.push(hi ? 'Yeh ghatna ' + when + ' (IST) ko hui' : 'This incident happened on ' + when + ' (IST)');
     var ch = { call:'phone call', whatsapp:'WhatsApp', sms:'SMS', email:'email', app:'ek app',
