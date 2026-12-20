@@ -1358,8 +1358,7 @@
     $('callTimer').textContent = '00:00';
     $('callFallback').hidden = true; $('callPlan').hidden = true;
     $('capYouWrap').hidden = true; $('capYou').textContent = '';
-    $('callMute').classList.remove('is-on');
-    $('callMute').setAttribute('aria-pressed', 'false');
+    
     setCapKavach(greetedOnce ? '' : voiceGreeting());
     setCallState('connecting');
     show('call');
@@ -1425,20 +1424,7 @@
     if (window.speechSynthesis) speechSynthesis.cancel(); /* barge-in */
     if (SR && !callMuted) listenOnce(voiceSaid);
   });
-  $('callMute').addEventListener('click', function () {
-    if (dograhMode) {
-      var f = $('callFallback'); f.hidden = false; f.textContent = t().callMuteNA;
-      return;
-    }
-    callMuted = !callMuted;
-    $('callMute').classList.toggle('is-on', callMuted);
-    $('callMute').setAttribute('aria-pressed', String(callMuted));
-    if (callMuted) {
-      if (recog && listening) { try { recog.stop(); } catch (e) {} }
-      setCallState('muted');
-    } else if (callActive && SR) listenOnce(voiceSaid);
-  });
-  $('readRecap').addEventListener('click', function () { speak($('recapText').textContent); });
+    $('readRecap').addEventListener('click', function () { speak($('recapText').textContent); });
   $('readAction').addEventListener('click', function () {
     var a = ACTIONS[plan[planIndex]][contentLang()];
     speak(a.t + '. ' + t().why + ': ' + a.w);
