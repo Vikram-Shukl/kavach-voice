@@ -1790,3 +1790,6 @@ html{scroll-padding-bottom:130px}
   .home-starters .chat-starters{flex-wrap:wrap;overflow-x:visible}
   .side-item,.chat-chip{min-height:44px}
 }
+
+.guide-box{border:1px solid rgba(255,255,255,.18);border-left:4px solid #e6a817;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:16px;line-height:1.6;background:rgba(255,255,255,.06);white-space:pre-line}
+.guide-box:empty{display:none}
